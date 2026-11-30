@@ -1,0 +1,215 @@
+/* Laviamola — interazioni leggere, senza librerie esterne. */
+import { initConsent, track } from './consent';
+
+(window as unknown as { __lvm: boolean }).__lvm = true;
+
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+/* ── Header: stato "scrolled" + pulsante WhatsApp flottante ── */
+const header = document.querySelector<HTMLElement>('[data-header]');
+const fab = document.querySelector<HTMLElement>('[data-fab]');
+let ticking = false;
+function onScroll() {
+  const y = window.scrollY;
+  header?.classList.toggle('is-scrolled', y > 24);
+  fab?.classList.toggle('is-visible', y > 520);
+  ticking = false;
+}
+window.addEventListener(
+  'scroll',
+  () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(onScroll);
+    }
+  },
+  { passive: true },
+);
+onScroll();
+
+/* ── Menu mobile ── */
+const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+const menu = document.querySelector<HTMLElement>('[data-menu]');
+const menuLabel = document.querySelector<HTMLElement>('[data-menu-label]');
+function setMenu(open: boolean) {
+  if (!toggle || !menu) return;
+  toggle.setAttribute('aria-expanded', String(open));
+  if (menuLabel) menuLabel.textContent = open ? 'Chiudi il menu' : 'Apri il menu';
+  document.documentElement.style.overflow = open ? 'hidden' : '';
+  header?.classList.toggle('is-scrolled', open || window.scrollY > 24);
+  if (open) {
+    menu.hidden = false;
+    requestAnimationFrame(() => menu.classList.add('is-open'));
+    menu.querySelector<HTMLAnchorElement>('a')?.focus({ preventScroll: true });
+  } else {
+    menu.classList.remove('is-open');
+    window.setTimeout(() => (menu.hidden = true), reduceMotion ? 0 : 400);
+  }
+}
+toggle?.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
+menu?.addEventListener('click', (e) => {
+  if ((e.target as HTMLElement).closest('a')) setMenu(false);
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
+    setMenu(false);
+    toggle.focus();
+  }
+});
+window.matchMedia('(min-width: 1100px)').addEventListener('change', (e) => e.matches && setMenu(false));
+
+/* ── Animazioni di ingresso allo scroll ── */
+document.querySelectorAll<HTMLElement>('[data-stagger]').forEach((group) => {
+  Array.from(group.children).forEach((child, i) => {
+    const el = child as HTMLElement;
+    if (!el.hasAttribute('data-reveal')) el.setAttribute('data-reveal', group.dataset.stagger || '');
+    el.style.setProperty('--i', String(i));
+  });
+});
+document.querySelectorAll<HTMLElement>('[data-split]').forEach((el) => {
+  el.querySelectorAll<HTMLElement>('.line').forEach((line, i) => line.style.setProperty('--l', String(i)));
+});
+
+const revealTargets = document.querySelectorAll<HTMLElement>('[data-reveal], [data-split], [data-draw]');
+if (reduceMotion || !('IntersectionObserver' in window)) {
+  revealTargets.forEach((el) => el.classList.add('is-in'));
+} else {
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-in');
+          io.unobserve(entry.target);
+        }
+      }
+    },
+    { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
+  );
+  revealTargets.forEach((el) => io.observe(el));
+}
+
+/* ── Bagliore delle card che segue il cursore ── */
+if (finePointer && !reduceMotion) {
+  document.addEventListener(
+    'pointermove',
+    (e) => {
+      const card = (e.target as HTMLElement).closest<HTMLElement>('.card--glow');
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      card.style.setProperty('--my', `${e.clientY - r.top}px`);
+    },
+    { passive: true },
+  );
+
+  /* Pulsanti "magnetici" */
+  document.querySelectorAll<HTMLElement>('[data-magnetic]').forEach((el) => {
+    el.addEventListener('pointermove', (e) => {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left - r.width / 2) * 0.18;
+      const y = (e.clientY - r.top - r.height / 2) * 0.28;
+      el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    });
+    el.addEventListener('pointerleave', () => (el.style.transform = ''));
+  });
+}
+
+/* ── Parallasse leggera e avanzamento linea del processo ── */
+const parallax = Array.from(document.querySelectorAll<HTMLElement>('[data-parallax]'));
+const progress = Array.from(document.querySelectorAll<HTMLElement>('[data-progress]'));
+if (!reduceMotion && (parallax.length || progress.length)) {
+  let raf = 0;
+  const update = () => {
+    raf = 0;
+    const vh = window.innerHeight;
+    for (const el of parallax) {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) continue;
+      const speed = Number(el.dataset.parallax) || 0.15;
+      el.style.transform = `translate3d(0, ${(r.top + r.height / 2 - vh / 2) * -speed}px, 0)`;
+    }
+    for (const el of progress) {
+      const r = el.getBoundingClientRect();
+      const p = Math.min(1, Math.max(0, (vh * 0.6 - r.top) / r.height));
+      el.style.setProperty('--progress', p.toFixed(3));
+    }
+  };
+  const schedule = () => {
+    if (!raf) raf = requestAnimationFrame(update);
+  };
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule, { passive: true });
+  update();
+} else {
+  progress.forEach((el) => el.style.setProperty('--progress', '1'));
+}
+
+/* ── Slider prima / dopo (accessibile da tastiera tramite input range) ── */
+document.querySelectorAll<HTMLElement>('[data-compare]').forEach((box) => {
+  const range = box.querySelector<HTMLInputElement>('input[type="range"]');
+  if (!range) return;
+  const set = (v: number) => box.style.setProperty('--pos', `${v}%`);
+  range.addEventListener('input', () => set(Number(range.value)));
+  set(Number(range.value));
+  // Piccolo "invito" iniziale a trascinare, una sola volta
+  if (!reduceMotion && 'IntersectionObserver' in window) {
+    const hint = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        hint.disconnect();
+        box.classList.add('is-hinting');
+        window.setTimeout(() => box.classList.remove('is-hinting'), 1600);
+      },
+      { threshold: 0.6 },
+    );
+    hint.observe(box);
+  }
+});
+
+/* ── Filtri galleria ── */
+document.querySelectorAll<HTMLElement>('[data-filter-group]').forEach((group) => {
+  const target = document.getElementById(group.dataset.filterGroup || '');
+  if (!target) return;
+  group.addEventListener('click', (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-filter]');
+    if (!btn) return;
+    const value = btn.dataset.filter;
+    group.querySelectorAll('button[data-filter]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    target.querySelectorAll<HTMLElement>('[data-category]').forEach((item) => {
+      const show = value === 'all' || item.dataset.category === value;
+      item.hidden = !show;
+    });
+    const live = document.querySelector('[data-filter-status]');
+    if (live) {
+      const n = target.querySelectorAll('[data-category]:not([hidden])').length;
+      live.textContent = `${n} ${n === 1 ? 'elemento mostrato' : 'elementi mostrati'}`;
+    }
+  });
+});
+
+/* ── Mappa caricata solo su richiesta (privacy + performance) ── */
+document.querySelectorAll<HTMLButtonElement>('[data-map-load]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const wrap = btn.closest<HTMLElement>('[data-map]');
+    if (!wrap) return;
+    const iframe = document.createElement('iframe');
+    iframe.src = btn.dataset.mapLoad || '';
+    iframe.title = 'Mappa: Laviamola, Viale Alcide De Gasperi 73, Crema';
+    iframe.loading = 'lazy';
+    iframe.referrerPolicy = 'no-referrer-when-downgrade';
+    iframe.allowFullscreen = true;
+    wrap.querySelector('[data-map-placeholder]')?.remove();
+    wrap.appendChild(iframe);
+    track('map_load', {});
+  });
+});
+
+/* ── Tracciamento KPI (attivo solo con consenso analytics) ── */
+document.addEventListener('click', (e) => {
+  const el = (e.target as HTMLElement).closest<HTMLElement>('[data-track]');
+  if (!el) return;
+  track(el.dataset.track!, { link_location: el.dataset.trackLabel || 'page', page_path: location.pathname });
+});
+
+initConsent();

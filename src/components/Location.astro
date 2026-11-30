@@ -1,0 +1,111 @@
+---
+import Icon from './Icon.astro';
+import { SITE } from '../data/site';
+interface Props { headingLevel?: 'h2' | 'h3'; title?: string }
+const { headingLevel = 'h2', title = 'Ci trovi a Crema, dentro l’autolavaggio Auto Lavami' } = Astro.props;
+const H = headingLevel;
+const days = ['Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato', 'Domenica'];
+---
+<div class="loc split split--wide-right">
+  <div class="loc__info stack" style="--stack:1.5rem">
+    <p class="eyebrow" data-reveal>Dove siamo</p>
+    <H class="h2" data-reveal style="--i:1">{title}</H>
+    <ul class="loc__list" data-stagger>
+      <li>
+        <span class="icon-badge"><Icon name="map-pin" /></span>
+        <div>
+          <p class="loc__label">Indirizzo</p>
+          <p>{SITE.address.street}<br />{SITE.address.cap} {SITE.address.city} ({SITE.address.province})</p>
+          <a class="link-arrow" href={SITE.mapsUrl} target="_blank" rel="noopener" data-track="click_directions" data-track-label="location">Indicazioni stradali <Icon name="arrow-up-right" /></a>
+        </div>
+      </li>
+      <li>
+        <span class="icon-badge"><Icon name="clock" /></span>
+        <div>
+          <p class="loc__label">Orari</p>
+          <table class="loc__hours">
+            <caption class="visually-hidden">Orari di apertura</caption>
+            <tbody>
+              {days.map((d) => (
+                <tr><th scope="row">{d}</th><td class="tabular">{SITE.hours.open} – {SITE.hours.close}</td></tr>
+              ))}
+            </tbody>
+          </table>
+          <p class="small muted">Telefono e WhatsApp: {SITE.hours.phone}</p>
+        </div>
+      </li>
+      <li>
+        <span class="icon-badge"><Icon name="phone" /></span>
+        <div>
+          <p class="loc__label">Contatti</p>
+          <p><a href={SITE.phoneHref} class="tabular" data-track="click_call" data-track-label="location">{SITE.phone}</a><br /><a href={`mailto:${SITE.email}`} data-track="click_email" data-track-label="location">{SITE.email}</a></p>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  <div class="loc__map theme-dark" data-map data-reveal="scale">
+    <div class="loc__ph" data-map-placeholder>
+      <svg class="loc__grid" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g stroke="rgb(221 187 114 / .12)" stroke-width="1" fill="none">
+          <path d="M0 120 C 120 140, 220 80, 400 110" />
+          <path d="M0 260 C 140 230, 260 300, 400 250" stroke-width="6" stroke="rgb(255 255 255 / .06)" />
+          <path d="M90 0 C 110 140, 60 260, 120 400" />
+          <path d="M260 0 C 240 120, 300 260, 250 400" stroke-width="10" stroke="rgb(255 255 255 / .05)" />
+          <path d="M0 40 L400 60 M0 340 L400 330 M30 0 L40 400 M350 0 L340 400" />
+        </g>
+      </svg>
+      <span class="loc__pin" aria-hidden="true"><Icon name="map-pin" weight="fill" /></span>
+      <p class="loc__ph-title">Laviamola · Crema</p>
+      <button type="button" class="btn btn--ghost btn--sm" data-map-load={SITE.mapsEmbed}>
+        <Icon name="map-trifold" /> Mostra la mappa
+      </button>
+      <p class="loc__ph-note">Caricando la mappa accetti il collegamento a Google Maps.</p>
+    </div>
+  </div>
+</div>
+
+<style>
+  .loc__list { list-style: none; padding: 0; display: grid; gap: 1.75rem; }
+  .loc__list > li { display: grid; grid-template-columns: 56px 1fr; gap: 1.25rem; align-items: start; }
+  .loc__label { font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.35rem; }
+  .loc__list a:not(.link-arrow) { text-decoration-color: var(--line-gold); }
+  .loc__hours { border-collapse: collapse; margin-bottom: 0.5rem; width: 100%; max-width: 320px; }
+  .loc__hours th, .loc__hours td { padding: 0.2rem 0; font-size: var(--fs-sm); text-align: left; font-weight: 500; }
+  .loc__hours td { text-align: right; color: var(--text-soft); }
+  .loc__map {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    max-height: 640px;
+    width: 100%;
+    border-radius: calc(var(--r-lg) + 8px);
+    overflow: hidden;
+    border: 1px solid var(--line-gold);
+    background: var(--navy-850);
+  }
+  .loc__map :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: grayscale(0.2) contrast(1.05); }
+  .loc__ph {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 1rem;
+    padding: 2rem;
+    text-align: center;
+    background: radial-gradient(circle at 50% 45%, rgb(201 161 74 / 0.14), transparent 60%), linear-gradient(160deg, var(--navy-800), var(--navy-950));
+  }
+  .loc__grid { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .loc__pin { position: relative; color: var(--gold-400); }
+  .loc__pin :global(svg) { width: 56px; height: 56px; filter: drop-shadow(0 8px 16px rgb(0 0 0 / 0.5)); }
+  @media (prefers-reduced-motion: no-preference) {
+    .loc__pin { animation: pin 2.4s var(--ease-in-out) infinite; }
+  }
+  @keyframes pin { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  .loc__ph-title { position: relative; font-family: var(--font-display); font-size: var(--fs-lg); color: var(--ivory-100); }
+  .loc__ph-note { position: relative; font-size: var(--fs-xs); color: var(--text-faint); max-width: 30ch; }
+  .loc__ph .btn { position: relative; }
+  @media (max-width: 959px) {
+    .loc__map { aspect-ratio: 4 / 3; }
+  }
+</style>

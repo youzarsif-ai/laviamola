@@ -1,0 +1,250 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { NAV, SITE, waLink } from '../data/site';
+
+const path = Astro.url.pathname;
+const isActive = (href: string) => path === href || (href !== '/' && path.startsWith(href));
+---
+<header class="site-header" data-header>
+  <div class="container site-header__inner">
+    <a href="/" class="site-header__logo" aria-label="Laviamola — torna alla home">
+      <Logo />
+    </a>
+
+    <nav class="site-nav" aria-label="Navigazione principale">
+      <ul>
+        {NAV.map((item) => (
+          <li>
+            <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <a href={SITE.phoneHref} class="site-header__phone" data-track="click_call">
+        <Icon name="phone" />
+        <span class="tabular">{SITE.phone}</span>
+      </a>
+      <a href={waLink()} class="btn btn--gold btn--sm site-header__cta" target="_blank" rel="noopener" data-track="click_whatsapp" data-track-label="header">
+        <Icon name="whatsapp-logo" weight="regular" />
+        <span>WhatsApp</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+        <span class="visually-hidden" data-menu-label>Apri il menu</span>
+        <span class="menu-toggle__bars" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" data-menu hidden>
+  <div class="mobile-menu__panel container">
+    <nav aria-label="Menu mobile">
+      <ul class="mobile-menu__list">
+        <li style="--i:0"><a href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a></li>
+        {NAV.map((item, i) => (
+          <li style={`--i:${i + 1}`}>
+            <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <div class="mobile-menu__foot">
+      <div class="btn-row">
+        <a href={waLink()} class="btn btn--gold" target="_blank" rel="noopener" data-track="click_whatsapp" data-track-label="menu">
+          <Icon name="whatsapp-logo" weight="regular" /> Scrivici su WhatsApp
+        </a>
+        <a href={SITE.phoneHref} class="btn btn--ghost" data-track="click_call" data-track-label="menu">
+          <Icon name="phone" /> Chiama
+        </a>
+      </div>
+      <p class="small muted">
+        <Icon name="clock" class="inline-icon" />
+        Aperti {SITE.hours.label}, {SITE.hours.open}–{SITE.hours.close}
+      </p>
+    </div>
+  </div>
+</div>
+
+<style>
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: var(--z-header);
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    transition:
+      background-color var(--dur-3) var(--ease-out),
+      border-color var(--dur-3) var(--ease-out),
+      height var(--dur-3) var(--ease-out),
+      backdrop-filter var(--dur-3) var(--ease-out);
+    border-bottom: 1px solid transparent;
+  }
+  .site-header.is-scrolled {
+    background: rgb(10 18 34 / 0.78);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+    border-bottom-color: var(--line);
+  }
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+  .site-header__logo {
+    display: inline-flex;
+    text-decoration: none;
+    min-height: 44px;
+    align-items: center;
+  }
+  .site-nav { display: none; }
+  .site-nav ul {
+    display: flex;
+    gap: 0.25rem;
+    list-style: none;
+    padding: 0;
+  }
+  .site-nav a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 0.85rem;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--text-soft);
+    text-decoration: none;
+    transition: color var(--dur-2) var(--ease-out);
+  }
+  .site-nav a::after {
+    content: '';
+    position: absolute;
+    left: 0.85rem;
+    right: 0.85rem;
+    bottom: 8px;
+    height: 1px;
+    background: var(--gold-400);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform var(--dur-3) var(--ease-out);
+  }
+  .site-nav a:hover,
+  .site-nav a[aria-current='page'] { color: var(--text); }
+  .site-nav a:hover::after,
+  .site-nav a[aria-current='page']::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  .site-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .site-header__phone {
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--text);
+  }
+  .site-header__phone :global(svg) { width: 18px; height: 18px; color: var(--gold-400); }
+  .site-header__cta { display: none; }
+
+  .menu-toggle {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid var(--line-gold);
+    position: relative;
+    z-index: calc(var(--z-menu) + 1);
+  }
+  .menu-toggle__bars {
+    display: grid;
+    gap: 6px;
+    width: 20px;
+  }
+  .menu-toggle__bars span {
+    display: block;
+    height: 1.5px;
+    background: var(--text);
+    border-radius: 2px;
+    transition: transform var(--dur-3) var(--ease-out);
+  }
+  .menu-toggle[aria-expanded='true'] .menu-toggle__bars span:first-child { transform: translateY(3.75px) rotate(45deg); }
+  .menu-toggle[aria-expanded='true'] .menu-toggle__bars span:last-child { transform: translateY(-3.75px) rotate(-45deg); }
+
+  @media (min-width: 640px) {
+    .site-header__cta { display: inline-flex; }
+  }
+  @media (min-width: 1100px) {
+    .site-nav { display: block; }
+    .menu-toggle { display: none; }
+  }
+  @media (min-width: 1280px) {
+    .site-header__phone { display: inline-flex; }
+  }
+
+  /* Menu mobile a tutto schermo */
+  .mobile-menu {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-menu);
+    background:
+      radial-gradient(80% 60% at 100% 0%, rgb(201 161 74 / 0.14), transparent 60%),
+      var(--navy-950);
+    padding-top: calc(var(--header-h) + 1rem);
+    padding-bottom: max(2rem, env(safe-area-inset-bottom));
+    overflow-y: auto;
+    opacity: 0;
+    transition: opacity var(--dur-3) var(--ease-out);
+  }
+  .mobile-menu.is-open { opacity: 1; }
+  .mobile-menu__panel {
+    min-height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2.5rem;
+  }
+  .mobile-menu__list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+  }
+  .mobile-menu__list li {
+    border-bottom: 1px solid var(--line);
+    opacity: 0;
+    transform: translateY(16px);
+    transition:
+      opacity var(--dur-3) var(--ease-out),
+      transform var(--dur-3) var(--ease-out);
+    transition-delay: calc(var(--i) * 45ms + 80ms);
+  }
+  .mobile-menu.is-open .mobile-menu__list li { opacity: 1; transform: none; }
+  .mobile-menu__list a {
+    display: flex;
+    align-items: center;
+    min-height: 64px;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 7vw, 2.75rem);
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--text);
+  }
+  .mobile-menu__list a[aria-current='page'] { color: var(--gold-400); font-style: italic; }
+  .mobile-menu__foot { display: grid; gap: 1.25rem; }
+  .mobile-menu__foot p { display: flex; align-items: center; gap: 0.5rem; }
+  .mobile-menu__foot :global(.inline-icon) { width: 18px; height: 18px; color: var(--gold-400); }
+  @media (min-width: 1100px) {
+    .mobile-menu { display: none !important; }
+  }
+</style>

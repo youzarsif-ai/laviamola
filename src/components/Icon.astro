@@ -1,0 +1,31 @@
+---
+/**
+ * Icone Phosphor (peso "light") incorporate come SVG inline al momento della build.
+ * Decorative per default (aria-hidden); passa `label` per un'icona significativa.
+ */
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+interface Props {
+  name: string;
+  weight?: 'light' | 'regular' | 'fill' | 'thin' | 'bold';
+  size?: number | string;
+  label?: string;
+  class?: string;
+}
+const { name, weight = 'light', size, label, class: className } = Astro.props;
+
+const root = join(process.cwd(), 'node_modules', '@phosphor-icons', 'core');
+const suffix = weight === 'regular' ? '' : `-${weight}`;
+let svg = readFileSync(join(root, 'assets', weight, `${name}${suffix}.svg`), 'utf8');
+
+const attrs = [
+  className ? `class="${className}"` : '',
+  size ? `width="${size}" height="${size}"` : '',
+  label ? `role="img" aria-label="${label}"` : 'aria-hidden="true" focusable="false"',
+]
+  .filter(Boolean)
+  .join(' ');
+svg = svg.replace('<svg ', `<svg ${attrs} `);
+---
+<Fragment set:html={svg} />

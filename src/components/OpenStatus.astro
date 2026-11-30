@@ -1,0 +1,68 @@
+---
+/** Indicatore "Aperto ora / Chiuso" calcolato sull'ora italiana (Europe/Rome). */
+import { SITE } from '../data/site';
+---
+<p class="open-status" data-open-status data-open={SITE.hours.open} data-close={SITE.hours.close}>
+  <span class="open-status__dot" aria-hidden="true"></span>
+  <span data-open-text>Aperti 7/7 · {SITE.hours.open}–{SITE.hours.close}</span>
+</p>
+
+<style>
+  .open-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.35rem 0.85rem 0.35rem 0.7rem;
+    border-radius: var(--r-pill);
+    border: 1px solid var(--line);
+    background: rgb(255 255 255 / 0.03);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: var(--text-soft);
+  }
+  .open-status__dot {
+    position: relative;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--gold-400);
+  }
+  .open-status.is-open .open-status__dot { background: #5fd08a; }
+  .open-status.is-closed .open-status__dot { background: #8690a6; }
+  @media (prefers-reduced-motion: no-preference) {
+    .open-status.is-open .open-status__dot::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: #5fd08a;
+      animation: ping 2s var(--ease-out) infinite;
+    }
+  }
+  @keyframes ping { 75%, 100% { transform: scale(2.6); opacity: 0; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-open-status]').forEach((el) => {
+    const text = el.querySelector('[data-open-text]');
+    const [oh, om] = (el.dataset.open || '09:00').split(':').map(Number);
+    const [ch, cm] = (el.dataset.close || '19:00').split(':').map(Number);
+    const update = () => {
+      const parts = new Intl.DateTimeFormat('it-IT', { timeZone: 'Europe/Rome', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+      const h = Number(parts.find((p) => p.type === 'hour')?.value);
+      const m = Number(parts.find((p) => p.type === 'minute')?.value);
+      const now = h * 60 + m;
+      const open = oh * 60 + om;
+      const close = ch * 60 + cm;
+      const isOpen = now >= open && now < close;
+      el.classList.toggle('is-open', isOpen);
+      el.classList.toggle('is-closed', !isOpen);
+      if (!text) return;
+      if (isOpen) text.textContent = `Aperto ora · fino alle ${el.dataset.close}`;
+      else text.textContent = now < open ? `Chiuso · apre oggi alle ${el.dataset.open}` : `Chiuso · riapre domani alle ${el.dataset.open}`;
+    };
+    update();
+    window.setInterval(update, 60_000);
+  });
+</script>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://laviamola.it/sitemap-index.xml

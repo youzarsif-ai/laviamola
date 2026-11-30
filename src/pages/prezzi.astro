@@ -1,0 +1,114 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { SERVICES } from '../data/services';
+import { waLink } from '../data/site';
+
+const faq = [
+  { q: 'Perché alcuni servizi sono “su preventivo”?', a: 'Lucidatura, sanificazione e trattamenti protettivi dipendono molto da dimensioni e condizioni dell’auto. Preferiamo vederla (anche solo in foto) e darti un prezzo preciso, invece di un listino che non rispecchia il lavoro reale.' },
+  { q: 'Il preventivo è gratuito?', a: 'Sì, sempre gratuito e senza impegno. Puoi chiederlo su WhatsApp, al telefono, con il modulo online o passando direttamente da noi.' },
+  { q: 'Avete prezzi dedicati per aziende e flotte?', a: 'Sì: per più veicoli o interventi periodici prepariamo un’offerta su misura. Trovi tutti i dettagli nella pagina Aziende e Flotte.' },
+];
+---
+<Base
+  title="Prezzi lavaggio auto e car detailing a Crema | Laviamola"
+  description="Prezzi Laviamola a Crema: pulizia interni da €15, lavaggio sedili a estrazione circa €20 a sedile. Lucidatura, sanificazione e nanotecnologia su preventivo gratuito."
+>
+  <PageHero
+    eyebrow="Prezzi"
+    lines={['Prezzi chiari,', '<em>nessuna sorpresa</em>']}
+    lead="Prezzi competitivi per un lavoro fatto a mano. Per i trattamenti che dipendono dalle condizioni dell’auto ti diamo un preventivo gratuito, preciso e senza impegno."
+    icon="receipt"
+    crumbs={[{ label: 'Prezzi', href: '/prezzi/' }]}
+  />
+
+  <section class="section" aria-labelledby="listino-title">
+    <div class="container">
+      <h2 id="listino-title" class="visually-hidden">Listino servizi</h2>
+      <ul class="price-list" data-stagger>
+        {SERVICES.map((s) => (
+          <li class="price-row">
+            <span class="icon-badge"><Icon name={s.icon} /></span>
+            <div class="price-row__info">
+              <h3><a href={`/servizi/${s.slug}/`}>{s.name}</a></h3>
+              <p class="muted small">{s.short}</p>
+            </div>
+            <span class="price-row__dots" aria-hidden="true"></span>
+            <p class="price-row__price">
+              {s.price ? (
+                <>
+                  {!s.priceNote && <small>da</small>}
+                  <strong>{s.price.replace('da ', '')}</strong>
+                  {s.priceNote && <small>{s.priceNote}</small>}
+                </>
+              ) : (
+                <a class="price-row__quote" href={waLink(s.waMessage)} target="_blank" rel="noopener" data-track="click_whatsapp" data-track-label={`prezzi_${s.slug}`}>
+                  Su preventivo <Icon name="arrow-up-right" />
+                </a>
+              )}
+            </p>
+          </li>
+        ))}
+      </ul>
+      <p class="price-note small muted" data-reveal>
+        <Icon name="info" /> I prezzi sono indicativi: il costo finale dipende da dimensioni, tipo e condizioni del veicolo e ti viene sempre comunicato prima di iniziare.
+      </p>
+    </div>
+  </section>
+
+  <section class="section theme-light" aria-labelledby="faq-title">
+    <div class="container split split--wide-right" style="align-items:start">
+      <div class="stack" style="--stack:1.25rem">
+        <p class="eyebrow" data-reveal>Domande sui prezzi</p>
+        <h2 id="faq-title" class="h2" data-reveal>Trasparenza, <em>prima di tutto</em></h2>
+        <p class="lead" data-reveal>Vuoi una stima veloce? Mandaci una foto dell’auto e dicci cosa ti serve.</p>
+      </div>
+      <Faq items={faq} />
+    </div>
+  </section>
+
+  <CtaBand title="Ricevi il tuo preventivo in pochi minuti" text="Scrivici su WhatsApp con modello dell’auto e servizio desiderato. Rispondiamo dalle 09:00 alle 22:00." />
+</Base>
+
+<style>
+  .price-list { list-style: none; padding: 0; border-top: 1px solid var(--line); }
+  .price-row {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 1rem 1.5rem;
+    align-items: center;
+    padding-block: 1.75rem;
+    border-bottom: 1px solid var(--line);
+  }
+  @media (min-width: 760px) {
+    .price-row { grid-template-columns: 56px minmax(0, 1.4fr) 1fr auto; }
+  }
+  .price-row h3 { font-family: var(--font-display); font-size: var(--fs-lg); font-weight: 500; }
+  .price-row h3 a { text-decoration: none; }
+  .price-row h3 a:hover { color: var(--gold-400); }
+  .price-row__info { display: grid; gap: 0.25rem; }
+  .price-row__dots { display: none; height: 1px; background-image: linear-gradient(90deg, var(--line-gold) 50%, transparent 0); background-size: 8px 1px; }
+  @media (min-width: 760px) { .price-row__dots { display: block; } }
+  .price-row__price { grid-column: 2; display: flex; align-items: baseline; gap: 0.5rem; justify-self: start; }
+  @media (min-width: 760px) { .price-row__price { grid-column: auto; justify-self: end; } }
+  .price-row__price strong { font-family: var(--font-display); font-size: 2.5rem; font-weight: 500; line-height: 1; color: var(--gold-300); }
+  .price-row__price small { font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-soft); }
+  .price-row__quote {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.5rem;
+    color: var(--gold-300);
+    text-decoration: none;
+  }
+  .price-row__quote :global(svg) { width: 18px; height: 18px; }
+  .price-row__quote:hover { color: var(--gold-200); }
+  .price-note { display: flex; gap: 0.6rem; align-items: flex-start; margin-top: 2rem; max-width: 70ch; }
+  .price-note :global(svg) { width: 20px; height: 20px; flex: none; color: var(--gold-400); margin-top: 0.15rem; }
+</style>

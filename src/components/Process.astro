@@ -1,0 +1,57 @@
+---
+import Icon from './Icon.astro';
+const steps = [
+  { icon: 'whatsapp-logo', title: 'Ci scrivi o passi da noi', text: 'Un messaggio su WhatsApp, una telefonata o direttamente in sede: siamo aperti 7 giorni su 7.' },
+  { icon: 'magnifying-glass', title: 'Valutiamo l’auto insieme', text: 'Guardiamo le condizioni di interni ed esterni e ti proponiamo il trattamento giusto, con un prezzo chiaro.' },
+  { icon: 'hand', title: 'Trattamento a mano', text: 'Lavoriamo con prodotti professionali e strumenti delicati, curando ogni dettaglio.' },
+  { icon: 'seal-check', title: 'Controllo e riconsegna', text: 'Ricontrolliamo tutto prima di riconsegnarti l’auto. E ti diamo i consigli per mantenerla così.' },
+];
+---
+<ol class="process" data-progress>
+  <span class="process__rail" aria-hidden="true"><span class="process__fill"></span></span>
+  {steps.map((s, i) => (
+    <li class="process__step" data-reveal style={`--i:${i}`}>
+      <span class="process__dot"><Icon name={s.icon} /></span>
+      <div>
+        <p class="process__n tabular">Passo {String(i + 1).padStart(2, '0')}</p>
+        <h3>{s.title}</h3>
+        <p class="muted">{s.text}</p>
+      </div>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .process { position: relative; list-style: none; padding: 0; display: grid; gap: 2.75rem; }
+  .process__rail {
+    position: absolute;
+    left: 27px;
+    top: 28px;
+    bottom: 28px;
+    width: 1px;
+    background: var(--line);
+  }
+  .process__fill {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, var(--gold-300), var(--gold-500));
+    transform: scaleY(var(--progress, 0));
+    transform-origin: top;
+  }
+  .process__step { position: relative; display: grid; grid-template-columns: 56px 1fr; gap: 1.5rem; }
+  .process__dot {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1px solid var(--line-gold);
+    color: var(--accent);
+  }
+  .process__dot :global(svg) { width: 26px; height: 26px; }
+  .process__n { font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.35rem; }
+  .process h3 { font-family: var(--font-display); font-size: var(--fs-lg); font-weight: 500; margin-bottom: 0.4rem; }
+</style>

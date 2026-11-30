@@ -1,0 +1,149 @@
+---
+import Photo from './Photo.astro';
+import Icon from './Icon.astro';
+interface Props {
+  before: string;
+  after: string;
+  title: string;
+  ratio?: string;
+  sizes?: string;
+  class?: string;
+}
+const { before, after, title, ratio = '4 / 3', sizes, class: className = '' } = Astro.props;
+const id = `cmp-${Math.random().toString(36).slice(2, 8)}`;
+---
+<figure class:list={['compare', className]} data-compare style="--pos:50%">
+  <div class="compare__stage" style={`aspect-ratio:${ratio}`}>
+    <Photo src={after} alt={`${title} — dopo il trattamento`} ratio={ratio} sizes={sizes} class="compare__img compare__after" icon="sparkle" />
+    <div class="compare__before" aria-hidden="true">
+      <Photo src={before} alt={`${title} — prima del trattamento`} ratio={ratio} sizes={sizes} class="compare__img is-before" icon="drop" />
+    </div>
+    <span class="compare__tag compare__tag--before" aria-hidden="true">Prima</span>
+    <span class="compare__tag compare__tag--after" aria-hidden="true">Dopo</span>
+    <span class="compare__handle" aria-hidden="true">
+      <span class="compare__knob"><Icon name="arrows-left-right" weight="regular" /></span>
+    </span>
+    <label class="visually-hidden" for={id}>Confronta prima e dopo: {title}</label>
+    <input id={id} class="compare__range" type="range" min="0" max="100" value="50" step="1" />
+  </div>
+  <figcaption class="compare__caption">{title}</figcaption>
+</figure>
+
+<style>
+  .compare { margin: 0; }
+  .compare__stage {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--r-lg);
+    border: 1px solid var(--line-gold);
+    background: var(--navy-800);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .compare__stage :global(.compare__img) {
+    position: absolute;
+    inset: 0;
+    border-radius: 0;
+  }
+  .compare__before {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+  }
+  /* Segnaposto "prima": vernice spenta e sporca, solo finché manca la foto reale */
+  .compare__before :global(.photo--ph) { filter: saturate(0.35) sepia(0.45) brightness(0.72) contrast(0.9); }
+  .compare__before :global(.photo--ph)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 30%, rgb(90 70 40 / 0.55) 0 6%, transparent 7%),
+      radial-gradient(circle at 70% 60%, rgb(80 60 35 / 0.45) 0 9%, transparent 10%),
+      radial-gradient(circle at 45% 80%, rgb(90 70 40 / 0.5) 0 5%, transparent 6%),
+      radial-gradient(circle at 85% 20%, rgb(90 70 40 / 0.4) 0 4%, transparent 5%),
+      linear-gradient(180deg, rgb(120 100 70 / 0.25), rgb(60 45 25 / 0.45));
+    mix-blend-mode: multiply;
+  }
+  /* Nei segnaposto nascondiamo testo e icona per non sovrapporli alla maniglia */
+  .compare__stage :global(.ph__label),
+  .compare__stage :global(.ph__icon),
+  .compare__stage :global(.ph__file) { display: none; }
+  .compare__handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--pos);
+    width: 2px;
+    margin-left: -1px;
+    background: linear-gradient(180deg, transparent, var(--gold-300) 15%, var(--gold-300) 85%, transparent);
+    pointer-events: none;
+  }
+  .compare__knob {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    background: linear-gradient(135deg, var(--gold-300), var(--gold-500));
+    color: var(--navy-950);
+    box-shadow: 0 6px 20px rgb(0 0 0 / 0.45);
+    transition: transform var(--dur-2) var(--ease-spring);
+  }
+  .compare__knob :global(svg) { width: 24px; height: 24px; }
+  .compare__stage:hover .compare__knob,
+  .compare__range:focus-visible ~ .compare__handle .compare__knob { transform: translate(-50%, -50%) scale(1.08); }
+  .compare__range {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    touch-action: pan-y;
+  }
+  .compare__stage:has(.compare__range:focus-visible) {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+  .compare__tag {
+    position: absolute;
+    top: 1rem;
+    padding: 0.35rem 0.8rem;
+    border-radius: var(--r-pill);
+    background: rgb(6 10 19 / 0.7);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ivory-100);
+    pointer-events: none;
+  }
+  .compare__tag--before { left: 1rem; }
+  .compare__tag--after { right: 1rem; color: var(--gold-300); }
+  .compare__caption {
+    margin-top: 0.9rem;
+    font-size: var(--fs-sm);
+    color: var(--text-soft);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .compare.is-hinting .compare__before { animation: hint-clip 1.6s var(--ease-in-out); }
+    .compare.is-hinting .compare__handle { animation: hint-handle 1.6s var(--ease-in-out); }
+  }
+  @keyframes hint-clip {
+    0%, 100% { clip-path: inset(0 50% 0 0); }
+    35% { clip-path: inset(0 35% 0 0); }
+    70% { clip-path: inset(0 62% 0 0); }
+  }
+  @keyframes hint-handle {
+    0%, 100% { left: 50%; }
+    35% { left: 65%; }
+    70% { left: 38%; }
+  }
+</style>

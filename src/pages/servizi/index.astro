@@ -1,0 +1,74 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Process from '../../components/Process.astro';
+import { SERVICES, EXTRAS } from '../../data/services';
+import { SITE } from '../../data/site';
+
+const listLd = {
+  '@type': 'ItemList',
+  itemListElement: SERVICES.map((s, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.url}/servizi/${s.slug}/`, name: s.name })),
+};
+---
+<Base
+  title="Servizi di car detailing e lavaggio auto a Crema | Laviamola"
+  description="Tutti i servizi di Laviamola a Crema: lavaggio auto a mano, pulizia interni, lavaggio sedili a estrazione, sanificazione all’ozono, lucidatura e trattamenti nanotecnologici."
+  jsonLd={[listLd]}
+>
+  <PageHero
+    eyebrow="Servizi"
+    lines={['Servizi di car detailing', 'a <em>Crema</em>']}
+    lead="Sei trattamenti professionali, tutti eseguiti a mano, per interni ed esterni. Scegli quello che ti serve o chiedici un consiglio: valutiamo la tua auto e ti proponiamo la soluzione giusta."
+    icon="sparkle"
+    crumbs={[{ label: 'Servizi', href: '/servizi/' }]}
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="grid grid--3" data-stagger>
+        {SERVICES.map((s, i) => <ServiceCard service={s} index={i} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section theme-light" aria-labelledby="extra-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div class="stack">
+          <p class="eyebrow" data-reveal>Su richiesta</p>
+          <h2 id="extra-title" class="h2" data-reveal>Servizi <em>extra</em></h2>
+        </div>
+        <p class="lead" data-reveal>Piccole attenzioni che fanno la differenza. Chiedile quando porti l’auto.</p>
+      </div>
+      <div class="grid grid--3" data-stagger>
+        {EXTRAS.map((x) => (
+          <article class="card extra">
+            <span class="icon-badge"><Icon name={x.icon} /></span>
+            <h3>{x.name}</h3>
+            <p class="muted">{x.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="come-title">
+    <div class="container split">
+      <div class="stack" style="--stack:1.5rem">
+        <p class="eyebrow" data-reveal>Come lavoriamo</p>
+        <h2 id="come-title" class="h2" data-reveal>Dalla valutazione alla <em>riconsegna</em></h2>
+        <p class="lead" data-reveal>Ogni auto è diversa. Per questo prima di iniziare guardiamo insieme le sue condizioni e ti diciamo con chiarezza cosa possiamo fare e quanto costa.</p>
+      </div>
+      <Process />
+    </div>
+  </section>
+
+  <CtaBand title="Non sai quale trattamento scegliere?" text="Mandaci una foto della tua auto su WhatsApp: ti consigliamo il trattamento più adatto e ti diamo un preventivo senza impegno." />
+</Base>
+
+<style>
+  .extra { display: grid; gap: 1rem; align-content: start; }
+</style>

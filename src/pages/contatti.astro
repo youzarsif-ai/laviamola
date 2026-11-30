@@ -1,0 +1,97 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import Location from '../components/Location.astro';
+import { SITE, waLink } from '../data/site';
+
+const channels = [
+  { icon: 'whatsapp-logo', label: 'WhatsApp', value: 'Scrivici ora', note: 'Il modo più veloce', href: waLink(), external: true, track: 'click_whatsapp', primary: true },
+  { icon: 'phone', label: 'Telefono', value: SITE.phone, note: `Dalle ${SITE.hours.phone.replace(' – ', ' alle ')}`, href: SITE.phoneHref, track: 'click_call' },
+  { icon: 'envelope-simple', label: 'Email', value: SITE.email, note: 'Ti rispondiamo in giornata', href: `mailto:${SITE.email}`, track: 'click_email' },
+  { icon: 'navigation-arrow', label: 'Indicazioni', value: 'Viale De Gasperi 73', note: 'Crema, c/o Auto Lavami', href: SITE.mapsUrl, external: true, track: 'click_directions' },
+];
+---
+<Base
+  title="Contatti e preventivi: autolavaggio a mano a Crema | Laviamola"
+  description="Contatta Laviamola a Crema: WhatsApp e telefono +39 388 799 4845, info@laviamola.it. Viale Alcide De Gasperi 73. Prenota il lavaggio auto online e ricevi un preventivo gratuito."
+>
+  <PageHero
+    eyebrow="Contatti"
+    lines={['Prenota il lavaggio', 'della tua auto a <em>Crema</em>']}
+    lead="Scrivici su WhatsApp, chiamaci o compila il modulo: ti rispondiamo con disponibilità e un preventivo chiaro, senza impegno."
+    icon="chat-circle-text"
+    crumbs={[{ label: 'Contatti', href: '/contatti/' }]}
+  />
+
+  <section class="section section--tight" aria-label="Canali di contatto">
+    <div class="container">
+      <ul class="channels" data-stagger>
+        {channels.map((c) => (
+          <li>
+            <a
+              href={c.href}
+              class:list={['card card--glow card--lift channel', { 'channel--primary': c.primary }]}
+              target={c.external ? '_blank' : undefined}
+              rel={c.external ? 'noopener' : undefined}
+              data-track={c.track}
+              data-track-label="contatti"
+            >
+              <span class="channel__icon"><Icon name={c.icon} weight={c.icon === 'whatsapp-logo' ? 'regular' : 'light'} /></span>
+              <span class="channel__label">{c.label}</span>
+              <span class="channel__value">{c.value}</span>
+              <span class="channel__note">{c.note}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-label="Modulo di preventivo">
+    <div class="container split split--wide-right" style="align-items:start">
+      <div class="stack contact-aside" style="--stack:1.25rem">
+        <p class="eyebrow" data-reveal>Preventivo online</p>
+        <h2 class="h2" data-reveal>Prenota il lavaggio auto a Crema <em>online</em></h2>
+        <p class="lead" data-reveal>Compila i campi: con “Invia su WhatsApp” si apre la chat con il messaggio già scritto, con “Invia via email” la richiesta arriva nella nostra casella.</p>
+        <ul class="check-list" data-stagger>
+          <li><Icon name="check" weight="regular" /><span>Preventivo gratuito e senza impegno</span></li>
+          <li><Icon name="check" weight="regular" /><span>Risposta rapida, di solito in giornata</span></li>
+          <li><Icon name="check" weight="regular" /><span>Aperti 7 giorni su 7, {SITE.hours.open}–{SITE.hours.close}</span></li>
+        </ul>
+      </div>
+      <div data-reveal>
+        <QuoteForm />
+      </div>
+    </div>
+  </section>
+
+  <section class="section theme-light" aria-label="Dove siamo">
+    <div class="container">
+      <Location />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .channels { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+  .channel { display: grid; gap: 0.3rem; height: 100%; text-decoration: none; }
+  .channel__icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    margin-bottom: 1rem;
+    border: 1px solid var(--line-gold);
+    color: var(--gold-400);
+  }
+  .channel__icon :global(svg) { width: 26px; height: 26px; }
+  .channel__label { font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-400); }
+  .channel__value { font-family: var(--font-display); font-size: var(--fs-lg); line-height: 1.2; overflow-wrap: anywhere; }
+  .channel__note { font-size: var(--fs-sm); color: var(--text-soft); }
+  .channel--primary { background: linear-gradient(145deg, rgb(221 187 114 / 0.16), rgb(221 187 114 / 0.03)); border-color: var(--line-gold); }
+  .channel--primary .channel__icon { background: linear-gradient(135deg, var(--gold-300), var(--gold-500)); color: var(--navy-950); border: 0; }
+  @media (min-width: 960px) { .contact-aside { position: sticky; top: calc(var(--header-h) + 2rem); } }
+</style>

@@ -1,0 +1,118 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
+import QuoteForm from '../components/QuoteForm.astro';
+import Faq from '../components/Faq.astro';
+import { SITE, waLink } from '../data/site';
+
+const sectors = [
+  { icon: 'car', title: 'Taxi e NCC', text: 'Abitacolo sempre pulito e sanificato per i tuoi passeggeri, con interventi frequenti e rapidi.' },
+  { icon: 'truck', title: 'Corrieri e trasporti', text: 'Furgoni e mezzi da lavoro curati dentro e fuori: un’immagine professionale a ogni consegna.' },
+  { icon: 'briefcase', title: 'Auto aziendali', text: 'Vetture di servizio e in pool condivise da più dipendenti: igiene e ordine garantiti.' },
+  { icon: 'handshake', title: 'Agenti e professionisti', text: 'La tua auto è il tuo biglietto da visita. Tienila al meglio, senza perdere tempo.' },
+];
+const benefits = [
+  { icon: 'calendar-check', title: 'Interventi programmati', text: 'Concordiamo frequenza e tipo di trattamento: settimanale, mensile o al bisogno.' },
+  { icon: 'wind', title: 'Sanificazione periodica', text: 'Trattamenti all’ozono per abitacoli condivisi, contro batteri e cattivi odori.' },
+  { icon: 'receipt', title: 'Costi chiari e fissi', text: 'Un’offerta su misura per la tua flotta, con prezzi definiti in anticipo.' },
+  { icon: 'clock', title: 'Aperti 7 giorni su 7', text: 'Dalle 09:00 alle 19:00, anche nel weekend: ci adattiamo ai tuoi turni.' },
+  { icon: 'user-circle-check', title: 'Un referente diretto', text: 'Parli sempre con noi, su WhatsApp o al telefono, senza call center.' },
+  { icon: 'file-text', title: 'Fatturazione aziendale', text: 'Emettiamo regolare fattura per la tua azienda.' },
+];
+const faq = [
+  { q: 'Fate prezzi speciali per più veicoli?', a: 'Sì. In base al numero di mezzi e alla frequenza degli interventi prepariamo un’offerta dedicata, con costi chiari e definiti in anticipo.' },
+  { q: 'Dobbiamo portare tutti i mezzi nello stesso giorno?', a: 'No. Organizziamo gli interventi in base alla disponibilità dei vostri veicoli, anche scaglionati durante la settimana.' },
+  { q: 'Con che frequenza consigliate la sanificazione?', a: 'Per taxi, NCC e auto condivise consigliamo una sanificazione regolare, da definire in base all’uso. Ne parliamo insieme per trovare il ritmo giusto.' },
+];
+---
+<Base
+  title="Lavaggio e sanificazione auto aziendali e flotte a Crema | Laviamola"
+  description="Car detailing per aziende e flotte a Crema: lavaggio a mano, pulizia interni e sanificazione all’ozono programmati per taxi, NCC, corrieri e auto aziendali. Preventivi su misura."
+>
+  <PageHero
+    eyebrow="Aziende e flotte"
+    lines={['Lavaggio auto aziendali', 'e flotte a <em>Crema</em>']}
+    lead="Auto di servizio, taxi, furgoni e mezzi di lavoro: li curiamo a mano, con interventi programmati e un’offerta su misura per la tua azienda."
+    icon="buildings"
+    crumbs={[{ label: 'Aziende e flotte', href: '/aziende-flotte/' }]}
+  >
+    <div class="btn-row" data-reveal style="--i:4">
+      <a href="#preventivo-flotte" class="btn btn--gold" data-magnetic>Richiedi un’offerta <Icon name="arrow-right" weight="regular" class="btn__arrow" /></a>
+      <a href={waLink('Ciao Laviamola! Vorrei un’offerta per le auto della mia azienda.')} class="btn btn--ghost" target="_blank" rel="noopener" data-track="click_whatsapp" data-track-label="aziende_hero">
+        <Icon name="whatsapp-logo" weight="regular" /> WhatsApp
+      </a>
+    </div>
+  </PageHero>
+
+  <section class="section" aria-labelledby="settori-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div class="stack">
+          <p class="eyebrow" data-reveal>Per chi</p>
+          <h2 id="settori-title" class="h2" data-reveal>Per ogni tipo di <em>flotta</em></h2>
+        </div>
+        <p class="lead" data-reveal>Dalla singola auto aziendale al parco mezzi: adattiamo trattamenti e frequenza al tuo lavoro.</p>
+      </div>
+      <div class="grid grid--4" data-stagger>
+        {sectors.map((s) => (
+          <article class="card card--glow card--lift sector">
+            <span class="icon-badge"><Icon name={s.icon} /></span>
+            <h3>{s.title}</h3>
+            <p class="muted small">{s.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section theme-light" aria-labelledby="vantaggi-title">
+    <div class="container split split--wide-left" style="align-items:start">
+      <div>
+        <div class="section-head">
+          <p class="eyebrow" data-reveal>Vantaggi</p>
+          <h2 id="vantaggi-title" class="h2" data-reveal>Meno pensieri, <em>più efficienza</em></h2>
+        </div>
+        <ul class="benefits" data-stagger>
+          {benefits.map((b) => (
+            <li>
+              <span class="icon-badge"><Icon name={b.icon} /></span>
+              <div><h3>{b.title}</h3><p class="muted small">{b.text}</p></div>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="biz-media" data-reveal="right">
+        <Photo src="aziende/flotta" alt="Auto aziendali pulite e pronte alla consegna" ratio="3 / 4" icon="buildings" sizes="(min-width: 960px) 40vw, 100vw" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="biz-faq">
+    <div class="container split split--wide-right" style="align-items:start">
+      <div class="stack" style="--stack:1.25rem">
+        <p class="eyebrow" data-reveal>Domande</p>
+        <h2 id="biz-faq" class="h2" data-reveal>Domande delle <em>aziende</em></h2>
+        <p class="lead" data-reveal>Preferisci parlarne a voce? Chiamaci al <a href={SITE.phoneHref} class="tabular" data-track="click_call" data-track-label="aziende">{SITE.phone}</a>.</p>
+      </div>
+      <Faq items={faq} />
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-label="Richiesta preventivo flotte">
+    <div class="container--narrow" data-reveal>
+      <QuoteForm variant="aziende" id="preventivo-flotte" />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .sector { display: grid; gap: 0.9rem; align-content: start; }
+  .sector h3 { font-family: var(--font-display); font-size: var(--fs-lg); font-weight: 500; margin-top: 0.5rem; }
+  .benefits { list-style: none; padding: 0; display: grid; gap: 1.75rem 2rem; }
+  @media (min-width: 700px) { .benefits { grid-template-columns: 1fr 1fr; } }
+  .benefits li { display: grid; gap: 1rem; align-content: start; }
+  .benefits h3 { margin-bottom: 0.3rem; }
+  @media (min-width: 960px) { .biz-media { position: sticky; top: calc(var(--header-h) + 2rem); } }
+</style>

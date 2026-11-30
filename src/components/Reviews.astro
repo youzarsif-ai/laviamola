@@ -1,0 +1,81 @@
+---
+import Icon from './Icon.astro';
+import { REVIEWS, GOOGLE_RATING } from '../data/reviews';
+import { SITE } from '../data/site';
+const months = ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic'];
+const fmt = (d?: string) => {
+  if (!d) return '';
+  const [y, m] = d.split('-');
+  return m ? `${months[Number(m) - 1]} ${y}` : y;
+};
+---
+<div class="reviews">
+  {REVIEWS.length > 0 ? (
+    <>
+      {GOOGLE_RATING && (
+        <p class="reviews__score" data-reveal>
+          <span class="reviews__score-value tabular">{GOOGLE_RATING.value.toFixed(1).replace('.', ',')}</span>
+          <span class="reviews__stars" aria-hidden="true">{Array.from({ length: 5 }, () => <Icon name="star" weight="fill" />)}</span>
+          <span class="muted small">su {GOOGLE_RATING.count} recensioni Google</span>
+        </p>
+      )}
+      <ul class="reviews__grid" data-stagger>
+        {REVIEWS.map((r) => (
+          <li class="card card--glow reviews__card">
+            <Icon name="quotes" weight="fill" class="reviews__quote" />
+            <p class="reviews__stars" aria-label={`${r.rating} stelle su 5`}>
+              {Array.from({ length: 5 }, (_, i) => <Icon name="star" weight={i < r.rating ? 'fill' : 'light'} />)}
+            </p>
+            <blockquote><p>{r.text}</p></blockquote>
+            <p class="reviews__author"><strong>{r.author}</strong> {r.date && <span class="muted small">· {fmt(r.date)}</span>}</p>
+          </li>
+        ))}
+      </ul>
+    </>
+  ) : (
+    <div class="reviews__empty card" data-reveal>
+      <div class="reviews__g" aria-hidden="true">
+        <span class="reviews__stars">{Array.from({ length: 5 }, () => <Icon name="star" weight="fill" />)}</span>
+      </div>
+      <div>
+        <h3 class="h-serif-3">Leggi cosa dicono di noi su Google</h3>
+        <p class="muted">Le recensioni dei nostri clienti sono pubbliche e verificate sulla nostra scheda Google. Sei già passato da noi? La tua opinione ci aiuta a crescere.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--ghost" href={SITE.reviewsUrl} target="_blank" rel="noopener" data-track="click_reviews">Leggi le recensioni <Icon name="arrow-up-right" /></a>
+      </div>
+    </div>
+  )}
+  {REVIEWS.length > 0 && (
+    <p class="reviews__more" data-reveal>
+      <a class="link-arrow" href={SITE.reviewsUrl} target="_blank" rel="noopener" data-track="click_reviews">Tutte le recensioni su Google <Icon name="arrow-up-right" /></a>
+    </p>
+  )}
+</div>
+
+<style>
+  .reviews__grid {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  }
+  .reviews__card { display: grid; gap: 1rem; align-content: start; }
+  .reviews__card blockquote { font-size: var(--fs-md); line-height: 1.6; }
+  :global(.reviews__quote) { position: absolute; top: 1.5rem; right: 1.5rem; width: 40px; height: 40px; color: var(--gold-400); opacity: 0.18; }
+  .reviews__stars { display: inline-flex; gap: 2px; color: var(--gold-400); }
+  .reviews__stars :global(svg) { width: 18px; height: 18px; }
+  .reviews__score { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-bottom: 2rem; }
+  .reviews__score-value { font-family: var(--font-display); font-size: 3rem; line-height: 1; }
+  .reviews__more { margin-top: 2rem; text-align: center; }
+  .reviews__empty {
+    display: grid;
+    gap: 1.5rem;
+    align-items: center;
+  }
+  .reviews__empty .reviews__stars :global(svg) { width: 26px; height: 26px; }
+  @media (min-width: 900px) {
+    .reviews__empty { grid-template-columns: auto 1fr auto; gap: 2.5rem; padding: 2.5rem 3rem; }
+  }
+</style>

@@ -1,0 +1,148 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import Photo from '../../components/Photo.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import { SERVICES, type Service } from '../../data/services';
+import { SITE, waLink } from '../../data/site';
+
+export function getStaticPaths() {
+  return SERVICES.map((s) => ({ params: { slug: s.slug }, props: { service: s } }));
+}
+interface Props { service: Service }
+const { service: s } = Astro.props;
+const idx = SERVICES.findIndex((x) => x.slug === s.slug);
+const others = [1, 2, 3].map((n) => SERVICES[(idx + n) % SERVICES.length]);
+const [h1a, ...h1rest] = s.h1.split(' a Crema');
+
+const serviceLd = {
+  '@type': 'Service',
+  name: s.name,
+  serviceType: s.name,
+  description: s.metaDescription,
+  url: `${SITE.url}/servizi/${s.slug}/`,
+  areaServed: { '@type': 'City', name: 'Crema' },
+  provider: { '@id': `${SITE.url}/#business` },
+  ...(s.price && s.price.match(/\d+/)
+    ? { offers: { '@type': 'Offer', priceCurrency: 'EUR', price: s.price.match(/\d+/)![0], description: s.priceNote ? `${s.price} ${s.priceNote}` : `A partire da ${s.price.replace('da ', '')}` } }
+    : {}),
+};
+const faqLd = {
+  '@type': 'FAQPage',
+  mainEntity: s.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<Base title={s.metaTitle} description={s.metaDescription} jsonLd={[serviceLd, faqLd]}>
+  <PageHero
+    eyebrow={s.name}
+    lines={h1rest.length ? [h1a, 'a <em>Crema</em>'] : [s.h1]}
+    lead={s.lead}
+    icon={s.icon}
+    crumbs={[{ label: 'Servizi', href: '/servizi/' }, { label: s.name, href: `/servizi/${s.slug}/` }]}
+  >
+    <div class="svc-hero__row" data-reveal style="--i:4">
+      <div class="btn-row">
+        <a href={waLink(s.waMessage)} class="btn btn--gold" target="_blank" rel="noopener" data-magnetic data-track="click_whatsapp" data-track-label={`service_${s.slug}`}>
+          <Icon name="whatsapp-logo" weight="regular" /> Chiedi un preventivo
+        </a>
+        <a href={`/contatti/?servizio=${s.slug}#preventivo`} class="btn btn--ghost">Compila il modulo</a>
+      </div>
+      <p class="svc-hero__price">
+        {s.price ? (
+          <><span>{s.priceNote ? 'Prezzo' : 'A partire da'}</span><strong>{s.price.replace('da ', '')}</strong>{s.priceNote && <span>{s.priceNote}</span>}</>
+        ) : (
+          <><span>Prezzo</span><strong class="svc-hero__quote">Su preventivo</strong></>
+        )}
+      </p>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container split split--wide-left" style="align-items:start">
+      <div class="stack" style="--stack:1.25rem">
+        <p class="eyebrow" data-reveal>Il trattamento</p>
+        <h2 class="h2" data-reveal>{s.name}: <em>come lavoriamo</em></h2>
+        {s.body.map((p) => <p class="lead" data-reveal>{p}</p>)}
+        <div class="svc-benefits" data-stagger>
+          {s.benefits.map((b) => (
+            <div class="svc-benefit">
+              <Icon name="seal-check" />
+              <div><h3>{b.title}</h3><p class="muted small">{b.text}</p></div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <aside class="svc-side">
+        <div data-reveal="scale">
+          <Photo src={`servizi/${s.image}`} alt={s.imageAlt} ratio="4 / 5" icon={s.icon} sizes="(min-width: 960px) 40vw, 100vw" />
+        </div>
+        <div class="card svc-includes" data-reveal>
+          <h2 class="h3">Cosa include</h2>
+          <ul class="check-list">
+            {s.includes.map((i) => <li><Icon name="check" weight="regular" /><span>{i}</span></li>)}
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section theme-light section--tight" aria-labelledby="ideal-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>Per chi è</p>
+        <h2 id="ideal-title" class="h2" data-reveal>Ideale <em>per</em></h2>
+      </div>
+      <ul class="ideal" data-stagger>
+        {s.idealFor.map((i, n) => (
+          <li class="card"><span class="ideal__n tabular">{String(n + 1).padStart(2, '0')}</span><p>{i}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="faq-title">
+    <div class="container split split--wide-right" style="align-items:start">
+      <div class="stack" style="--stack:1.25rem">
+        <p class="eyebrow" data-reveal>Domande frequenti</p>
+        <h2 id="faq-title" class="h2" data-reveal>Domande su <em>{s.name.toLowerCase()}</em></h2>
+      </div>
+      <Faq items={s.faq} />
+    </div>
+  </section>
+
+  <section class="section section--tight" aria-labelledby="altri-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <h2 id="altri-title" class="h2" data-reveal>Altri <em>servizi</em></h2>
+        <a href="/servizi/" class="link-arrow" data-reveal>Tutti i servizi <Icon name="arrow-right" weight="regular" /></a>
+      </div>
+      <div class="grid grid--3" data-stagger>
+        {others.map((o) => <ServiceCard service={o} index={SERVICES.indexOf(o)} />)}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand title={`Prenota: ${s.name.toLowerCase()} a Crema`} waText={s.waMessage} />
+</Base>
+
+<style>
+  .svc-hero__row { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem 3rem; margin-top: 0.75rem; }
+  .svc-hero__price { display: grid; gap: 0.1rem; padding-left: 1.5rem; border-left: 1px solid var(--line-gold); }
+  .svc-hero__price span { font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-soft); }
+  .svc-hero__price strong { font-family: var(--font-display); font-size: 2.5rem; font-weight: 500; line-height: 1.05; color: var(--gold-300); }
+  .svc-hero__price .svc-hero__quote { font-size: 1.9rem; font-style: italic; }
+  .svc-benefits { display: grid; gap: 1.25rem; margin-top: 2rem !important; padding-top: 2rem; border-top: 1px solid var(--line); }
+  .svc-benefit { display: grid; grid-template-columns: 28px 1fr; gap: 1rem; }
+  .svc-benefit :global(svg) { width: 28px; height: 28px; color: var(--accent); }
+  .svc-benefit h3 { margin-bottom: 0.2rem; }
+  .svc-side { display: grid; gap: 1.25rem; }
+  @media (min-width: 960px) { .svc-side { position: sticky; top: calc(var(--header-h) + 2rem); } }
+  .svc-includes h2 { margin-bottom: 1.25rem; }
+  .ideal { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+  .ideal li { display: grid; gap: 0.75rem; }
+  .ideal__n { font-family: var(--font-display); font-size: 2.25rem; line-height: 1; color: var(--accent); }
+  .ideal p { font-size: var(--fs-md); font-weight: 600; line-height: 1.4; }
+</style>

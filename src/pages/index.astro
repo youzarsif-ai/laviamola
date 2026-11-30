@@ -1,0 +1,387 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import HeroVisual from '../components/HeroVisual.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import BeforeAfter from '../components/BeforeAfter.astro';
+import Process from '../components/Process.astro';
+import Reviews from '../components/Reviews.astro';
+import Location from '../components/Location.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Photo from '../components/Photo.astro';
+import OpenStatus from '../components/OpenStatus.astro';
+import { SITE, waLink } from '../data/site';
+import { SERVICES } from '../data/services';
+import { BEFORE_AFTER } from '../data/gallery';
+import { HOME_FAQ } from '../data/faq';
+
+const faqLd = {
+  '@type': 'FAQPage',
+  mainEntity: HOME_FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+
+const audiences = [
+  {
+    icon: 'users-three',
+    title: 'Privati e pendolari',
+    text: 'Per chi usa l’auto ogni giorno e la vuole pulita e igienizzata, senza perdere tempo. Aperti anche nel weekend.',
+    href: '/servizi/pulizia-interni-auto/',
+    cta: 'Pulizia interni',
+  },
+  {
+    icon: 'buildings',
+    title: 'Aziende e flotte',
+    text: 'Taxi, corrieri, agenti e mezzi di lavoro: interventi programmati, sanificazione periodica e preventivi su misura.',
+    href: '/aziende-flotte/',
+    cta: 'Soluzioni per flotte',
+  },
+  {
+    icon: 'sparkle',
+    title: 'Appassionati',
+    text: 'Per chi cerca una vernice perfetta: lucidatura professionale e protezioni nanotecnologiche per un riflesso da showroom.',
+    href: '/servizi/lucidatura-carrozzeria/',
+    cta: 'Lucidatura',
+  },
+];
+---
+<Base
+  title="Autolavaggio a mano e Car Detailing a Crema | Laviamola"
+  description="Laviamola: lavaggio auto a mano e car detailing a Crema (CR). Lucidatura, sanificazione all’ozono, pulizia interni da €15 e trattamenti nanotecnologici. Aperti 7/7, 09:00–19:00."
+  jsonLd={[faqLd]}
+>
+  <!-- ═════════ HERO ═════════ -->
+  <section class="hero grain" aria-labelledby="hero-title">
+    <div class="bg-aurora" aria-hidden="true"></div>
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <div class="hero__meta" data-reveal="fade">
+          <p class="eyebrow">Car detailing · Crema (CR)</p>
+          <OpenStatus />
+        </div>
+        <h1 id="hero-title" class="hero__title" data-split>
+          <span class="line"><span>Lavaggio auto a mano</span></span>
+          <span class="line"><span>e car detailing</span></span>
+          <span class="line"><span>a <em>Crema</em></span></span>
+        </h1>
+        <p class="lead hero__lead" data-reveal style="--delay:450ms">
+          Trattamenti manuali per interni ed esterni: lucidatura, sanificazione, ripristino degli interni e nanotecnologia.
+          Cura meticolosa, prodotti professionali e prezzi onesti.
+        </p>
+        <div class="btn-row" data-reveal style="--delay:600ms">
+          <a href={waLink()} class="btn btn--gold" target="_blank" rel="noopener" data-magnetic data-track="click_whatsapp" data-track-label="hero">
+            <Icon name="whatsapp-logo" weight="regular" /> Scrivici su WhatsApp
+          </a>
+          <a href="/servizi/" class="btn btn--ghost">
+            Scopri i servizi <Icon name="arrow-right" weight="regular" class="btn__arrow" />
+          </a>
+        </div>
+        <p class="hero__addr small" data-reveal="fade" style="--delay:750ms">
+          <Icon name="map-pin" />
+          <a href={SITE.mapsUrl} target="_blank" rel="noopener" data-track="click_directions" data-track-label="hero">{SITE.address.street}, Crema</a>
+          <span aria-hidden="true">·</span>
+          <span>c/o {SITE.partner}</span>
+        </p>
+      </div>
+      <HeroVisual />
+    </div>
+    <a href="#perche" class="hero__scroll" aria-label="Scorri alla sezione successiva">
+      <span></span>
+    </a>
+  </section>
+
+  <!-- ═════════ NUMERI ═════════ -->
+  <section class="facts" aria-label="Laviamola in breve">
+    <div class="container">
+      <ul class="facts__list" data-stagger>
+        <li><strong>7/7</strong><span>Aperti tutti i giorni,<br />anche nel weekend</span></li>
+        <li><strong>100%</strong><span>Trattamenti eseguiti<br />interamente a mano</span></li>
+        <li><strong><small>da</small> €15</strong><span>Pulizia interni,<br />prezzi chiari</span></li>
+        <li><strong>09–19</strong><span>Orario continuato,<br />senza prenotazione rigida</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ═════════ PERCHÉ ═════════ -->
+  <section class="section theme-light" id="perche" aria-labelledby="perche-title">
+    <div class="container split split--wide-right">
+      <div class="why__media" data-reveal="left">
+        <Photo src="home/dettaglio" alt="Dettaglio di un trattamento a mano sulla carrozzeria" ratio="4 / 5" icon="hand" sizes="(min-width: 960px) 40vw, 100vw" />
+        <div class="why__badge" data-reveal="scale" style="--delay:300ms">
+          <span class="why__badge-n">A mano</span>
+          <span class="why__badge-t">pannello dopo pannello</span>
+        </div>
+      </div>
+      <div class="stack" style="--stack:1.5rem">
+        <p class="eyebrow" data-reveal>Perché Laviamola</p>
+        <h2 id="perche-title" data-split>
+          <span class="line"><span>Attenzione al dettaglio,</span></span>
+          <span class="line"><span><em>prezzi onesti.</em></span></span>
+        </h2>
+        <p class="lead" data-reveal>
+          Laviamola è il car detailing a mano di Crema. Trattiamo ogni auto come se fosse la nostra: con pazienza, prodotti professionali e la cura che un lavaggio automatico non può dare.
+        </p>
+        <ul class="why__list" data-stagger>
+          <li>
+            <span class="icon-badge"><Icon name="hand-heart" /></span>
+            <div><h3>Qualità artigianale</h3><p class="muted">Trattamenti a mano personalizzati per interni ed esterni, senza graffi né scorciatoie.</p></div>
+          </li>
+          <li>
+            <span class="icon-badge"><Icon name="spray-bottle" /></span>
+            <div><h3>Una gamma completa</h3><p class="muted">Dalla pulizia quotidiana alla lucidatura, dalla rimozione macchie alla sanificazione all’ozono.</p></div>
+          </li>
+          <li>
+            <span class="icon-badge"><Icon name="seal-check" /></span>
+            <div><h3>Ottimo rapporto qualità-prezzo</h3><p class="muted">Prezzi competitivi e preventivi chiari prima di iniziare. Nessuna sorpresa.</p></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ SERVIZI ═════════ -->
+  <section class="section" aria-labelledby="servizi-title">
+    <div class="bg-aurora" aria-hidden="true"></div>
+    <div class="container" style="position:relative">
+      <div class="section-head section-head--split">
+        <div class="stack">
+          <p class="eyebrow" data-reveal>I nostri servizi</p>
+          <h2 id="servizi-title" data-split>
+            <span class="line"><span>Servizi di pulizia auto</span></span>
+            <span class="line"><span>a <em>Crema</em></span></span>
+          </h2>
+        </div>
+        <div class="stack" style="--stack:1.25rem">
+          <p class="lead" data-reveal>Sei trattamenti professionali, tutti eseguiti a mano, per riportare la tua auto al suo meglio, dentro e fuori.</p>
+          <a href="/prezzi/" class="link-arrow" data-reveal>Vedi i prezzi <Icon name="arrow-right" weight="regular" /></a>
+        </div>
+      </div>
+      <div class="grid grid--3" data-stagger>
+        {SERVICES.map((s, i) => <ServiceCard service={s} index={i} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ PRIMA / DOPO ═════════ -->
+  <section class="section ba" aria-labelledby="ba-title">
+    <div class="container split split--wide-right">
+      <div class="stack" style="--stack:1.5rem">
+        <p class="eyebrow" data-reveal>Prima e dopo</p>
+        <h2 id="ba-title" data-split>
+          <span class="line"><span>La differenza</span></span>
+          <span class="line"><span>si <em>vede.</em></span></span>
+        </h2>
+        <p class="lead" data-reveal>Trascina il cursore per confrontare. Sono lavori reali, eseguiti a mano nella nostra sede di Crema.</p>
+        <a href="/galleria/" class="btn btn--ghost" data-reveal>
+          Guarda la galleria <Icon name="arrow-right" weight="regular" class="btn__arrow" />
+        </a>
+      </div>
+      <div data-reveal="scale">
+        <BeforeAfter before={BEFORE_AFTER[0].before} after={BEFORE_AFTER[0].after} title={BEFORE_AFTER[0].title} ratio="5 / 4" sizes="(min-width: 960px) 55vw, 100vw" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ PER CHI ═════════ -->
+  <section class="section theme-light" aria-labelledby="perchi-title">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <p class="eyebrow" data-reveal>Per chi lavoriamo</p>
+        <h2 id="perchi-title" data-split>
+          <span class="line"><span>Privati, aziende</span></span>
+          <span class="line"><span>e <em>appassionati</em></span></span>
+        </h2>
+      </div>
+      <div class="grid grid--3" data-stagger>
+        {audiences.map((a) => (
+          <article class="card card--lift aud">
+            <span class="icon-badge"><Icon name={a.icon} /></span>
+            <h3 class="aud__title">{a.title}</h3>
+            <p class="muted">{a.text}</p>
+            <a class="link-arrow aud__link" href={a.href}>{a.cta} <Icon name="arrow-right" weight="regular" /></a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═════════ COME FUNZIONA ═════════ -->
+  <section class="section" aria-labelledby="come-title">
+    <div class="container split">
+      <div class="how__head stack" style="--stack:1.5rem">
+        <p class="eyebrow" data-reveal>Come funziona</p>
+        <h2 id="come-title" data-split>
+          <span class="line"><span>Semplice,</span></span>
+          <span class="line"><span>dal primo messaggio</span></span>
+          <span class="line"><span>alla <em>riconsegna.</em></span></span>
+        </h2>
+        <p class="lead" data-reveal>Niente prenotazioni complicate: scrivici, passa da noi e pensiamo a tutto il resto.</p>
+        <div data-reveal>
+          <a href={waLink('Ciao Laviamola! Vorrei sapere quando posso portare la mia auto.')} class="btn btn--gold" target="_blank" rel="noopener" data-track="click_whatsapp" data-track-label="process">
+            <Icon name="whatsapp-logo" weight="regular" /> Chiedi disponibilità
+          </a>
+        </div>
+      </div>
+      <Process />
+    </div>
+  </section>
+
+  <!-- ═════════ RECENSIONI ═════════ -->
+  <section class="section section--tight" aria-labelledby="rec-title">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow" data-reveal>Recensioni</p>
+        <h2 id="rec-title" class="h2" data-reveal>La parola ai <em>clienti</em></h2>
+      </div>
+      <Reviews />
+    </div>
+  </section>
+
+  <!-- ═════════ DOVE SIAMO ═════════ -->
+  <section class="section theme-light" aria-label="Dove siamo">
+    <div class="container">
+      <Location title="Autolavaggio a mano a Crema, in Viale De Gasperi" />
+    </div>
+  </section>
+
+  <!-- ═════════ FAQ ═════════ -->
+  <section class="section" aria-labelledby="faq-title">
+    <div class="container split split--wide-right" style="align-items:start">
+      <div class="stack faq-head" style="--stack:1.5rem">
+        <p class="eyebrow" data-reveal>Domande frequenti</p>
+        <h2 id="faq-title" data-split>
+          <span class="line"><span>Hai una domanda?</span></span>
+          <span class="line"><span><em>Eccoci.</em></span></span>
+        </h2>
+        <p class="lead" data-reveal>Non trovi la risposta? Scrivici: ti rispondiamo dalle {SITE.hours.phone.replace(' – ', ' alle ')}.</p>
+      </div>
+      <Faq items={HOME_FAQ} />
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  /* HERO */
+  .hero {
+    position: relative;
+    overflow: hidden;
+    min-height: min(100svh, 1000px);
+    display: flex;
+    align-items: center;
+    padding-top: calc(var(--header-h) + 2.5rem);
+    padding-bottom: 5rem;
+  }
+  .hero__grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 3.5rem;
+    align-items: center;
+  }
+  @media (min-width: 960px) {
+    .hero__grid { grid-template-columns: 1.1fr 0.9fr; gap: 4rem; }
+  }
+  .hero__copy { display: grid; gap: 1.75rem; justify-items: start; }
+  .hero__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
+  .hero__title { font-size: clamp(2.9rem, 1.4rem + 5vw, 6rem); line-height: 0.98; letter-spacing: -0.02em; }
+  .hero__lead { max-width: 52ch; }
+  .hero__addr { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; color: var(--text-soft); }
+  .hero__addr :global(svg) { width: 18px; height: 18px; color: var(--gold-400); }
+  .hero__addr a { text-decoration-color: var(--line-gold); padding-block: 0.6rem; }
+  .hero__scroll {
+    position: absolute;
+    left: 50%;
+    bottom: 1.5rem;
+    z-index: 1;
+    display: none;
+    width: 28px;
+    height: 46px;
+    margin-left: -14px;
+    border-radius: 14px;
+    border: 1px solid var(--line-gold);
+  }
+  .hero__scroll span {
+    position: absolute;
+    left: 50%;
+    top: 9px;
+    width: 3px;
+    height: 8px;
+    margin-left: -1.5px;
+    border-radius: 2px;
+    background: var(--gold-400);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__scroll span { animation: scrolldot 2s var(--ease-in-out) infinite; }
+  }
+  @keyframes scrolldot { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(14px); opacity: 0; } 100% { opacity: 0; } }
+  @media (min-width: 960px) and (min-height: 760px) {
+    .hero__scroll { display: block; }
+  }
+
+  /* NUMERI */
+  .facts { border-block: 1px solid var(--line); background: var(--navy-950); }
+  .facts__list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  @media (min-width: 900px) { .facts__list { grid-template-columns: repeat(4, 1fr); } }
+  .facts__list li {
+    display: grid;
+    gap: 0.35rem;
+    padding: clamp(1.5rem, 1rem + 2vw, 2.75rem) clamp(0.75rem, 0.5rem + 1.5vw, 2rem);
+    border-left: 1px solid var(--line);
+  }
+  .facts__list li:nth-child(odd) { border-left: 0; }
+  @media (min-width: 900px) {
+    .facts__list li:nth-child(odd) { border-left: 1px solid var(--line); }
+    .facts__list li:first-child { border-left: 0; }
+  }
+  @media (max-width: 899px) {
+    .facts__list li:nth-child(-n + 2) { border-bottom: 1px solid var(--line); }
+  }
+  .facts__list strong {
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 1.6rem + 2.5vw, 3.5rem);
+    font-weight: 500;
+    line-height: 1;
+    color: var(--gold-300);
+  }
+  .facts__list small { font-size: 0.5em; font-style: italic; }
+  .facts__list span { font-size: var(--fs-sm); color: var(--text-soft); line-height: 1.45; }
+
+  /* PERCHÉ */
+  .why__media { position: relative; }
+  .why__badge {
+    position: absolute;
+    right: 1rem;
+    bottom: 1.5rem;
+    display: grid;
+    padding: 1.25rem 1.5rem;
+    border-radius: var(--r-md);
+    background: var(--navy-900);
+    color: var(--ivory-100);
+    box-shadow: var(--shadow-2);
+  }
+  @media (min-width: 960px) { .why__badge { right: -2.5rem; } }
+  .why__badge-n { font-family: var(--font-display); font-style: italic; font-size: 2rem; line-height: 1; color: var(--gold-300); }
+  .why__badge-t { font-size: var(--fs-xs); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ivory-200); margin-top: 0.4rem; }
+  .why__list { list-style: none; padding: 0; display: grid; gap: 1.5rem; margin-top: 2rem !important; }
+  .why__list li { display: grid; grid-template-columns: 56px 1fr; gap: 1.25rem; align-items: start; }
+  .why__list h3 { margin-bottom: 0.25rem; }
+
+  /* PRIMA/DOPO */
+  .ba { background: linear-gradient(180deg, var(--navy-900), var(--navy-950)); }
+
+  /* PER CHI */
+  .aud { display: grid; gap: 1rem; align-content: start; }
+  .aud__title { font-family: var(--font-display); font-size: var(--fs-lg); font-weight: 500; margin-top: 0.5rem; }
+  .aud__link { margin-top: auto; }
+
+  @media (min-width: 960px) {
+    .how__head, .faq-head { position: sticky; top: calc(var(--header-h) + 3rem); align-self: start; }
+  }
+</style>

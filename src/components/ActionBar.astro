@@ -1,0 +1,132 @@
+---
+/** Barra azioni fissa su mobile + pulsante WhatsApp flottante su desktop */
+import Icon from './Icon.astro';
+import { SITE, waLink } from '../data/site';
+---
+<div class="actionbar" aria-label="Contatto rapido" role="region">
+  <a href={SITE.phoneHref} class="actionbar__item" data-track="click_call" data-track-label="actionbar">
+    <Icon name="phone" /><span>Chiama</span>
+  </a>
+  <a href={waLink()} class="actionbar__item actionbar__item--wa" target="_blank" rel="noopener" data-track="click_whatsapp" data-track-label="actionbar">
+    <Icon name="whatsapp-logo" weight="regular" /><span>WhatsApp</span>
+  </a>
+  <a href="/contatti/#preventivo" class="actionbar__item" data-track="click_quote" data-track-label="actionbar">
+    <Icon name="calendar-blank" /><span>Preventivo</span>
+  </a>
+</div>
+
+<a href={waLink()} class="wa-fab" target="_blank" rel="noopener" data-track="click_whatsapp" data-track-label="fab" data-fab>
+  <span class="wa-fab__label">Scrivici su WhatsApp</span>
+  <span class="wa-fab__icon"><Icon name="whatsapp-logo" weight="regular" /></span>
+</a>
+
+<style>
+  :global(:root) { --actionbar-h: 0px; }
+  @media (max-width: 767px) {
+    :global(:root) { --actionbar-h: calc(68px + env(safe-area-inset-bottom)); }
+  }
+  .actionbar {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: var(--z-fab);
+    display: grid;
+    grid-template-columns: 1fr 1.25fr 1fr;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem calc(0.5rem + env(safe-area-inset-bottom));
+    background: rgb(6 10 19 / 0.9);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-top: 1px solid var(--line);
+  }
+  .actionbar__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 52px;
+    border-radius: 14px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    color: var(--text);
+    transition: transform var(--dur-1) var(--ease-out), background-color var(--dur-2);
+  }
+  .actionbar__item:active { transform: scale(0.96); }
+  .actionbar__item :global(svg) { width: 22px; height: 22px; color: var(--gold-400); }
+  .actionbar__item--wa {
+    flex-direction: row;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--navy-950);
+    background: linear-gradient(135deg, var(--gold-300), var(--gold-500));
+  }
+  .actionbar__item--wa :global(svg) { color: var(--navy-950); }
+  @media (min-width: 768px) {
+    .actionbar { display: none; }
+  }
+
+  .wa-fab {
+    position: fixed;
+    right: clamp(1rem, 2vw, 2rem);
+    bottom: clamp(1rem, 2vw, 2rem);
+    z-index: var(--z-fab);
+    display: none;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    opacity: 0;
+    transform: translateY(20px) scale(0.9);
+    pointer-events: none;
+    transition: opacity var(--dur-3) var(--ease-out), transform var(--dur-3) var(--ease-spring);
+  }
+  .wa-fab.is-visible { opacity: 1; transform: none; pointer-events: auto; }
+  .wa-fab__icon {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    color: var(--navy-950);
+    background: linear-gradient(135deg, var(--gold-300), var(--gold-500));
+    box-shadow: var(--shadow-gold), var(--shadow-2);
+    transition: transform var(--dur-2) var(--ease-out);
+  }
+  .wa-fab__icon::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1px solid var(--gold-400);
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .wa-fab.is-visible .wa-fab__icon::before { animation: wa-ring 2.8s var(--ease-out) 1s infinite; }
+  }
+  @keyframes wa-ring {
+    0% { transform: scale(1); opacity: 0.7; }
+    70%, 100% { transform: scale(1.6); opacity: 0; }
+  }
+  .wa-fab__icon :global(svg) { width: 28px; height: 28px; }
+  .wa-fab__label {
+    padding: 0.6rem 1rem;
+    border-radius: var(--r-pill);
+    background: var(--navy-800);
+    border: 1px solid var(--line-gold);
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    color: var(--text);
+    box-shadow: var(--shadow-2);
+    opacity: 0;
+    transform: translateX(8px);
+    transition: opacity var(--dur-2) var(--ease-out), transform var(--dur-2) var(--ease-out);
+  }
+  .wa-fab:hover .wa-fab__label,
+  .wa-fab:focus-visible .wa-fab__label { opacity: 1; transform: none; }
+  .wa-fab:hover .wa-fab__icon { transform: scale(1.06); }
+  @media (min-width: 768px) {
+    .wa-fab { display: inline-flex; }
+  }
+</style>

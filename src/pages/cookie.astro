@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { SITE } from '../data/site';
+---
+<Base title="Cookie policy | Laviamola" description="Informazioni sull’uso di cookie e tecnologie simili sul sito laviamola.it.">
+  <PageHero eyebrow="Note legali" lines={['Cookie <em>policy</em>']} icon="shield-check"
+    crumbs={[{ label: 'Cookie', href: '/cookie/' }]} />
+  <section class="section section--tight">
+    <div class="container prose">
+      <p>Ultimo aggiornamento: 30 novembre 2026</p>
+      <p>Questa pagina spiega quali cookie e tecnologie simili usa il sito <strong>laviamola.it</strong>, gestito da {SITE.legalName}, in conformità alle Linee guida del Garante Privacy del 10 giugno 2021.</p>
+
+      <h2>Strumenti tecnici (sempre attivi)</h2>
+      <ul>
+        <li><strong>laviamola-consent-v1</strong> (memoria locale del browser): ricorda la tua scelta sui cookie, così il banner non viene mostrato a ogni visita. Non contiene dati personali.</li>
+      </ul>
+      <p>Per questi strumenti non è richiesto il consenso.</p>
+
+      <h2>Cookie statistici (solo con il tuo consenso)</h2>
+      <p>Con il tuo consenso usiamo <strong>Google Analytics 4</strong> (Google Ireland Ltd.) per misurare in forma aggregata come viene usato il sito, ad esempio quali pagine vengono visitate e quanti clic ricevono i pulsanti di contatto. L’indirizzo IP non viene memorizzato da Google Analytics 4.</p>
+      <ul>
+        <li><strong>_ga</strong>: distingue gli utenti, durata 2 anni.</li>
+        <li><strong>_ga_&lt;ID&gt;</strong>: mantiene lo stato della sessione, durata 2 anni.</li>
+      </ul>
+      <p>Senza il tuo consenso questi cookie non vengono installati e lo script di Google Analytics non viene caricato.</p>
+
+      <h2>Contenuti di terze parti</h2>
+      <p>La mappa di Google Maps viene caricata solo se premi “Mostra la mappa”: da quel momento Google può installare propri cookie secondo la sua <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">informativa</a>. I link a WhatsApp, Instagram e Facebook portano su piattaforme esterne con proprie policy.</p>
+
+      <h2>Come gestire le preferenze</h2>
+      <p>Puoi cambiare idea in ogni momento con il link “Preferenze cookie” in fondo a ogni pagina{SITE.gaId ? '' : ' (visibile quando gli strumenti statistici sono attivi)'}, oppure cancellare i cookie dalle impostazioni del tuo browser.</p>
+
+      <p>Per ogni domanda scrivi a <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Maggiori informazioni sul trattamento dei dati nell’<a href="/privacy/">informativa privacy</a>.</p>
+    </div>
+  </section>
+</Base>

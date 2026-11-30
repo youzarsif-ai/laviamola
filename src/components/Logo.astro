@@ -1,0 +1,48 @@
+---
+/**
+ * Logo: se carichi src/assets/logo.svg (o .png/.webp) viene usato quello,
+ * altrimenti viene mostrato il logotipo tipografico.
+ */
+import { Image } from 'astro:assets';
+interface Props { class?: string; size?: 'md' | 'lg' }
+const { class: className = '', size = 'md' } = Astro.props;
+const files = import.meta.glob<{ default: ImageMetadata }>('/src/assets/logo.{svg,png,webp}', { eager: true });
+const file = Object.values(files)[0]?.default;
+---
+{file ? (
+  <Image src={file} alt="Laviamola" class:list={['logo-img', `logo-img--${size}`, className]} loading="eager" />
+) : (
+  <span class:list={['wordmark', `wordmark--${size}`, className]}>
+    <svg class="wordmark__drop" viewBox="0 0 32 40" aria-hidden="true">
+      <defs>
+        <linearGradient id="lg-drop" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#f3e4bf" />
+          <stop offset=".5" stop-color="#ddbb72" />
+          <stop offset="1" stop-color="#a9822f" />
+        </linearGradient>
+      </defs>
+      <path d="M16 1.5C16 1.5 3 16.2 3 25.2A13 13 0 0 0 29 25.2C29 16.2 16 1.5 16 1.5Z" fill="none" stroke="url(#lg-drop)" stroke-width="2" />
+      <path d="M10.5 26.5a6 6 0 0 0 5 5" fill="none" stroke="url(#lg-drop)" stroke-width="2" stroke-linecap="round" />
+    </svg>
+    <span class="wordmark__text">Laviamola</span>
+  </span>
+)}
+
+<style>
+  .wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.75rem;
+    letter-spacing: 0.01em;
+    line-height: 1;
+    color: var(--text);
+  }
+  .wordmark--lg { font-size: 2.5rem; }
+  .wordmark__drop { width: 0.72em; height: 0.9em; flex: none; }
+  .wordmark__text { transform: translateY(0.04em); }
+  .logo-img--md { height: 44px; width: auto; }
+  .logo-img--lg { height: 64px; width: auto; }
+</style>

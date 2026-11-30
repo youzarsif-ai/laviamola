@@ -1,0 +1,174 @@
+---
+/**
+ * Visual dell'hero: pannello di vernice lucida con gocce d'acqua (effetto idrorepellente)
+ * e riflesso di luce che scorre. Se carichi src/assets/foto/hero.(jpg|webp|png)
+ * la foto prende il posto dell'illustrazione.
+ */
+import { Picture } from 'astro:assets';
+import Icon from './Icon.astro';
+import { SITE } from '../data/site';
+
+const files = import.meta.glob<{ default: ImageMetadata }>('/src/assets/foto/hero.{jpg,jpeg,png,webp,avif}', { eager: true });
+const hero = Object.values(files)[0]?.default;
+
+// Gocce generate in modo deterministico (stesso risultato a ogni build)
+let seed = 7;
+const rand = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+const drops = Array.from({ length: 46 }, () => {
+  const r = 3 + Math.pow(rand(), 2.2) * 26;
+  return { x: rand() * 600, y: rand() * 720, rx: r, ry: r * (0.86 + rand() * 0.12) };
+});
+---
+<div class="hero-visual" data-reveal="scale" style="--delay:250ms">
+  <div class="hero-visual__panel" data-parallax="0.06">
+    {hero ? (
+      <Picture src={hero} alt="Auto lucidata da Laviamola a Crema" formats={['avif', 'webp']} widths={[640, 960, 1280]} sizes="(min-width: 960px) 45vw, 100vw" loading="eager" fetchpriority="high" />
+    ) : (
+      <svg viewBox="0 0 600 720" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Gocce d’acqua su vernice blu lucida trattata con protezione nanotecnologica">
+        <defs>
+          <linearGradient id="hv-paint" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#1c2d52" />
+            <stop offset=".45" stop-color="#0d1832" />
+            <stop offset="1" stop-color="#050913" />
+          </linearGradient>
+          <linearGradient id="hv-reflect" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#fff" stop-opacity="0" />
+            <stop offset=".5" stop-color="#e9f0ff" stop-opacity=".22" />
+            <stop offset="1" stop-color="#fff" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="hv-gold" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#ddbb72" stop-opacity="0" />
+            <stop offset=".5" stop-color="#ebd49f" stop-opacity=".55" />
+            <stop offset="1" stop-color="#ddbb72" stop-opacity="0" />
+          </linearGradient>
+          <radialGradient id="hv-drop" cx="50%" cy="58%" r="55%">
+            <stop offset="0" stop-color="#2a4070" stop-opacity=".25" />
+            <stop offset=".75" stop-color="#0b1530" stop-opacity=".55" />
+            <stop offset="1" stop-color="#9fb4e0" stop-opacity=".55" />
+          </radialGradient>
+          <radialGradient id="hv-spec" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#fff" stop-opacity=".95" />
+            <stop offset="1" stop-color="#fff" stop-opacity="0" />
+          </radialGradient>
+          <filter id="hv-soft"><feGaussianBlur stdDeviation="14" /></filter>
+        </defs>
+        <rect width="600" height="720" fill="url(#hv-paint)" />
+        <!-- linee di carrozzeria e riflessi -->
+        <path d="M-40 250 C 160 180, 420 190, 660 120" stroke="url(#hv-reflect)" stroke-width="70" fill="none" filter="url(#hv-soft)" />
+        <path d="M-40 520 C 200 470, 380 520, 660 430" stroke="url(#hv-reflect)" stroke-width="40" fill="none" filter="url(#hv-soft)" opacity=".7" />
+        <path d="M-20 600 C 180 560, 400 600, 640 520" stroke="url(#hv-gold)" stroke-width="1.2" fill="none" />
+        <path d="M-20 612 C 180 572, 400 612, 640 532" stroke="#000" stroke-opacity=".35" stroke-width="2" fill="none" />
+        {drops.map((d) => (
+          <g transform={`translate(${d.x.toFixed(1)} ${d.y.toFixed(1)})`}>
+            <ellipse cx="0" cy={(d.ry * 0.35).toFixed(1)} rx={(d.rx * 1.05).toFixed(1)} ry={(d.ry * 0.9).toFixed(1)} fill="#000" opacity=".28" />
+            <ellipse cx="0" cy="0" rx={d.rx.toFixed(1)} ry={d.ry.toFixed(1)} fill="url(#hv-drop)" />
+            <ellipse cx={(-d.rx * 0.32).toFixed(1)} cy={(-d.ry * 0.38).toFixed(1)} rx={(d.rx * 0.32).toFixed(1)} ry={(d.ry * 0.22).toFixed(1)} fill="url(#hv-spec)" />
+            <ellipse cx={(d.rx * 0.3).toFixed(1)} cy={(d.ry * 0.5).toFixed(1)} rx={(d.rx * 0.28).toFixed(1)} ry={(d.ry * 0.12).toFixed(1)} fill="#cfe0ff" opacity=".35" />
+          </g>
+        ))}
+      </svg>
+    )}
+    <span class="hero-visual__sweep" aria-hidden="true"></span>
+  </div>
+
+  <div class="hero-visual__chip hero-visual__chip--a glass" aria-hidden="true">
+    <span class="hero-visual__chip-icon"><Icon name="clock" /></span>
+    <span><strong>Aperti 7 giorni su 7</strong><small>{SITE.hours.open} – {SITE.hours.close}</small></span>
+  </div>
+  <div class="hero-visual__chip hero-visual__chip--b glass" aria-hidden="true">
+    <span class="hero-visual__chip-icon"><Icon name="hand" /></span>
+    <span><strong>100% a mano</strong><small>Interni ed esterni</small></span>
+  </div>
+</div>
+
+<style>
+  .hero-visual {
+    position: relative;
+    width: 100%;
+    max-width: 560px;
+    margin-inline: auto;
+    aspect-ratio: 5 / 6;
+  }
+  .hero-visual__panel {
+    position: absolute;
+    inset: 0;
+    border-radius: 200px 200px 28px 28px;
+    overflow: hidden;
+    border: 1px solid rgb(221 187 114 / 0.25);
+    box-shadow:
+      0 40px 80px -30px rgb(0 0 0 / 0.8),
+      inset 0 1px 0 rgb(255 255 255 / 0.08);
+    will-change: transform;
+  }
+  .hero-visual__panel svg,
+  .hero-visual__panel :global(picture),
+  .hero-visual__panel :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .hero-visual__panel::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 55%, rgb(6 10 19 / 0.55));
+    pointer-events: none;
+  }
+  .hero-visual__sweep {
+    position: absolute;
+    inset: -20% -60%;
+    background: linear-gradient(105deg, transparent 42%, rgb(255 255 255 / 0.16) 49%, rgb(235 212 159 / 0.22) 50%, rgb(255 255 255 / 0.1) 51%, transparent 58%);
+    transform: translateX(-60%);
+    pointer-events: none;
+    mix-blend-mode: screen;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-visual__sweep { animation: sweep 7s var(--ease-in-out) 1.2s infinite; }
+    .hero-visual__chip--a { animation: float 7s ease-in-out infinite; }
+    .hero-visual__chip--b { animation: float 8s ease-in-out -3s infinite; }
+  }
+  @keyframes sweep {
+    0% { transform: translateX(-60%); }
+    45%, 100% { transform: translateX(60%); }
+  }
+  @keyframes float {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -10px; }
+  }
+  .glass {
+    background: rgb(17 29 53 / 0.72);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+    border: 1px solid rgb(255 255 255 / 0.1);
+    box-shadow: var(--shadow-2);
+  }
+  .hero-visual__chip {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.1rem 0.75rem 0.75rem;
+    border-radius: 18px;
+    font-size: var(--fs-sm);
+    line-height: 1.3;
+  }
+  .hero-visual__chip strong { display: block; font-weight: 700; }
+  .hero-visual__chip small { color: var(--text-soft); font-size: var(--fs-xs); }
+  .hero-visual__chip-icon {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--gold-300), var(--gold-500));
+    color: var(--navy-950);
+  }
+  .hero-visual__chip-icon :global(svg) { width: 22px; height: 22px; }
+  .hero-visual__chip--a { top: 14%; left: -6%; }
+  .hero-visual__chip--b { bottom: 12%; right: -5%; }
+  @media (max-width: 520px) {
+    .hero-visual { aspect-ratio: 1 / 1; }
+    .hero-visual__chip--a { left: 0; }
+    .hero-visual__chip--b { right: 0; }
+  }
+</style>

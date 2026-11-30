@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { waLink } from '../data/site';
+---
+<Base title="Pagina non trovata | Laviamola" description="La pagina che cerchi non esiste o è stata spostata." noindex>
+  <section class="nf grain">
+    <div class="bg-aurora" aria-hidden="true"></div>
+    <div class="container nf__inner">
+      <p class="nf__code" data-reveal="scale">404</p>
+      <h1 class="h2" data-reveal style="--i:1">Questa pagina è <em>sparita</em>, come lo sporco.</h1>
+      <p class="lead" data-reveal style="--i:2">Il link potrebbe essere errato o la pagina è stata spostata. Torna alla home o scrivici direttamente.</p>
+      <div class="btn-row" data-reveal style="--i:3">
+        <a href="/" class="btn btn--gold">Torna alla home</a>
+        <a href={waLink()} class="btn btn--ghost" target="_blank" rel="noopener" data-track="click_whatsapp" data-track-label="404"><Icon name="whatsapp-logo" weight="regular" /> WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf { position: relative; overflow: hidden; min-height: 90svh; display: grid; place-items: center; padding: calc(var(--header-h) + 3rem) 0 4rem; }
+  .nf__inner { position: relative; display: grid; gap: 1.5rem; justify-items: center; text-align: center; }
+  .nf__code {
+    font-family: var(--font-display);
+    font-size: clamp(7rem, 4rem + 18vw, 16rem);
+    line-height: 0.85;
+    font-style: italic;
+    background: linear-gradient(135deg, var(--gold-200), var(--gold-500));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .nf .lead { margin-inline: auto; }
+  .nf .btn-row { justify-content: center; }
+</style>

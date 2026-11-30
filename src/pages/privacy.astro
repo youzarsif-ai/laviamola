@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { SITE, fullAddress } from '../data/site';
+---
+<Base title="Informativa privacy | Laviamola" description="Informativa sul trattamento dei dati personali del sito laviamola.it ai sensi del Regolamento UE 2016/679 (GDPR).">
+  <PageHero eyebrow="Note legali" lines={['Informativa <em>privacy</em>']} icon="shield-check"
+    crumbs={[{ label: 'Privacy', href: '/privacy/' }]} />
+  <section class="section section--tight">
+    <div class="container prose">
+      <p>Ultimo aggiornamento: 30 novembre 2026</p>
+      <p>Questa informativa descrive come vengono trattati i dati personali degli utenti che visitano il sito <strong>laviamola.it</strong> e che ci contattano, ai sensi degli artt. 13 e 14 del Regolamento (UE) 2016/679 (“GDPR”).</p>
+
+      <h2>Titolare del trattamento</h2>
+      <p>{SITE.legalName} — {fullAddress} — P.IVA / C.F. {SITE.vat}<br />Email: <a href={`mailto:${SITE.email}`}>{SITE.email}</a> — Telefono: {SITE.phone}</p>
+
+      <h2>Quali dati trattiamo</h2>
+      <h3>Dati di navigazione</h3>
+      <p>I sistemi informatici che gestiscono il sito (incluso il fornitore di hosting e rete di distribuzione Cloudflare) acquisiscono alcuni dati tecnici la cui trasmissione è implicita nell’uso dei protocolli Internet, come indirizzo IP, tipo di browser e orario della richiesta. Sono usati per garantire il funzionamento e la sicurezza del sito.</p>
+      <h3>Dati forniti volontariamente</h3>
+      <p>Quando compili il modulo di preventivo o ci contatti via WhatsApp, telefono o email trattiamo i dati che ci comunichi: nome, numero di telefono, email (facoltativa), dati del veicolo, servizi richiesti, preferenze di data e il contenuto del messaggio.</p>
+      <h3>Dati statistici (solo con consenso)</h3>
+      <p>Se lo accetti tramite il banner cookie, usiamo Google Analytics 4 per raccogliere statistiche aggregate sull’uso del sito (pagine visitate, clic sui pulsanti di contatto). Dettagli nella <a href="/cookie/">cookie policy</a>.</p>
+
+      <h2>Finalità e basi giuridiche</h2>
+      <ul>
+        <li><strong>Rispondere alle richieste e preparare preventivi</strong> — esecuzione di misure precontrattuali su tua richiesta (art. 6.1.b GDPR).</li>
+        <li><strong>Erogare i servizi richiesti e adempiere agli obblighi fiscali</strong> — esecuzione del contratto e obbligo di legge (art. 6.1.b e 6.1.c).</li>
+        <li><strong>Sicurezza e funzionamento del sito</strong> — legittimo interesse del titolare (art. 6.1.f).</li>
+        <li><strong>Statistiche di utilizzo</strong> — consenso (art. 6.1.a), revocabile in qualsiasi momento.</li>
+      </ul>
+
+      <h2>Destinatari e servizi di terze parti</h2>
+      <ul>
+        <li><strong>WhatsApp (Meta Platforms Ireland Ltd.)</strong>: se scegli di contattarci via WhatsApp, il messaggio transita sulla piattaforma secondo l’informativa di WhatsApp.</li>
+        <li><strong>Web3Forms</strong>: servizio usato per recapitare via email le richieste inviate con il modulo.</li>
+        <li><strong>Cloudflare, Inc.</strong>: hosting e distribuzione del sito.</li>
+        <li><strong>Google Ireland Ltd.</strong>: Google Analytics (solo con consenso) e Google Maps (solo se scegli di caricare la mappa).</li>
+      </ul>
+      <p>Alcuni di questi fornitori possono trattare dati al di fuori dello Spazio Economico Europeo, sulla base delle garanzie previste dal GDPR (decisioni di adeguatezza, incluso l’EU-US Data Privacy Framework, o clausole contrattuali standard). I dati non vengono venduti né diffusi.</p>
+
+      <h2>Conservazione</h2>
+      <p>I dati delle richieste di preventivo sono conservati per il tempo necessario a gestirle e, se non seguiti da un servizio, non oltre 24 mesi. I dati legati a servizi prestati sono conservati per i tempi previsti dalla normativa fiscale (10 anni).</p>
+
+      <h2>I tuoi diritti</h2>
+      <p>Puoi chiedere in qualsiasi momento l’accesso, la rettifica, la cancellazione, la limitazione del trattamento, la portabilità dei dati e opporti al trattamento (artt. 15–22 GDPR), nonché revocare il consenso, scrivendo a <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Hai inoltre diritto di proporre reclamo al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it" target="_blank" rel="noopener">garanteprivacy.it</a>).</p>
+
+      <h2>Natura del conferimento</h2>
+      <p>Il conferimento di nome e telefono è necessario per rispondere alla tua richiesta; gli altri dati sono facoltativi.</p>
+    </div>
+  </section>
+</Base>

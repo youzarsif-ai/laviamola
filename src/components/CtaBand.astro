@@ -1,0 +1,62 @@
+---
+import Icon from './Icon.astro';
+import { SITE, waLink } from '../data/site';
+interface Props { title?: string; text?: string; waText?: string }
+const {
+  title = 'Prenota il lavaggio della tua auto a Crema',
+  text = 'Scrivici su WhatsApp: ti rispondiamo con disponibilità e un preventivo chiaro, senza impegno.',
+  waText,
+} = Astro.props;
+---
+<section class="cta-band section--tight" aria-labelledby="cta-title">
+  <div class="container">
+    <div class="cta-band__box grain">
+      <div class="cta-band__glow" aria-hidden="true"></div>
+      <div class="cta-band__copy">
+        <p class="eyebrow" data-reveal>Sempre aperti, 7 giorni su 7</p>
+        <h2 id="cta-title" class="h2" data-reveal style="--i:1">{title}</h2>
+        <p class="lead" data-reveal style="--i:2">{text}</p>
+      </div>
+      <div class="cta-band__actions" data-reveal style="--i:3">
+        <a href={waLink(waText)} class="btn btn--gold" target="_blank" rel="noopener" data-magnetic data-track="click_whatsapp" data-track-label="cta_band">
+          <Icon name="whatsapp-logo" weight="regular" /> Scrivici su WhatsApp
+        </a>
+        <a href={SITE.phoneHref} class="btn btn--ghost" data-track="click_call" data-track-label="cta_band">
+          <Icon name="phone" /> <span class="tabular">{SITE.phone}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-band__box {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    gap: 2rem;
+    align-items: end;
+    padding: clamp(2rem, 1.2rem + 4vw, 5rem);
+    border-radius: calc(var(--r-lg) + 8px);
+    background:
+      radial-gradient(80% 120% at 100% 0%, rgb(201 161 74 / 0.22), transparent 55%),
+      linear-gradient(135deg, var(--navy-800), var(--navy-950));
+    border: 1px solid var(--line-gold);
+  }
+  .cta-band__glow {
+    position: absolute;
+    width: 520px;
+    height: 520px;
+    right: -160px;
+    bottom: -260px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgb(221 187 114 / 0.25), transparent 65%);
+    pointer-events: none;
+  }
+  .cta-band__copy { position: relative; display: grid; gap: 1rem; max-width: 640px; }
+  .cta-band__actions { position: relative; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  @media (min-width: 1000px) {
+    .cta-band__box { grid-template-columns: 1fr auto; }
+    .cta-band__actions { flex-direction: column; }
+  }
+</style>

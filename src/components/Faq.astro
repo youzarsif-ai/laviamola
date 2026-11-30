@@ -1,0 +1,61 @@
+---
+import Icon from './Icon.astro';
+interface Props { items: { q: string; a: string }[]; }
+const { items } = Astro.props;
+---
+<div class="faq" data-stagger>
+  {items.map((item) => (
+    <details class="faq__item">
+      <summary>
+        <span>{item.q}</span>
+        <span class="faq__icon" aria-hidden="true"><Icon name="plus" weight="regular" /></span>
+      </summary>
+      <div class="faq__body"><p>{item.a}</p></div>
+    </details>
+  ))}
+</div>
+
+<style>
+  .faq { display: grid; border-top: 1px solid var(--line); }
+  .faq__item { border-bottom: 1px solid var(--line); }
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    min-height: 72px;
+    padding-block: 1.25rem;
+    cursor: pointer;
+    list-style: none;
+    font-size: var(--fs-md);
+    font-weight: 650;
+    line-height: 1.35;
+    transition: color var(--dur-2) var(--ease-out);
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { color: var(--accent); }
+  .faq__icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--line-gold);
+    color: var(--accent);
+    transition: transform var(--dur-3) var(--ease-out), background-color var(--dur-2);
+  }
+  .faq__icon :global(svg) { width: 18px; height: 18px; }
+  details[open] .faq__icon { transform: rotate(45deg); background: rgb(221 187 114 / 0.1); }
+  .faq__body { padding: 0 3.5rem 1.5rem 0; color: var(--text-soft); max-width: 70ch; }
+  /* apertura animata dove supportata */
+  @supports (interpolate-size: allow-keywords) {
+    .faq { interpolate-size: allow-keywords; }
+    .faq__item::details-content {
+      height: 0;
+      overflow: clip;
+      transition: height var(--dur-3) var(--ease-out), content-visibility var(--dur-3) allow-discrete;
+    }
+    .faq__item[open]::details-content { height: auto; }
+  }
+</style>

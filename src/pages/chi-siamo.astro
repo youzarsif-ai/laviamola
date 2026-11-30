@@ -1,0 +1,109 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import Photo from '../components/Photo.astro';
+import Location from '../components/Location.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { SITE } from '../data/site';
+
+const values = [
+  { icon: 'hand-heart', title: 'Cura', text: 'Ogni auto viene trattata a mano, con il tempo che serve. I dettagli non sono un extra: sono il nostro lavoro.' },
+  { icon: 'seal-check', title: 'Onestà', text: 'Ti diciamo cosa possiamo ottenere e quanto costa, prima di iniziare. Se una macchia non va via del tutto, te lo diciamo.' },
+  { icon: 'sparkle', title: 'Passione', text: 'Ci piace restituire un’auto che sembra appena uscita dal concessionario. E vedere la faccia di chi la ritira.' },
+];
+---
+<Base
+  title="Chi siamo: Laviamola, car detailing a mano a Crema"
+  description="Laviamola di Youssef Gharmin: car detailing e lavaggio auto a mano a Crema, all’interno dell’autolavaggio Auto Lavami. Qualità artigianale, prodotti professionali, prezzi onesti."
+>
+  <PageHero
+    eyebrow="Chi siamo"
+    lines={['Laviamola, car detailing', 'a mano a <em>Crema</em>']}
+    lead="Un’impresa giovane e artigianale, nata per offrire a Crema un lavaggio auto fatto bene: a mano, con prodotti professionali e a un prezzo giusto."
+    icon="hand-heart"
+    crumbs={[{ label: 'Chi siamo', href: '/chi-siamo/' }]}
+  />
+
+  <section class="section" aria-labelledby="storia-title">
+    <div class="container split split--wide-right">
+      <div class="about-media" data-reveal="left">
+        <Photo src="chi-siamo/youssef" alt={`${SITE.owner}, titolare di Laviamola, al lavoro`} ratio="4 / 5" icon="user" sizes="(min-width: 960px) 40vw, 100vw" />
+        <p class="about-sign">
+          <span class="about-sign__name">{SITE.owner}</span>
+          <span class="about-sign__role">Titolare di Laviamola</span>
+        </p>
+      </div>
+      <div class="stack" style="--stack:1.4rem">
+        <p class="eyebrow" data-reveal>La nostra storia</p>
+        <h2 id="storia-title" class="h2" data-reveal>Un lavoro fatto a mano, <em>come una volta</em></h2>
+        <p class="lead" data-reveal>
+          Laviamola nasce dall’idea di {SITE.owner}: portare a Crema un servizio di car detailing accurato e accessibile, per chi vuole un’auto davvero pulita senza spendere una fortuna.
+        </p>
+        <p class="muted" data-reveal>
+          Lavoriamo all’interno dell’autolavaggio <strong>“{SITE.partner}”</strong> in {SITE.address.street}. Qui, accanto ai servizi self-service, trovi la nostra postazione dedicata ai trattamenti manuali: pulizia degli interni, lavaggio dei tessuti a estrazione, sanificazione all’ozono, lucidatura e protezioni nanotecnologiche.
+        </p>
+        <p class="muted" data-reveal>
+          Ci rivolgiamo a famiglie e pendolari, ad aziende con flotte e mezzi di lavoro e agli appassionati che vogliono una vernice perfetta. A tutti offriamo la stessa cosa: attenzione al dettaglio, consigli sinceri e un ottimo rapporto qualità-prezzo.
+        </p>
+        <blockquote class="about-quote" data-reveal>
+          <Icon name="quotes" weight="fill" />
+          <p>Ogni auto trattata come fosse la nostra. Se non è perfetta, non è finita.</p>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="section theme-light" aria-labelledby="valori-title">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <p class="eyebrow" data-reveal>I nostri valori</p>
+        <h2 id="valori-title" class="h2" data-reveal>Cura, onestà, <em>passione</em></h2>
+      </div>
+      <div class="grid grid--3" data-stagger>
+        {values.map((v) => (
+          <article class="card value">
+            <span class="icon-badge"><Icon name={v.icon} /></span>
+            <h3 class="h-serif-3">{v.title}</h3>
+            <p class="muted">{v.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Dove siamo">
+    <div class="container">
+      <Location />
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .about-media { position: relative; }
+  .about-sign {
+    position: absolute;
+    left: 1.25rem;
+    bottom: 1.25rem;
+    display: grid;
+    padding: 0.9rem 1.25rem;
+    border-radius: var(--r-md);
+    background: rgb(6 10 19 / 0.75);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--line-gold);
+  }
+  .about-sign__name { font-family: var(--font-display); font-size: 1.5rem; font-style: italic; color: var(--gold-300); line-height: 1.1; }
+  .about-sign__role { font-size: var(--fs-xs); letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-soft); }
+  .about-quote {
+    position: relative;
+    margin-top: 2rem !important;
+    padding: 1.75rem 0 0 0;
+    border-top: 1px solid var(--line-gold);
+  }
+  .about-quote :global(svg) { width: 36px; height: 36px; color: var(--gold-400); opacity: 0.5; margin-bottom: 0.5rem; }
+  .about-quote p { font-family: var(--font-display); font-style: italic; font-size: var(--fs-xl); line-height: 1.2; }
+  .value { display: grid; gap: 1rem; align-content: start; text-align: left; }
+</style>

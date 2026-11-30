@@ -1,0 +1,159 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { SITE, NAV, fullAddress, waLink } from '../data/site';
+import { SERVICES } from '../data/services';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer grain">
+  <div class="container">
+    <div class="site-footer__top">
+      <div class="site-footer__brand">
+        <Logo size="lg" />
+        <p class="muted">
+          Lavaggio auto a mano e car detailing a Crema. Cura meticolosa per interni ed esterni, con prodotti professionali e prezzi onesti.
+        </p>
+        <div class="site-footer__social">
+          <a href={SITE.social.instagram} target="_blank" rel="noopener" aria-label="Instagram di Laviamola" data-track="click_social" data-track-label="instagram">
+            <Icon name="instagram-logo" />
+          </a>
+          <a href={SITE.social.facebook} target="_blank" rel="noopener" aria-label="Facebook di Laviamola" data-track="click_social" data-track-label="facebook">
+            <Icon name="facebook-logo" />
+          </a>
+          <span class="small muted">{SITE.social.handle}</span>
+        </div>
+      </div>
+
+      <nav class="site-footer__col" aria-label="Servizi">
+        <h2 class="site-footer__title">Servizi</h2>
+        <ul>
+          {SERVICES.map((s) => <li><a href={`/servizi/${s.slug}/`}>{s.name}</a></li>)}
+        </ul>
+      </nav>
+
+      <nav class="site-footer__col" aria-label="Pagine">
+        <h2 class="site-footer__title">Laviamola</h2>
+        <ul>
+          {NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+        </ul>
+      </nav>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__title">Contatti</h2>
+        <ul class="site-footer__contacts">
+          <li>
+            <Icon name="map-pin" />
+            <a href={SITE.mapsUrl} target="_blank" rel="noopener" data-track="click_directions" data-track-label="footer">
+              {SITE.address.street}<br />{SITE.address.cap} {SITE.address.city} ({SITE.address.province})
+              <span class="small muted">c/o autolavaggio {SITE.partner}</span>
+            </a>
+          </li>
+          <li><Icon name="phone" /><a href={SITE.phoneHref} class="tabular" data-track="click_call" data-track-label="footer">{SITE.phone}</a></li>
+          <li><Icon name="whatsapp-logo" /><a href={waLink()} target="_blank" rel="noopener" data-track="click_whatsapp" data-track-label="footer">WhatsApp</a></li>
+          <li><Icon name="envelope-simple" /><a href={`mailto:${SITE.email}`} data-track="click_email" data-track-label="footer">{SITE.email}</a></li>
+          <li>
+            <Icon name="clock" />
+            <span>
+              {SITE.hours.label} {SITE.hours.open}–{SITE.hours.close}<br />
+              <span class="small muted">Telefono e WhatsApp: {SITE.hours.phone}</span>
+            </span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <hr class="hairline" />
+
+    <div class="site-footer__bottom small">
+      <p>
+        © {year} {SITE.legalName} · P.IVA / C.F. {SITE.vat} · {fullAddress}
+      </p>
+      <ul>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/cookie/">Cookie</a></li>
+        {SITE.gaId && <li><button type="button" data-cookie-open>Preferenze cookie</button></li>}
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    position: relative;
+    background: var(--navy-950);
+    padding-top: clamp(4rem, 3rem + 4vw, 6.5rem);
+    padding-bottom: calc(2rem + var(--actionbar-h, 0px));
+    border-top: 1px solid var(--line);
+  }
+  .site-footer__top {
+    display: grid;
+    gap: 3rem;
+    padding-bottom: 3.5rem;
+  }
+  @media (min-width: 768px) {
+    .site-footer__top { grid-template-columns: 1fr 1fr; }
+  }
+  @media (min-width: 1100px) {
+    .site-footer__top { grid-template-columns: 1.4fr 1fr 0.8fr 1.3fr; }
+  }
+  .site-footer__brand { display: grid; gap: 1.25rem; align-content: start; max-width: 38ch; }
+  .site-footer__social { display: flex; align-items: center; gap: 0.5rem; }
+  .site-footer__social a {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--line-gold);
+    color: var(--gold-400);
+    transition: background-color var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out);
+  }
+  .site-footer__social a:hover { background: var(--gold-400); color: var(--navy-950); }
+  .site-footer__social :global(svg) { width: 20px; height: 20px; }
+  .site-footer__title {
+    font-family: var(--font-body);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-400);
+    margin-bottom: 1.25rem;
+  }
+  .site-footer__col ul { list-style: none; padding: 0; display: grid; gap: 0.25rem; }
+  .site-footer__col a {
+    display: inline-block;
+    padding-block: 0.35rem;
+    color: var(--text-soft);
+    text-decoration: none;
+    transition: color var(--dur-2) var(--ease-out);
+  }
+  .site-footer__col a:hover { color: var(--text); }
+  .site-footer__contacts li {
+    display: grid;
+    grid-template-columns: 20px 1fr;
+    gap: 0.75rem;
+    align-items: start;
+    color: var(--text-soft);
+    padding-block: 0.3rem;
+  }
+  .site-footer__contacts :global(svg) { width: 20px; height: 20px; color: var(--gold-400); margin-top: 0.4rem; }
+  .site-footer__contacts a { padding-block: 0.15rem; }
+  .site-footer__contacts .small { display: block; }
+  .site-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    justify-content: space-between;
+    padding-top: 1.75rem;
+    color: var(--text-faint);
+  }
+  .site-footer__bottom ul { display: flex; gap: 1.25rem; list-style: none; padding: 0; }
+  .site-footer__bottom a,
+  .site-footer__bottom button {
+    color: var(--text-soft);
+    text-decoration: underline;
+    text-decoration-color: var(--line-gold);
+    font-size: inherit;
+    padding: 0.5rem 0;
+  }
+</style>

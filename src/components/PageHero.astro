@@ -1,0 +1,96 @@
+---
+/** Intestazione delle pagine interne, con breadcrumb (anche in JSON-LD). */
+import Icon from './Icon.astro';
+import { SITE } from '../data/site';
+interface Props {
+  eyebrow: string;
+  lines: string[];
+  lead?: string;
+  crumbs: { label: string; href: string }[];
+  icon?: string;
+}
+const { eyebrow, lines, lead, crumbs, icon = 'drop' } = Astro.props;
+const all = [{ label: 'Home', href: '/' }, ...crumbs];
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: all.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.label, item: new URL(c.href, SITE.url).href })),
+};
+---
+<section class="page-hero grain">
+  <div class="bg-aurora" aria-hidden="true"></div>
+  <div class="page-hero__emblem" aria-hidden="true" data-reveal="scale" style="--delay:200ms">
+    <svg class="page-hero__ring" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="96" fill="none" stroke="url(#ph-ring)" stroke-width=".6" stroke-dasharray="2 6" />
+      <circle cx="100" cy="100" r="78" fill="none" stroke="rgb(221 187 114 / .18)" stroke-width=".5" />
+      <defs><linearGradient id="ph-ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ebd49f" /><stop offset="1" stop-color="#ebd49f" stop-opacity="0" /></linearGradient></defs>
+    </svg>
+    <span class="page-hero__glyph"><Icon name={icon} weight="thin" /></span>
+  </div>
+  <div class="container page-hero__inner">
+    <nav aria-label="Percorso" class="crumbs" data-reveal="fade">
+      <ol>
+        {all.map((c, i) => (
+          <li>
+            {i < all.length - 1 ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}
+            {i < all.length - 1 && <Icon name="caret-right" />}
+          </li>
+        ))}
+      </ol>
+    </nav>
+    <p class="eyebrow" data-reveal style="--i:1">{eyebrow}</p>
+    <h1 data-split>
+      {lines.map((l) => <span class="line"><span set:html={l} /></span>)}
+    </h1>
+    {lead && <p class="lead" data-reveal style="--i:3">{lead}</p>}
+    <slot />
+  </div>
+  <hr class="hairline page-hero__line" data-draw style="--delay:300ms" />
+</section>
+<script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />
+
+<style>
+  .page-hero {
+    position: relative;
+    overflow: hidden;
+    padding-top: calc(var(--header-h) + clamp(3rem, 2rem + 5vw, 6.5rem));
+    padding-bottom: clamp(3.5rem, 2.5rem + 4vw, 6rem);
+  }
+  .page-hero__inner { position: relative; z-index: 1; display: grid; gap: 1.25rem; justify-items: start; }
+  .page-hero h1 { font-size: var(--fs-3xl); max-width: 22ch; }
+  .page-hero__emblem {
+    position: absolute;
+    top: 50%;
+    right: max(var(--gutter), calc((100vw - var(--container)) / 2));
+    width: clamp(260px, 26vw, 400px);
+    aspect-ratio: 1;
+    margin-top: calc(var(--header-h) / 2);
+    translate: 0 -50%;
+    display: none;
+    place-items: center;
+    z-index: 0;
+  }
+  @media (min-width: 1100px) { .page-hero__emblem { display: grid; } }
+  .page-hero__ring { position: absolute; inset: 0; width: 100%; height: 100%; }
+  @media (prefers-reduced-motion: no-preference) {
+    .page-hero__ring { animation: ring-spin 60s linear infinite; }
+  }
+  @keyframes ring-spin { to { rotate: 360deg; } }
+  .page-hero__glyph {
+    display: grid;
+    place-items: center;
+    width: 64%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    color: var(--gold-300);
+    background: radial-gradient(circle at 35% 30%, rgb(221 187 114 / 0.12), transparent 65%);
+  }
+  .page-hero__glyph :global(svg) { width: 58%; height: 58%; opacity: 0.85; }
+  .page-hero__line { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; }
+  .crumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem; list-style: none; padding: 0; font-size: var(--fs-xs); }
+  .crumbs li { display: inline-flex; align-items: center; gap: 0.25rem; color: var(--text-faint); }
+  .crumbs a { color: var(--text-soft); text-decoration: none; padding: 0.4rem 0; }
+  .crumbs a:hover { color: var(--gold-400); }
+  .crumbs :global(svg) { width: 12px; height: 12px; }
+  .crumbs [aria-current] { color: var(--gold-400); }
+</style>

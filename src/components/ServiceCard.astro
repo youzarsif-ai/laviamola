@@ -1,0 +1,60 @@
+---
+import Icon from './Icon.astro';
+import type { Service } from '../data/services';
+interface Props { service: Service; index?: number }
+const { service: s, index = 0 } = Astro.props;
+---
+<article class="card card--glow card--lift svc">
+  <div class="svc__top">
+    <span class="icon-badge"><Icon name={s.icon} /></span>
+    <span class="svc__num tabular" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+  </div>
+  <h3 class="svc__title">
+    <a href={`/servizi/${s.slug}/`} class="svc__link">{s.name}</a>
+  </h3>
+  <p class="muted">{s.short}</p>
+  <div class="svc__foot">
+    <span class="svc__price">
+      {s.price ? (
+        <>{!s.priceNote && <small>A partire da </small>}<strong>{s.price.replace('da ', '')}</strong>{s.priceNote && <small> {s.priceNote}</small>}</>
+      ) : (
+        <small>Su preventivo</small>
+      )}
+    </span>
+    <span class="svc__go" aria-hidden="true"><Icon name="arrow-right" weight="regular" /></span>
+  </div>
+</article>
+
+<style>
+  .svc { display: grid; gap: 1rem; grid-template-rows: auto auto 1fr auto; }
+  .svc__top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.5rem; }
+  .svc__num { font-family: var(--font-display); font-size: 1.5rem; color: var(--text-faint); }
+  .svc__title { font-family: var(--font-display); font-size: var(--fs-lg); font-weight: 500; line-height: 1.15; letter-spacing: -0.01em; }
+  .svc__link { text-decoration: none; }
+  .svc__link::after { content: ''; position: absolute; inset: 0; border-radius: inherit; z-index: 1; }
+  .svc__link:focus-visible { outline: none; }
+  .svc:has(.svc__link:focus-visible) { outline: 2px solid var(--focus); outline-offset: 3px; }
+  .svc__foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1.25rem;
+    margin-top: 0.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .svc__price { color: var(--accent); }
+  .svc__price strong { font-family: var(--font-display); font-size: 1.6rem; font-weight: 600; }
+  .svc__price small { font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-soft); }
+  .svc__go {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid var(--line-gold);
+    color: var(--accent);
+    transition: background-color var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out), transform var(--dur-3) var(--ease-out);
+  }
+  .svc__go :global(svg) { width: 18px; height: 18px; }
+  .svc:hover .svc__go { background: var(--gold-400); color: var(--navy-950); transform: rotate(-45deg); }
+</style>

@@ -1,0 +1,60 @@
+---
+/**
+ * Banner cookie conforme alle Linee guida del Garante Privacy (2021):
+ * "Accetta" e "Rifiuta" con pari evidenza, chiusura con X = rifiuto,
+ * nessun cookie di analisi prima del consenso.
+ */
+import Icon from './Icon.astro';
+---
+<div class="cookie" data-cookie hidden role="dialog" aria-modal="false" aria-labelledby="cookie-title" aria-describedby="cookie-desc">
+  <button class="cookie__close" type="button" data-cookie-reject aria-label="Chiudi e rifiuta i cookie non necessari">
+    <Icon name="x" />
+  </button>
+  <h2 id="cookie-title" class="cookie__title">La tua privacy</h2>
+  <p id="cookie-desc" class="small muted">
+    Usiamo solo cookie tecnici necessari al sito. Con il tuo consenso attiviamo anche Google Analytics, per capire in forma aggregata come viene usato il sito e migliorarlo.
+    <a href="/cookie/">Cookie policy</a>.
+  </p>
+  <div class="cookie__actions">
+    <button type="button" class="btn btn--ghost btn--sm" data-cookie-reject>Rifiuta</button>
+    <button type="button" class="btn btn--gold btn--sm" data-cookie-accept>Accetta</button>
+  </div>
+</div>
+
+<style>
+  .cookie {
+    position: fixed;
+    left: clamp(0.75rem, 2vw, 2rem);
+    bottom: calc(clamp(0.75rem, 2vw, 2rem) + var(--actionbar-h, 0px));
+    z-index: var(--z-modal);
+    width: min(440px, calc(100% - 1.5rem));
+    padding: 1.5rem;
+    border-radius: var(--r-lg);
+    background: rgb(13 23 43 / 0.96);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border: 1px solid var(--line-gold);
+    box-shadow: var(--shadow-2);
+    display: grid;
+    gap: 0.75rem;
+    animation: cookie-in 600ms var(--ease-out) both;
+  }
+  .cookie[hidden] { display: none; }
+  @keyframes cookie-in { from { opacity: 0; transform: translateY(16px); } }
+  .cookie__title { font-family: var(--font-display); font-size: 1.5rem; font-weight: 500; }
+  .cookie a { color: var(--gold-400); }
+  .cookie__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 0.5rem; }
+  .cookie__close {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    color: var(--text-soft);
+  }
+  .cookie__close:hover { color: var(--text); background: rgb(255 255 255 / 0.06); }
+  .cookie__close :global(svg) { width: 20px; height: 20px; }
+</style>
