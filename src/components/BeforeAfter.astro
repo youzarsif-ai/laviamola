@@ -39,7 +39,12 @@ const id = `cmp-${Math.random().toString(36).slice(2, 8)}`;
     background: var(--navy-800);
     user-select: none;
     -webkit-user-select: none;
+    cursor: ew-resize;
+    /* lo scorrimento verticale resta alla pagina, il trascinamento orizzontale al cursore */
+    touch-action: pan-y;
   }
+  /* le immagini non devono avviare il trascinamento nativo del browser */
+  .compare__stage :global(img) { pointer-events: none; -webkit-user-drag: none; }
   .compare__stage :global(.compare__img) {
     position: absolute;
     inset: 0;
@@ -94,6 +99,7 @@ const id = `cmp-${Math.random().toString(36).slice(2, 8)}`;
     transition: transform var(--dur-2) var(--ease-spring);
   }
   .compare__knob :global(svg) { width: 24px; height: 24px; }
+  .compare.is-dragging .compare__knob { transform: translate(-50%, -50%) scale(0.94); }
   .compare__stage:hover .compare__knob,
   .compare__range:focus-visible ~ .compare__handle .compare__knob { transform: translate(-50%, -50%) scale(1.08); }
   .compare__range {
@@ -103,8 +109,8 @@ const id = `cmp-${Math.random().toString(36).slice(2, 8)}`;
     height: 100%;
     margin: 0;
     opacity: 0;
-    cursor: ew-resize;
-    touch-action: pan-y;
+    /* il trascinamento lo gestisce lo script sullo stage; l'input resta per la tastiera */
+    pointer-events: none;
   }
   .compare__stage:has(.compare__range:focus-visible) {
     outline: 2px solid var(--focus);

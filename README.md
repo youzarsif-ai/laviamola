@@ -8,7 +8,7 @@ Titoli in **Fraunces**, testi in **Manrope**; colori: navy scuro e ciano del log
 
 | URL | Contenuto |
 |---|---|
-| `/` | Home: hero, numeri, perché noi, servizi, prima/dopo, per chi, come funziona, recensioni, dove siamo, FAQ |
+| `/` | Home: hero, numeri, perché noi, servizi, vetrina prima/dopo, lavori recenti, per chi, come funziona, recensioni, dove siamo, FAQ |
 | `/servizi/` | Panoramica servizi + extra |
 | `/servizi/<servizio>/` | 6 pagine servizio con prezzo, cosa include, FAQ (dati strutturati Service + FAQPage) |
 | `/prezzi/` | Listino "a partire da" / su preventivo |

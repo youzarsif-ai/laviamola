@@ -6,6 +6,8 @@ import Photo from '../components/Photo.astro';
 import Icon from '../components/Icon.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { READY_BEFORE_AFTER, READY_PHOTOS, USED_CATEGORIES } from '../data/gallery';
+// Prima le coppie orizzontali (a tutta larghezza), poi le verticali in due colonne
+const GALLERY_PAIRS = [...READY_BEFORE_AFTER].sort((a, b) => Number(a.ratio === '4 / 5') - Number(b.ratio === '4 / 5'));
 import { SITE } from '../data/site';
 ---
 <Base
@@ -28,9 +30,10 @@ import { SITE } from '../data/site';
         <h2 id="ba-title" class="h2" data-reveal>Trascina e scopri la <em>differenza</em></h2>
       </div>
       <div class="ba-grid" data-stagger>
-        {READY_BEFORE_AFTER.map((b, i) => (
-          <BeforeAfter before={b.before} after={b.after} title={b.title} ratio={i === 0 ? '16 / 10' : '4 / 3'} class={i === 0 ? 'ba-grid__wide' : ''} sizes={i === 0 ? '(min-width: 1240px) 1200px, 100vw' : '(min-width: 960px) 50vw, 100vw'} />
-        ))}
+        {GALLERY_PAIRS.map((b) => {
+          const wide = b.ratio !== '4 / 5';
+          return <BeforeAfter before={b.before} after={b.after} title={b.title} ratio={b.ratio} class={wide ? 'ba-grid__wide' : ''} sizes={wide ? '(min-width: 1240px) 1200px, 100vw' : '(min-width: 1240px) 590px, (min-width: 700px) 50vw, 100vw'} />;
+        })}
       </div>
     </div>
   </section>
@@ -79,8 +82,8 @@ import { SITE } from '../data/site';
 </Base>
 
 <style>
-  .ba-grid { display: grid; gap: 2rem; }
-  @media (min-width: 900px) {
+  .ba-grid { display: grid; gap: 2rem 1.5rem; }
+  @media (min-width: 700px) {
     .ba-grid { grid-template-columns: 1fr 1fr; }
     .ba-grid > :global(.ba-grid__wide) { grid-column: 1 / -1; }
   }

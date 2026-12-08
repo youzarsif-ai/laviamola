@@ -17,11 +17,77 @@ export const CATEGORIES: { id: Category; label: string }[] = [
   { id: 'lucidatura', label: 'Lucidatura' },
 ];
 
-/** Coppie prima/dopo: compaiono solo quando entrambe le foto sono caricate. */
-export const BEFORE_AFTER = [
-  { title: 'Sedile in tessuto — lavaggio a estrazione', before: 'galleria/sedile-prima', after: 'galleria/sedile-dopo', category: 'tessuti' as Category },
-  { title: 'Cofano — lucidatura carrozzeria', before: 'galleria/cofano-prima', after: 'galleria/cofano-dopo', category: 'lucidatura' as Category },
-  { title: 'Tappetini — pulizia interni', before: 'galleria/tappetini-prima', after: 'galleria/tappetini-dopo', category: 'interni' as Category },
+/**
+ * Coppie prima/dopo: compaiono solo quando entrambe le foto sono caricate.
+ * Le due foto devono essere inquadrate allo stesso modo (stesso taglio e
+ * stesse dimensioni), altrimenti il cursore non combacia.
+ *  - label:   nome breve usato nei selettori
+ *  - text:    una riga che racconta il lavoro
+ *  - ratio:   proporzione delle foto ('4 / 5' verticale, '16 / 10' orizzontale)
+ *  - service: slug della pagina servizio in cui mostrare il confronto
+ */
+export type BeforeAfterPair = {
+  id: string;
+  label: string;
+  title: string;
+  text: string;
+  before: string;
+  after: string;
+  ratio: string;
+  service?: string;
+};
+
+export const BEFORE_AFTER: BeforeAfterPair[] = [
+  {
+    id: 'abitacolo',
+    label: 'Abitacolo',
+    title: 'Abitacolo — pulizia interni completa',
+    text: 'Pedaliera, moquette e plastiche liberate da terra, sabbia e polvere incrostata.',
+    before: 'galleria/abitacolo-prima',
+    after: 'galleria/abitacolo-dopo',
+    ratio: '4 / 5',
+    service: 'pulizia-interni-auto',
+  },
+  {
+    id: 'sedili-posteriori',
+    label: 'Sedili',
+    title: 'Sedili posteriori — lavaggio a estrazione',
+    text: 'Tessuti e tappeto lavati in profondità: via macchie, briciole e aloni.',
+    before: 'galleria/sedili-posteriori-prima',
+    after: 'galleria/sedili-posteriori-dopo',
+    ratio: '4 / 5',
+    service: 'lavaggio-sedili-estrazione',
+  },
+  {
+    id: 'volante',
+    label: 'Volante',
+    title: 'Volante in Alcantara — pulizia e igienizzazione',
+    text: 'La superficie più toccata dell’auto, riportata morbida, uniforme e igienizzata.',
+    before: 'galleria/volante-prima',
+    after: 'galleria/volante-dopo',
+    ratio: '4 / 5',
+    service: 'sanificazione-auto-ozono',
+  },
+  {
+    id: 'vano-motore',
+    label: 'Vano motore',
+    title: 'Vano motore — pulizia e rigenerazione',
+    text: 'Polvere e grasso rimossi a mano, plastiche rigenerate con un finish satinato.',
+    before: 'galleria/vano-motore-prima',
+    after: 'galleria/vano-motore-dopo',
+    ratio: '4 / 5',
+    service: 'lavaggio-auto-a-mano',
+  },
+  {
+    id: 'faro',
+    label: 'Faro',
+    title: 'Faro anteriore — ripristino e lucidatura',
+    text: 'Plastica ingiallita e opaca riportata trasparente: più luce e un frontale come nuovo.',
+    before: 'galleria/faro-prima',
+    after: 'galleria/faro-dopo',
+    ratio: '16 / 10',
+    service: 'lucidatura-carrozzeria',
+  },
 ];
 
 export const PHOTOS = [

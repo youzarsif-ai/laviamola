@@ -6,6 +6,8 @@ import Photo from '../../components/Photo.astro';
 import Faq from '../../components/Faq.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import ServiceCard from '../../components/ServiceCard.astro';
+import BeforeAfter from '../../components/BeforeAfter.astro';
+import { READY_BEFORE_AFTER } from '../../data/gallery';
 import { SERVICES, type Service } from '../../data/services';
 import { SITE, waLink } from '../../data/site';
 
@@ -17,6 +19,11 @@ const { service: s } = Astro.props;
 const idx = SERVICES.findIndex((x) => x.slug === s.slug);
 const others = [1, 2, 3].map((n) => SERVICES[(idx + n) % SERVICES.length]);
 const [h1a, ...h1rest] = s.h1.split(' a Crema');
+// Prima/dopo di questo servizio: una coppia verticale prende il posto della foto,
+// le coppie orizzontali vanno in una sezione a tutta larghezza
+const pairs = READY_BEFORE_AFTER.filter((b) => b.service === s.slug);
+const sidePair = pairs.find((b) => b.ratio === '4 / 5');
+const widePairs = pairs.filter((b) => b !== sidePair);
 
 const serviceLd = {
   '@type': 'Service',
@@ -77,7 +84,11 @@ const faqLd = {
       </div>
       <aside class="svc-side">
         <div class="svc-photo" data-reveal="scale">
-          <Photo src={`servizi/${s.image}`} alt={s.imageAlt} ratio="4 / 5" icon={s.icon} sizes="(min-width: 960px) 40vw, 100vw" />
+          {sidePair ? (
+            <BeforeAfter before={sidePair.before} after={sidePair.after} title={sidePair.title} ratio={sidePair.ratio} sizes="(min-width: 960px) 40vw, 100vw" />
+          ) : (
+            <Photo src={`servizi/${s.image}`} alt={s.imageAlt} ratio="4 / 5" icon={s.icon} sizes="(min-width: 960px) 40vw, 100vw" />
+          )}
         </div>
         <div class="card svc-includes" data-reveal>
           <h2 class="h3">Cosa include</h2>
@@ -88,6 +99,25 @@ const faqLd = {
       </aside>
     </div>
   </section>
+
+  {widePairs.length > 0 && (
+  <section class="section svc-result" aria-labelledby="result-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div class="stack">
+          <p class="eyebrow" data-reveal>Prima e dopo</p>
+          <h2 id="result-title" class="h2" data-reveal>Il risultato, <em>dal vivo</em></h2>
+        </div>
+        <p class="lead" data-reveal>{widePairs[0].text} Trascina il cursore per confrontare.</p>
+      </div>
+      <div class="svc-result__grid" data-reveal="scale">
+        {widePairs.map((b) => (
+          <BeforeAfter before={b.before} after={b.after} title={b.title} ratio={b.ratio} sizes="(min-width: 1240px) 1200px, 100vw" />
+        ))}
+      </div>
+    </div>
+  </section>
+  )}
 
   <section class="section theme-light section--tight" aria-labelledby="ideal-title">
     <div class="container">
@@ -141,6 +171,8 @@ const faqLd = {
   .svc-side { display: grid; gap: 1.25rem; }
   @media (min-width: 960px) { .svc-side { position: sticky; top: calc(var(--header-h) + 2rem); } }
   .svc-includes h2 { margin-bottom: 1.25rem; }
+  .svc-result { padding-top: 0; }
+  .svc-result__grid { display: grid; gap: 2rem; }
   .ideal { list-style: none; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
   .ideal li { display: grid; gap: 0.75rem; }
   .ideal__n { font-family: var(--font-display); font-size: 2.25rem; line-height: 1; color: var(--accent); }

@@ -14,6 +14,8 @@ import OpenStatus from '../components/OpenStatus.astro';
 import { SITE, waLink } from '../data/site';
 import { SERVICES } from '../data/services';
 import { READY_BEFORE_AFTER, READY_PHOTOS } from '../data/gallery';
+/** In vetrina in home: le coppie verticali (stessa proporzione, niente salti) */
+const SHOWCASE = READY_BEFORE_AFTER.filter((b) => b.ratio === '4 / 5').slice(0, 4);
 import { HOME_FAQ } from '../data/faq';
 
 const faqLd = {
@@ -162,27 +164,50 @@ const audiences = [
     </div>
   </section>
 
-  <!-- ═════════ PRIMA / DOPO (se ci sono le foto) oppure LAVORI RECENTI ═════════ -->
-  {READY_BEFORE_AFTER.length > 0 ? (
-    <section class="section ba" aria-labelledby="ba-title">
-    <div class="container split split--wide-right">
-      <div class="stack" style="--stack:1.5rem">
+  <!-- ═════════ PRIMA / DOPO: vetrina con selettore ═════════ -->
+  {SHOWCASE.length > 0 && (
+  <section class="section ba" aria-labelledby="ba-title">
+    <div class="container ba__grid">
+      <div class="ba__head stack" style="--stack:1.5rem">
         <p class="eyebrow" data-reveal>Prima e dopo</p>
         <h2 id="ba-title" data-split>
           <span class="line"><span>La differenza</span></span>
           <span class="line"><span>si <em>vede.</em></span></span>
         </h2>
-        <p class="lead" data-reveal>Trascina il cursore per confrontare. Sono lavori reali, eseguiti a mano nella nostra sede di Crema.</p>
-        <a href="/galleria/" class="btn btn--ghost" data-reveal>
-          Guarda la galleria <Icon name="arrow-right" weight="regular" class="btn__arrow" />
-        </a>
+        <p class="lead" data-reveal>Lavori reali, eseguiti a mano nella nostra sede di Crema. Scegli un dettaglio e trascina il cursore.</p>
       </div>
-      <div data-reveal="scale">
-        <BeforeAfter before={READY_BEFORE_AFTER[0].before} after={READY_BEFORE_AFTER[0].after} title={READY_BEFORE_AFTER[0].title} ratio="5 / 4" sizes="(min-width: 960px) 55vw, 100vw" />
+
+      <div class="ba__tabs" role="tablist" aria-label="Scegli il lavoro da confrontare" data-tabs data-reveal>
+        {SHOWCASE.map((b, i) => (
+          <button type="button" role="tab" id={`ba-tab-${b.id}`} aria-controls={`ba-panel-${b.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} class="ba__tab">
+            <span class="ba__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <span class="ba__tab-body">
+              <span class="ba__label">{b.label}</span>
+              <span class="ba__text">{b.text}</span>
+            </span>
+          </button>
+        ))}
+      </div>
+
+      <div class="ba__stage" data-reveal="scale">
+        {SHOWCASE.map((b, i) => (
+          <div role="tabpanel" id={`ba-panel-${b.id}`} aria-labelledby={`ba-tab-${b.id}`} class="ba__panel" hidden={i !== 0}>
+            <BeforeAfter before={b.before} after={b.after} title={b.title} ratio={b.ratio} sizes="(min-width: 960px) 540px, 100vw" />
+          </div>
+        ))}
+      </div>
+
+      <div class="ba__foot" data-reveal>
+        <a href="/galleria/" class="btn btn--ghost">
+          Tutti i prima e dopo <Icon name="arrow-right" weight="regular" class="btn__arrow" />
+        </a>
       </div>
     </div>
   </section>
-  ) : (
+  )}
+
+  <!-- ═════════ LAVORI RECENTI ═════════ -->
+  {READY_PHOTOS.length > 1 && (
   <section class="section works" aria-labelledby="works-title">
     <div class="container">
       <div class="section-head section-head--split">
@@ -421,6 +446,92 @@ const audiences = [
 
   /* PRIMA/DOPO */
   .ba { background: linear-gradient(180deg, var(--navy-900), var(--navy-950)); }
+  .ba__grid { display: grid; gap: 2rem; }
+  .ba__tabs {
+    display: flex;
+    gap: 0.5rem;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 0.25rem var(--gutter);
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x proximity;
+  }
+  .ba__tabs::-webkit-scrollbar { display: none; }
+  .ba__tab {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding: 0.7rem 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--r-pill);
+    background: transparent;
+    color: var(--text-soft);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    scroll-snap-align: start;
+    transition: color var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out), background-color var(--dur-2) var(--ease-out);
+  }
+  .ba__tab:hover { color: var(--text); border-color: var(--line-brand); }
+  .ba__tab[aria-selected='true'] { color: var(--navy-950); background: var(--brand-300); border-color: var(--brand-300); }
+  .ba__tab:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+  .ba__num { font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.12em; opacity: 0.7; font-variant-numeric: tabular-nums; }
+  .ba__label { font-weight: 600; }
+  .ba__text { display: none; }
+  .ba__panel:not([hidden]) { animation: ba-in 520ms var(--ease-out); }
+  @keyframes ba-in { from { opacity: 0; transform: translateY(8px); } }
+  @media (prefers-reduced-motion: reduce) { .ba__panel:not([hidden]) { animation: none; } }
+  .ba__stage { width: 100%; max-width: 560px; margin-inline: auto; }
+
+  @media (min-width: 960px) {
+    .ba__grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
+      grid-template-rows: auto 1fr auto;
+      column-gap: clamp(3rem, 1rem + 5vw, 7rem);
+      row-gap: 2.5rem;
+      align-items: start;
+    }
+    .ba__head { grid-column: 1; grid-row: 1; }
+    .ba__tabs {
+      grid-column: 1; grid-row: 2;
+      flex-direction: column;
+      gap: 0;
+      margin: 0;
+      padding: 0;
+      overflow: visible;
+      border-top: 1px solid var(--line);
+    }
+    .ba__tab {
+      position: relative;
+      align-items: flex-start;
+      gap: 1.25rem;
+      padding: 1.35rem 0 1.35rem 1.5rem;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      border-radius: 0;
+    }
+    .ba__tab::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 1.35rem; bottom: 1.35rem;
+      width: 2px;
+      background: var(--brand-300);
+      transform: scaleY(0);
+      transform-origin: top;
+      transition: transform var(--dur-3) var(--ease-out);
+    }
+    .ba__tab:hover { color: var(--text); }
+    .ba__tab[aria-selected='true'] { background: none; color: var(--text); border-color: var(--line); }
+    .ba__tab[aria-selected='true']::before { transform: scaleY(1); }
+    .ba__tab[aria-selected='true'] .ba__num { color: var(--brand-300); opacity: 1; }
+    .ba__num { padding-top: 0.45rem; }
+    .ba__tab-body { display: grid; gap: 0.3rem; }
+    .ba__label { font-family: var(--font-display); font-size: var(--fs-lg); font-weight: 400; line-height: 1.15; }
+    .ba__text { display: block; font-size: var(--fs-sm); color: var(--text-soft); max-width: 40ch; }
+    .ba__stage { grid-column: 2; grid-row: 1 / span 3; align-self: center; max-width: none; margin: 0; }
+    .ba__foot { grid-column: 1; grid-row: 3; }
+  }
 
   /* PER CHI */
   .aud { display: grid; gap: 1rem; align-content: start; }

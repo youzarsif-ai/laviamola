@@ -6,6 +6,8 @@
  *  Per una foto dedicata, carica un file con il nome della posizione
  *  (es. src/assets/foto/servizi/lavaggio-sedili-estrazione.jpg):
  *  ha la precedenza su questa tabella.
+ *  Nelle pagine servizio che hanno una coppia prima/dopo verticale
+ *  (vedi gallery.ts, campo `service`) al posto della foto c’è il confronto.
  * ─────────────────────────────────────────────────────────────
  */
 export const PHOTO_SLOTS: Record<string, string> = {

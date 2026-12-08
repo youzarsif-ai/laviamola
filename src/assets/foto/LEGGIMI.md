@@ -23,14 +23,22 @@ Oppure carica una foto dedicata con il nome della posizione: ha la precedenza su
 | `aziende/flotta.jpg` | Pagina Aziende e flotte (verticale 3:4) |
 | `chi-siamo/sede.jpg` | Pagina Chi siamo (verticale 4:5) |
 
-Mancano ancora foto dedicate per **Lavaggio sedili a estrazione** e **Sanificazione e ozono**
-(ora usano una foto della McLaren e dell'insegna): appena ne hai, caricale con quei nomi.
+Nelle pagine servizio che hanno una coppia prima/dopo verticale, al posto della foto c'è il confronto
+(vedi sotto): oggi Lavaggio a mano, Pulizia interni, Lavaggio sedili e Sanificazione.
 
 ## Prima e dopo
-Carica le coppie in `src/assets/foto/galleria/` con i nomi di `BEFORE_AFTER` in `src/data/gallery.ts`
-(es. `sedile-prima.jpg` + `sedile-dopo.jpg`), scattate dalla stessa posizione.
-Quando c'è almeno una coppia completa, nella home la sezione "Prima e dopo" sostituisce "Lavori recenti"
-e in Galleria compaiono gli slider da trascinare.
+Le coppie stanno in `src/assets/foto/galleria/` (`<nome>-prima.jpg` + `<nome>-dopo.jpg`) e sono elencate in
+`BEFORE_AFTER` in `src/data/gallery.ts`, ognuna con titolo, testo breve, proporzione e pagina servizio.
+
+**Le due foto devono avere lo stesso taglio e le stesse dimensioni in pixel**, altrimenti il cursore non combacia.
+Scattale dalla stessa posizione; se sono leggermente diverse vanno allineate e ritagliate prima di caricarle
+(le coppie attuali sono state allineate così, in verticale 4:5 o in orizzontale 16:10).
+
+Dove compaiono:
+- **Home**: vetrina con selettore, con le prime 4 coppie verticali.
+- **Galleria**: tutte le coppie (le orizzontali a tutta larghezza, le verticali in due colonne).
+- **Pagina servizio** (campo `service`): la coppia verticale prende il posto della foto, quelle orizzontali
+  hanno una sezione "Prima e dopo" dedicata.
 
 ## Logo e icone
 - `src/assets/logo-bianco.webp`: logo per fondi scuri (intestazione e piè di pagina)

@@ -149,9 +149,31 @@ if (!reduceMotion && (parallax.length || progress.length)) {
 document.querySelectorAll<HTMLElement>('[data-compare]').forEach((box) => {
   const range = box.querySelector<HTMLInputElement>('input[type="range"]');
   if (!range) return;
+  const stage = box.querySelector<HTMLElement>('.compare__stage') || box;
   const set = (v: number) => box.style.setProperty('--pos', `${v}%`);
   range.addEventListener('input', () => set(Number(range.value)));
   set(Number(range.value));
+  // Trascinamento con mouse, dito o penna: un tocco sposta subito il cursore
+  const fromPointer = (e: PointerEvent) => {
+    const r = stage.getBoundingClientRect();
+    const v = Math.min(100, Math.max(0, ((e.clientX - r.left) / r.width) * 100));
+    range.value = String(Math.round(v));
+    set(v);
+  };
+  let dragging = false;
+  stage.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
+    dragging = true;
+    box.classList.remove('is-hinting');
+    box.classList.add('is-dragging');
+    stage.setPointerCapture(e.pointerId);
+    fromPointer(e);
+  });
+  stage.addEventListener('pointermove', (e) => { if (dragging) fromPointer(e); });
+  stage.addEventListener('dragstart', (e) => e.preventDefault());
+  const stop = () => { dragging = false; box.classList.remove('is-dragging'); };
+  stage.addEventListener('pointerup', stop);
+  stage.addEventListener('pointercancel', stop);
   // Piccolo "invito" iniziale a trascinare, una sola volta
   if (!reduceMotion && 'IntersectionObserver' in window) {
     const hint = new IntersectionObserver(
@@ -165,6 +187,37 @@ document.querySelectorAll<HTMLElement>('[data-compare]').forEach((box) => {
     );
     hint.observe(box);
   }
+});
+
+/* ── Schede (tablist): click, frecce, Home/Fine ── */
+document.querySelectorAll<HTMLElement>('[data-tabs]').forEach((list) => {
+  const tabs = Array.from(list.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+  const select = (tab: HTMLButtonElement, focus = false) => {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      const panel = document.getElementById(t.getAttribute('aria-controls') || '');
+      if (panel) panel.hidden = !on;
+    });
+    if (focus) tab.focus();
+    // su mobile la scheda attiva resta visibile nella fila scorrevole
+    if (list.scrollWidth > list.clientWidth) {
+      list.scrollTo({ left: tab.offsetLeft - list.offsetLeft - 16, behavior: reduceMotion ? 'auto' : 'smooth' });
+    }
+  };
+  list.addEventListener('click', (e) => {
+    const tab = (e.target as HTMLElement).closest<HTMLButtonElement>('[role="tab"]');
+    if (tab) select(tab);
+  });
+  list.addEventListener('keydown', (e) => {
+    const i = tabs.indexOf(document.activeElement as HTMLButtonElement);
+    if (i < 0) return;
+    const next = { ArrowRight: i + 1, ArrowDown: i + 1, ArrowLeft: i - 1, ArrowUp: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+    if (next === undefined) return;
+    e.preventDefault();
+    select(tabs[(next + tabs.length) % tabs.length], true);
+  });
 });
 
 /* ── Filtri galleria ── */
