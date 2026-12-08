@@ -18,7 +18,7 @@ const {
         <p class="lead" data-reveal style="--i:2">{text}</p>
       </div>
       <div class="cta-band__actions" data-reveal style="--i:3">
-        <a href={waLink(waText)} class="btn btn--gold" target="_blank" rel="noopener" data-magnetic data-track="click_whatsapp" data-track-label="cta_band">
+        <a href={waLink(waText)} class="btn btn--brand" target="_blank" rel="noopener" data-magnetic data-track="click_whatsapp" data-track-label="cta_band">
           <Icon name="whatsapp-logo" weight="regular" /> Scrivici su WhatsApp
         </a>
         <a href={SITE.phoneHref} class="btn btn--ghost" data-track="click_call" data-track-label="cta_band">
@@ -36,12 +36,12 @@ const {
     display: grid;
     gap: 2rem;
     align-items: end;
-    padding: clamp(2rem, 1.2rem + 4vw, 5rem);
+    padding: clamp(1.5rem, 0.8rem + 4vw, 5rem);
     border-radius: calc(var(--r-lg) + 8px);
     background:
-      radial-gradient(80% 120% at 100% 0%, rgb(201 161 74 / 0.22), transparent 55%),
+      radial-gradient(80% 120% at 100% 0%, rgb(0 169 196 / 0.22), transparent 55%),
       linear-gradient(135deg, var(--navy-800), var(--navy-950));
-    border: 1px solid var(--line-gold);
+    border: 1px solid var(--line-brand);
   }
   .cta-band__glow {
     position: absolute;
@@ -50,7 +50,7 @@ const {
     right: -160px;
     bottom: -260px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgb(221 187 114 / 0.25), transparent 65%);
+    background: radial-gradient(circle, rgb(0 195 225 / 0.25), transparent 65%);
     pointer-events: none;
   }
   .cta-band__copy { position: relative; display: grid; gap: 1rem; max-width: 640px; }

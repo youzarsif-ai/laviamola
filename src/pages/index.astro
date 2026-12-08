@@ -13,7 +13,7 @@ import Photo from '../components/Photo.astro';
 import OpenStatus from '../components/OpenStatus.astro';
 import { SITE, waLink } from '../data/site';
 import { SERVICES } from '../data/services';
-import { BEFORE_AFTER } from '../data/gallery';
+import { READY_BEFORE_AFTER, READY_PHOTOS } from '../data/gallery';
 import { HOME_FAQ } from '../data/faq';
 
 const faqLd = {
@@ -69,7 +69,7 @@ const audiences = [
           Cura meticolosa, prodotti professionali e prezzi onesti.
         </p>
         <div class="btn-row" data-reveal style="--delay:600ms">
-          <a href={waLink()} class="btn btn--gold" target="_blank" rel="noopener" data-magnetic data-track="click_whatsapp" data-track-label="hero">
+          <a href={waLink()} class="btn btn--brand" target="_blank" rel="noopener" data-magnetic data-track="click_whatsapp" data-track-label="hero">
             <Icon name="whatsapp-logo" weight="regular" /> Scrivici su WhatsApp
           </a>
           <a href="/servizi/" class="btn btn--ghost">
@@ -106,7 +106,7 @@ const audiences = [
   <section class="section theme-light" id="perche" aria-labelledby="perche-title">
     <div class="container split split--wide-right">
       <div class="why__media" data-reveal="left">
-        <Photo src="home/dettaglio" alt="Dettaglio di un trattamento a mano sulla carrozzeria" ratio="4 / 5" icon="hand" sizes="(min-width: 960px) 40vw, 100vw" />
+        <Photo src="home/dettaglio" alt="Chiavi Porsche e biglietto Laviamola su un cofano nero lucidato a specchio" ratio="4 / 5" icon="hand" sizes="(min-width: 960px) 40vw, 100vw" />
         <div class="why__badge" data-reveal="scale" style="--delay:300ms">
           <span class="why__badge-n">A mano</span>
           <span class="why__badge-t">pannello dopo pannello</span>
@@ -162,8 +162,9 @@ const audiences = [
     </div>
   </section>
 
-  <!-- ═════════ PRIMA / DOPO ═════════ -->
-  <section class="section ba" aria-labelledby="ba-title">
+  <!-- ═════════ PRIMA / DOPO (se ci sono le foto) oppure LAVORI RECENTI ═════════ -->
+  {READY_BEFORE_AFTER.length > 0 ? (
+    <section class="section ba" aria-labelledby="ba-title">
     <div class="container split split--wide-right">
       <div class="stack" style="--stack:1.5rem">
         <p class="eyebrow" data-reveal>Prima e dopo</p>
@@ -177,10 +178,44 @@ const audiences = [
         </a>
       </div>
       <div data-reveal="scale">
-        <BeforeAfter before={BEFORE_AFTER[0].before} after={BEFORE_AFTER[0].after} title={BEFORE_AFTER[0].title} ratio="5 / 4" sizes="(min-width: 960px) 55vw, 100vw" />
+        <BeforeAfter before={READY_BEFORE_AFTER[0].before} after={READY_BEFORE_AFTER[0].after} title={READY_BEFORE_AFTER[0].title} ratio="5 / 4" sizes="(min-width: 960px) 55vw, 100vw" />
       </div>
     </div>
   </section>
+  ) : (
+  <section class="section works" aria-labelledby="works-title">
+    <div class="container">
+      <div class="section-head section-head--split">
+        <div class="stack">
+          <p class="eyebrow" data-reveal>Lavori recenti</p>
+          <h2 id="works-title" data-split>
+            <span class="line"><span>Auto vere,</span></span>
+            <span class="line"><span>cura <em>vera.</em></span></span>
+          </h2>
+        </div>
+        <div class="stack" style="--stack:1.25rem">
+          <p class="lead" data-reveal>Dalle utilitarie alle supercar: ogni auto passa dalle nostre mani nella sede di Crema. Ecco alcune delle ultime.</p>
+          <a href="/galleria/" class="link-arrow" data-reveal>Guarda la galleria <Icon name="arrow-right" weight="regular" /></a>
+        </div>
+      </div>
+    </div>
+    <div class="works__rail" data-reveal="fade">
+      <ul class="works__track" id="works-track" tabindex="0" aria-label="Foto dei lavori recenti, scorri in orizzontale">
+        {READY_PHOTOS.slice(1, 7).map((p) => (
+          <li class="works__item">
+            <a href="/galleria/" class="works__link">
+              <Photo src={p.src} alt={p.alt} ratio="3 / 4" sizes="(min-width: 1100px) 340px, (min-width: 640px) 40vw, 78vw" widths={[360, 540, 720]} />
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="container works__nav">
+        <button type="button" class="works__btn" data-rail="works-track" data-dir="-1" aria-label="Foto precedenti"><Icon name="arrow-left" weight="regular" /></button>
+        <button type="button" class="works__btn" data-rail="works-track" data-dir="1" aria-label="Foto successive"><Icon name="arrow-right" weight="regular" /></button>
+      </div>
+    </div>
+  </section>
+  )}
 
   <!-- ═════════ PER CHI ═════════ -->
   <section class="section theme-light" aria-labelledby="perchi-title">
@@ -217,7 +252,7 @@ const audiences = [
         </h2>
         <p class="lead" data-reveal>Niente prenotazioni complicate: scrivici, passa da noi e pensiamo a tutto il resto.</p>
         <div data-reveal>
-          <a href={waLink('Ciao Laviamola! Vorrei sapere quando posso portare la mia auto.')} class="btn btn--gold" target="_blank" rel="noopener" data-track="click_whatsapp" data-track-label="process">
+          <a href={waLink('Ciao Laviamola! Vorrei sapere quando posso portare la mia auto.')} class="btn btn--brand" target="_blank" rel="noopener" data-track="click_whatsapp" data-track-label="process">
             <Icon name="whatsapp-logo" weight="regular" /> Chiedi disponibilità
           </a>
         </div>
@@ -285,11 +320,22 @@ const audiences = [
   }
   .hero__copy { display: grid; gap: 1.75rem; justify-items: start; }
   .hero__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; }
-  .hero__title { font-size: clamp(2.9rem, 1.4rem + 5vw, 6rem); line-height: 0.98; letter-spacing: -0.02em; }
+  .hero__title { font-size: clamp(2.5rem, 1.3rem + 3.6vw, 4.25rem); line-height: 1.02; letter-spacing: -0.025em; }
+  /* Telefono e tablet: titolo, poi la foto, poi testo e pulsanti */
+  @media (max-width: 959px) {
+    .hero__copy { display: contents; }
+    .hero__grid { gap: 1.5rem; justify-items: start; }
+    .hero__meta { order: 1; }
+    .hero__title { order: 2; }
+    .hero__grid > :global(.hero-visual) { order: 3; margin-block: 0.75rem; }
+    .hero__lead { order: 4; }
+    .hero__copy > .btn-row { order: 5; }
+    .hero__addr { order: 6; }
+  }
   .hero__lead { max-width: 52ch; }
   .hero__addr { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; color: var(--text-soft); }
-  .hero__addr :global(svg) { width: 18px; height: 18px; color: var(--gold-400); }
-  .hero__addr a { text-decoration-color: var(--line-gold); padding-block: 0.6rem; }
+  .hero__addr :global(svg) { width: 18px; height: 18px; color: var(--brand-400); }
+  .hero__addr a { text-decoration-color: var(--line-brand); padding-block: 0.6rem; }
   .hero__scroll {
     position: absolute;
     left: 50%;
@@ -300,7 +346,7 @@ const audiences = [
     height: 46px;
     margin-left: -14px;
     border-radius: 14px;
-    border: 1px solid var(--line-gold);
+    border: 1px solid var(--line-brand);
   }
   .hero__scroll span {
     position: absolute;
@@ -310,7 +356,7 @@ const audiences = [
     height: 8px;
     margin-left: -1.5px;
     border-radius: 2px;
-    background: var(--gold-400);
+    background: var(--brand-400);
   }
   @media (prefers-reduced-motion: no-preference) {
     .hero__scroll span { animation: scrolldot 2s var(--ease-in-out) infinite; }
@@ -348,7 +394,7 @@ const audiences = [
     font-size: clamp(2.25rem, 1.6rem + 2.5vw, 3.5rem);
     font-weight: 500;
     line-height: 1;
-    color: var(--gold-300);
+    color: var(--brand-300);
   }
   .facts__list small { font-size: 0.5em; font-style: italic; }
   .facts__list span { font-size: var(--fs-sm); color: var(--text-soft); line-height: 1.45; }
@@ -367,7 +413,7 @@ const audiences = [
     box-shadow: var(--shadow-2);
   }
   @media (min-width: 960px) { .why__badge { right: -2.5rem; } }
-  .why__badge-n { font-family: var(--font-display); font-style: italic; font-size: 2rem; line-height: 1; color: var(--gold-300); }
+  .why__badge-n { font-family: var(--font-display); font-style: italic; font-size: 2rem; line-height: 1; color: var(--brand-300); }
   .why__badge-t { font-size: var(--fs-xs); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ivory-200); margin-top: 0.4rem; }
   .why__list { list-style: none; padding: 0; display: grid; gap: 1.5rem; margin-top: 2rem !important; }
   .why__list li { display: grid; grid-template-columns: 56px 1fr; gap: 1.25rem; align-items: start; }
@@ -384,4 +430,61 @@ const audiences = [
   @media (min-width: 960px) {
     .how__head, .faq-head { position: sticky; top: calc(var(--header-h) + 3rem); align-self: start; }
   }
+/* LAVORI RECENTI — binario orizzontale con scroll-snap */
+  .works { padding-bottom: clamp(3.5rem, 2.5rem + 4vw, 6rem); }
+  .works__rail { position: relative; }
+  .works__track {
+    list-style: none;
+    margin: 0;
+    padding: 0.5rem max(var(--gutter), calc((100vw - var(--container)) / 2)) 1rem;
+    display: flex;
+    gap: clamp(0.875rem, 0.5rem + 1.2vw, 1.5rem);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: max(var(--gutter), calc((100vw - var(--container)) / 2));
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .works__track::-webkit-scrollbar { display: none; }
+  .works__track:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+  .works__item { flex: 0 0 min(78vw, 340px); min-width: 0; scroll-snap-align: start; }
+  @media (min-width: 640px) { .works__item { flex-basis: min(40vw, 340px); } }
+  .works__link { display: block; border-radius: var(--r-lg); }
+  .works__link :global(img) { transition: transform 900ms var(--ease-out); }
+  .works__link:hover :global(img) { transform: scale(1.04); }
+  .works__nav { display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1rem; }
+  .works__btn {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid var(--line-brand);
+    color: var(--accent);
+    transition: background-color var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out), opacity var(--dur-2);
+  }
+  .works__btn:hover { background: var(--brand-400); color: var(--navy-950); }
+  .works__btn:disabled { opacity: 0.35; pointer-events: none; }
+  .works__btn :global(svg) { width: 20px; height: 20px; }
 </style>
+
+<script>
+  // Binario "Lavori recenti": pulsanti precedente/successivo e frecce della tastiera
+  document.querySelectorAll<HTMLElement>('.works__track').forEach((track) => {
+    const btns = document.querySelectorAll<HTMLButtonElement>(`[data-rail="${track.id}"]`);
+    const step = () => (track.querySelector<HTMLElement>('.works__item')?.offsetWidth ?? 300) + 16;
+    const go = (dir: number) => track.scrollBy({ left: dir * step(), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    const update = () => {
+      const max = track.scrollWidth - track.clientWidth - 2;
+      btns.forEach((b) => (b.disabled = Number(b.dataset.dir) < 0 ? track.scrollLeft <= 2 : track.scrollLeft >= max));
+    };
+    btns.forEach((b) => b.addEventListener('click', () => go(Number(b.dataset.dir))));
+    track.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); go(e.key === 'ArrowRight' ? 1 : -1); }
+    });
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  });
+</script>

@@ -5,8 +5,7 @@ import BeforeAfter from '../components/BeforeAfter.astro';
 import Photo from '../components/Photo.astro';
 import Icon from '../components/Icon.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { BEFORE_AFTER, PHOTOS, CATEGORIES } from '../data/gallery';
-import { findImage } from '../lib/images';
+import { READY_BEFORE_AFTER, READY_PHOTOS, USED_CATEGORIES } from '../data/gallery';
 import { SITE } from '../data/site';
 ---
 <Base
@@ -15,12 +14,13 @@ import { SITE } from '../data/site';
 >
   <PageHero
     eyebrow="Galleria"
-    lines={['Prima e dopo:', 'i nostri <em>lavori</em>']}
-    lead="Niente foto di repertorio: qui trovi i risultati reali dei trattamenti eseguiti a mano nella nostra sede di Crema. Trascina i cursori per confrontare."
+    lines={READY_BEFORE_AFTER.length ? ['Prima e dopo:', 'i nostri <em>lavori</em>'] : ['I nostri <em>lavori</em>', 'a Crema']}
+    lead={`Niente foto di repertorio: qui trovi auto reali curate a mano nella nostra sede di Crema.${READY_BEFORE_AFTER.length ? ' Trascina i cursori per confrontare.' : ''}`}
     icon="camera"
     crumbs={[{ label: 'Galleria', href: '/galleria/' }]}
   />
 
+  {READY_BEFORE_AFTER.length > 0 && (
   <section class="section" aria-labelledby="ba-title">
     <div class="container">
       <div class="section-head">
@@ -28,12 +28,13 @@ import { SITE } from '../data/site';
         <h2 id="ba-title" class="h2" data-reveal>Trascina e scopri la <em>differenza</em></h2>
       </div>
       <div class="ba-grid" data-stagger>
-        {BEFORE_AFTER.map((b, i) => (
+        {READY_BEFORE_AFTER.map((b, i) => (
           <BeforeAfter before={b.before} after={b.after} title={b.title} ratio={i === 0 ? '16 / 10' : '4 / 3'} class={i === 0 ? 'ba-grid__wide' : ''} sizes={i === 0 ? '(min-width: 1240px) 1200px, 100vw' : '(min-width: 960px) 50vw, 100vw'} />
         ))}
       </div>
     </div>
   </section>
+  )}
 
   <section class="section theme-light" aria-labelledby="foto-title">
     <div class="container">
@@ -44,27 +45,19 @@ import { SITE } from '../data/site';
         </div>
         <div class="filters" role="group" aria-label="Filtra le foto per categoria" data-filter-group="foto-grid" data-reveal>
           <button type="button" data-filter="all" aria-pressed="true">Tutte</button>
-          {CATEGORIES.map((c) => <button type="button" data-filter={c.id} aria-pressed="false">{c.label}</button>)}
+          {USED_CATEGORIES.map((c) => <button type="button" data-filter={c.id} aria-pressed="false">{c.label}</button>)}
         </div>
       </div>
       <p class="visually-hidden" data-filter-status aria-live="polite"></p>
       <ul class="photo-grid" id="foto-grid" data-stagger>
-        {PHOTOS.map((p, i) => {
-          const real = !!findImage(p.src);
-          const ratio = ['4 / 5', '4 / 3', '1 / 1', '4 / 5', '4 / 3', '1 / 1', '4 / 5', '4 / 3'][i % 8];
-          return (
-            <li data-category={p.category}>
-              {real ? (
-                <button type="button" class="photo-grid__btn" data-lightbox aria-label={`Ingrandisci: ${p.alt}`}>
-                  <Photo src={p.src} alt={p.alt} ratio={ratio} sizes="(min-width: 1100px) 400px, (min-width: 640px) 50vw, 100vw" />
-                  <span class="photo-grid__zoom" aria-hidden="true"><Icon name="arrows-out" /></span>
-                </button>
-              ) : (
-                <Photo src={p.src} alt={p.alt} ratio={ratio} />
-              )}
-            </li>
-          );
-        })}
+        {READY_PHOTOS.map((p, i) => (
+          <li data-category={p.category}>
+            <button type="button" class="photo-grid__btn" data-lightbox aria-label={`Ingrandisci: ${p.alt}`}>
+              <Photo src={p.src} alt={p.alt} ratio={['3 / 4', '4 / 5', '1 / 1'][i % 3]} sizes="(min-width: 1100px) 400px, 50vw" />
+              <span class="photo-grid__zoom" aria-hidden="true"><Icon name="arrows-out" /></span>
+            </button>
+          </li>
+        ))}
       </ul>
       <p class="more-ig" data-reveal>
         <a class="btn btn--dark" href={SITE.social.instagram} target="_blank" rel="noopener" data-track="click_social" data-track-label="gallery_instagram">
@@ -105,10 +98,10 @@ import { SITE } from '../data/site';
   }
   .filters button:hover { border-color: var(--navy-900); color: var(--text); }
   .filters button[aria-pressed='true'] { background: var(--navy-900); border-color: var(--navy-900); color: var(--ivory-100); }
-  .photo-grid { list-style: none; padding: 0; columns: 1; column-gap: 1.25rem; }
-  @media (min-width: 640px) { .photo-grid { columns: 2; } }
+  .photo-grid { list-style: none; padding: 0; columns: 2; column-gap: clamp(0.625rem, 0.3rem + 1.4vw, 1.25rem); }
   @media (min-width: 1100px) { .photo-grid { columns: 3; } }
-  .photo-grid li { break-inside: avoid; margin-bottom: 1.25rem; }
+  .photo-grid li { break-inside: avoid; margin-bottom: clamp(0.625rem, 0.3rem + 1.4vw, 1.25rem); }
+  @media (max-width: 639px) { .photo-grid__btn :global(.photo) { border-radius: var(--r-md); } }
   .photo-grid li[hidden] { display: none; }
   .photo-grid__btn { position: relative; display: block; width: 100%; padding: 0; border-radius: var(--r-lg); overflow: hidden; cursor: zoom-in; }
   .photo-grid__btn :global(img) { transition: transform 900ms var(--ease-out); }
@@ -156,10 +149,17 @@ import { SITE } from '../data/site';
     width: 48px;
     height: 48px;
     border-radius: 50%;
-    background: var(--gold-400);
+    background: var(--brand-400);
     color: var(--navy-950);
   }
   .lightbox__close :global(svg) { width: 22px; height: 22px; }
+  @media (max-width: 700px) {
+    .lightbox__close { top: 0.5rem; right: 0.5rem; }
+    .lightbox__stage :global(img) { max-height: 78dvh; }
+  }
+  @media (hover: none) {
+    .photo-grid__zoom { opacity: 1; width: 40px; height: 40px; }
+  }
 </style>
 
 <script>

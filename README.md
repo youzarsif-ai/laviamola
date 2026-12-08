@@ -2,6 +2,7 @@
 
 Sito vetrina di **Laviamola di Youssef Gharmin**, lavaggio auto a mano e car detailing a Crema (CR).
 Costruito con [Astro](https://astro.build): genera pagine HTML statiche, velocissime e ottimizzate per la SEO locale.
+Titoli in **Fraunces**, testi in **Manrope**; colori: navy scuro e ciano del logo (`#00c3e1`).
 
 ## Pagine
 
@@ -25,8 +26,9 @@ Costruito con [Astro](https://astro.build): genera pagine HTML statiche, velocis
 | Testi, prezzi e FAQ dei servizi | `src/data/services.ts` |
 | Recensioni Google reali + valutazione media | `src/data/reviews.ts` |
 | Prima/dopo e foto della galleria | `src/data/gallery.ts` |
+| Quale foto appare in ogni pagina | `src/data/photos.ts` |
 | FAQ della home | `src/data/faq.ts` |
-| Foto e logo | vedi `src/assets/foto/LEGGIMI.md` |
+| Foto, logo e icone | vedi `src/assets/foto/LEGGIMI.md` |
 
 ### Google Analytics 4
 Inserisci l'ID (es. `G-ABC123XYZ`) in `gaId` dentro `src/data/site.ts`. Da quel momento compare il banner cookie

@@ -22,8 +22,8 @@ const breadcrumbLd = {
   <div class="page-hero__emblem" aria-hidden="true" data-reveal="scale" style="--delay:200ms">
     <svg class="page-hero__ring" viewBox="0 0 200 200">
       <circle cx="100" cy="100" r="96" fill="none" stroke="url(#ph-ring)" stroke-width=".6" stroke-dasharray="2 6" />
-      <circle cx="100" cy="100" r="78" fill="none" stroke="rgb(221 187 114 / .18)" stroke-width=".5" />
-      <defs><linearGradient id="ph-ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ebd49f" /><stop offset="1" stop-color="#ebd49f" stop-opacity="0" /></linearGradient></defs>
+      <circle cx="100" cy="100" r="78" fill="none" stroke="rgb(0 195 225 / .18)" stroke-width=".5" />
+      <defs><linearGradient id="ph-ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fe3f3" /><stop offset="1" stop-color="#7fe3f3" stop-opacity="0" /></linearGradient></defs>
     </svg>
     <span class="page-hero__glyph"><Icon name={icon} weight="thin" /></span>
   </div>
@@ -82,15 +82,15 @@ const breadcrumbLd = {
     width: 64%;
     aspect-ratio: 1;
     border-radius: 50%;
-    color: var(--gold-300);
-    background: radial-gradient(circle at 35% 30%, rgb(221 187 114 / 0.12), transparent 65%);
+    color: var(--brand-300);
+    background: radial-gradient(circle at 35% 30%, rgb(0 195 225 / 0.12), transparent 65%);
   }
   .page-hero__glyph :global(svg) { width: 58%; height: 58%; opacity: 0.85; }
   .page-hero__line { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; }
   .crumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem; list-style: none; padding: 0; font-size: var(--fs-xs); }
   .crumbs li { display: inline-flex; align-items: center; gap: 0.25rem; color: var(--text-faint); }
   .crumbs a { color: var(--text-soft); text-decoration: none; padding: 0.4rem 0; }
-  .crumbs a:hover { color: var(--gold-400); }
+  .crumbs a:hover { color: var(--brand-400); }
   .crumbs :global(svg) { width: 12px; height: 12px; }
-  .crumbs [aria-current] { color: var(--gold-400); }
+  .crumbs [aria-current] { color: var(--brand-400); }
 </style>

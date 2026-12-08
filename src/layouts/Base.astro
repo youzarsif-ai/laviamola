@@ -5,7 +5,7 @@ import Footer from '../components/Footer.astro';
 import ActionBar from '../components/ActionBar.astro';
 import CookieBanner from '../components/CookieBanner.astro';
 import { SITE } from '../data/site';
-import fontDisplay from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2?url';
+import fontDisplay from '@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url';
 import fontBody from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
 
 interface Props {
@@ -33,7 +33,7 @@ const business = {
   telephone: SITE.phone.replace(/\s/g, ''),
   email: SITE.email,
   image: ogUrl,
-  logo: `${SITE.url}/favicon.svg`,
+  logo: `${SITE.url}/logo.png`,
   vatID: `IT${SITE.vat}`,
   priceRange: '€',
   currenciesAccepted: 'EUR',
@@ -75,8 +75,11 @@ const business = {
     <meta name="format-detection" content="telephone=no" />
     <link rel="preload" href={fontDisplay} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={fontBody} as="font" type="font/woff2" crossorigin />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
     <meta property="og:type" content="website" />

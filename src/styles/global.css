@@ -1,12 +1,11 @@
 /* ═══════════════════════════════════════════════════════════════
    LAVIAMOLA — Design system
-   Navy profondo + oro · Cormorant Garamond + Manrope
+   Navy profondo + ciano del logo (#00c3e1) · Fraunces + Manrope
    ═══════════════════════════════════════════════════════════════ */
 
 @import '@fontsource-variable/manrope/index.css';
-@import '@fontsource/cormorant-garamond/latin-500.css';
-@import '@fontsource/cormorant-garamond/latin-600.css';
-@import '@fontsource/cormorant-garamond/latin-500-italic.css';
+@import '@fontsource-variable/fraunces/opsz.css';
+@import '@fontsource-variable/fraunces/opsz-italic.css';
 
 :root {
   /* Colori primitivi */
@@ -16,35 +15,35 @@
   --navy-800: #111d35;
   --navy-700: #182742;
   --navy-600: #24365a;
-  --gold-200: #f3e4bf;
-  --gold-300: #ebd49f;
-  --gold-400: #ddbb72;
-  --gold-500: #c9a14a;
-  --gold-600: #a9822f;
-  --gold-ink: #7a5c1a;
-  --ivory-50: #fbf9f4;
-  --ivory-100: #f6f2ea;
-  --ivory-200: #ede6d8;
-  --ivory-300: #e0d6c2;
+  --brand-200: #ccf5fc;
+  --brand-300: #7fe3f3;
+  --brand-400: #00c3e1;
+  --brand-500: #00a9c4;
+  --brand-600: #008aa1;
+  --brand-ink: #00687b;
+  --ivory-50: #fafcfd;
+  --ivory-100: #f1f4f7;
+  --ivory-200: #e2e8ee;
+  --ivory-300: #cdd6de;
 
   /* Semantici — superficie scura (default) */
   --bg: var(--navy-900);
   --surface: var(--navy-850);
   --surface-2: var(--navy-800);
-  --text: #f3eee3;
+  --text: #eef3f7;
   --text-soft: #aeb6c8;
   --text-faint: #8690a6;
   --line: rgb(255 255 255 / 0.08);
-  --line-gold: rgb(221 187 114 / 0.22);
-  --accent: var(--gold-400);
-  --accent-strong: var(--gold-500);
+  --line-brand: rgb(0 195 225 / 0.22);
+  --accent: var(--brand-400);
+  --accent-strong: var(--brand-500);
   --on-accent: var(--navy-950);
-  --focus: var(--gold-300);
+  --focus: var(--brand-300);
   --danger: #ff8a7a;
   --success: #8fd6a8;
 
   /* Tipografia */
-  --font-display: 'Cormorant Garamond', 'Cormorant', Georgia, 'Times New Roman', serif;
+  --font-display: 'Fraunces Variable', 'Fraunces', Georgia, 'Times New Roman', serif;
   --font-body: 'Manrope Variable', 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 
   --fs-xs: 0.8125rem;
@@ -79,7 +78,7 @@
   /* Elevazione */
   --shadow-1: 0 1px 2px rgb(0 0 0 / 0.25), 0 4px 12px rgb(0 0 0 / 0.18);
   --shadow-2: 0 10px 30px -10px rgb(0 0 0 / 0.55), 0 2px 6px rgb(0 0 0 / 0.25);
-  --shadow-gold: 0 10px 30px -12px rgb(201 161 74 / 0.55);
+  --shadow-brand: 0 10px 30px -12px rgb(0 169 196 / 0.55);
 
   /* Movimento */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -111,9 +110,9 @@
   --text-soft: #475066;
   --text-faint: #5d6579;
   --line: rgb(10 18 34 / 0.1);
-  --line-gold: rgb(122 92 26 / 0.25);
-  --accent: var(--gold-ink);
-  --accent-strong: var(--gold-600);
+  --line-brand: rgb(0 104 123 / 0.25);
+  --accent: var(--brand-ink);
+  --accent-strong: var(--brand-600);
   --focus: var(--navy-700);
   --danger: #b3261e;
   --success: #1e7a43;
@@ -124,13 +123,13 @@
 
 /* Ripristina la superficie scura dentro una sezione chiara */
 .theme-dark {
-  --text: #f3eee3;
+  --text: #eef3f7;
   --text-soft: #aeb6c8;
   --text-faint: #8690a6;
   --line: rgb(255 255 255 / 0.08);
-  --line-gold: rgb(221 187 114 / 0.22);
-  --accent: var(--gold-400);
-  --focus: var(--gold-300);
+  --line-brand: rgb(0 195 225 / 0.22);
+  --accent: var(--brand-400);
+  --focus: var(--brand-300);
   color: var(--text);
   color-scheme: dark;
 }
@@ -206,7 +205,7 @@ h4 {
   overflow-wrap: break-word;
 }
 ::selection {
-  background: var(--gold-400);
+  background: var(--brand-400);
   color: var(--navy-950);
 }
 :focus-visible {
@@ -257,7 +256,7 @@ h3,
   line-height: 1.1;
 }
 em,
-.italic-gold {
+.italic-brand {
   font-style: italic;
   color: var(--accent);
 }
@@ -373,7 +372,7 @@ h2 em {
 .hairline {
   height: 1px;
   border: 0;
-  background: linear-gradient(90deg, transparent, var(--line-gold), transparent);
+  background: linear-gradient(90deg, transparent, var(--line-brand), transparent);
 }
 .visually-hidden {
   position: absolute !important;
@@ -392,7 +391,7 @@ h2 em {
   left: 0.75rem;
   z-index: var(--z-modal);
   padding: 0.75rem 1.25rem;
-  background: var(--gold-400);
+  background: var(--brand-400);
   color: var(--navy-950);
   font-weight: 700;
   border-radius: var(--r-pill);
@@ -407,7 +406,7 @@ h2 em {
 .btn {
   --btn-bg: transparent;
   --btn-fg: var(--text);
-  --btn-border: var(--line-gold);
+  --btn-border: var(--line-brand);
   position: relative;
   isolation: isolate;
   display: inline-flex;
@@ -448,18 +447,18 @@ h2 em {
 .btn:active {
   transform: scale(0.97);
 }
-.btn--gold {
-  --btn-bg: linear-gradient(135deg, var(--gold-300) 0%, var(--gold-400) 45%, var(--gold-500) 100%);
+.btn--brand {
+  --btn-bg: linear-gradient(135deg, var(--brand-300) 0%, var(--brand-400) 45%, var(--brand-500) 100%);
   --btn-fg: var(--navy-950);
   --btn-border: transparent;
   background: var(--btn-bg);
-  box-shadow: var(--shadow-gold);
+  box-shadow: var(--shadow-brand);
 }
-.btn--gold:hover {
-  box-shadow: 0 16px 40px -12px rgb(201 161 74 / 0.7);
+.btn--brand:hover {
+  box-shadow: 0 16px 40px -12px rgb(0 169 196 / 0.7);
 }
 /* riflesso di luce: richiama la lucidatura */
-.btn--gold::after {
+.btn--brand::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -468,14 +467,14 @@ h2 em {
   transform: translateX(-120%);
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .btn--gold:hover::after {
+  .btn--brand:hover::after {
     transform: translateX(120%);
     transition: transform 900ms var(--ease-in-out);
   }
 }
 .btn--ghost:hover {
   --btn-border: var(--accent);
-  background: rgb(221 187 114 / 0.08);
+  background: rgb(0 195 225 / 0.08);
 }
 .btn--dark {
   --btn-bg: var(--navy-900);
@@ -563,7 +562,7 @@ h2 em {
   padding: 1px;
   background: radial-gradient(
     420px circle at var(--mx, 50%) var(--my, 0%),
-    rgb(221 187 114 / 0.55),
+    rgb(0 195 225 / 0.55),
     transparent 45%
   );
   -webkit-mask:
@@ -591,8 +590,8 @@ h2 em {
   height: 56px;
   border-radius: 16px;
   color: var(--accent);
-  background: radial-gradient(circle at 30% 20%, rgb(221 187 114 / 0.18), rgb(221 187 114 / 0.04));
-  border: 1px solid var(--line-gold);
+  background: radial-gradient(circle at 30% 20%, rgb(0 195 225 / 0.18), rgb(0 195 225 / 0.04));
+  border: 1px solid var(--line-brand);
 }
 .icon-badge svg {
   width: 28px;
@@ -605,7 +604,7 @@ h2 em {
   gap: 0.4rem;
   padding: 0.35rem 0.85rem;
   border-radius: var(--r-pill);
-  border: 1px solid var(--line-gold);
+  border: 1px solid var(--line-brand);
   font-size: var(--fs-xs);
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -660,7 +659,7 @@ h2 em {
   height: 40vmax;
   bottom: -20vmax;
   left: -15vmax;
-  background: radial-gradient(circle, rgb(201 161 74 / 0.18), transparent 65%);
+  background: radial-gradient(circle, rgb(0 169 196 / 0.18), transparent 65%);
 }
 .grain::after {
   content: '';
@@ -793,12 +792,12 @@ h2 em {
   opacity: 1;
 }
 .input:hover {
-  border-color: var(--line-gold);
+  border-color: var(--line-brand);
 }
 .input:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgb(221 187 114 / 0.25);
+  box-shadow: 0 0 0 3px rgb(0 195 225 / 0.25);
 }
 textarea.input {
   min-height: 130px;

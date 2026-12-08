@@ -112,7 +112,7 @@ const serviceOptions = [...SERVICES.map((s) => ({ value: s.slug, label: s.name }
   </div>
 
   <div class="qf__actions">
-    <button type="submit" name="via" value="whatsapp" class="btn btn--gold">
+    <button type="submit" name="via" value="whatsapp" class="btn btn--brand">
       <Icon name="whatsapp-logo" weight="regular" /> Invia su WhatsApp
     </button>
     <button type="submit" name="via" value="email" class="btn btn--ghost" data-email-btn>
@@ -151,12 +151,12 @@ const serviceOptions = [...SERVICES.map((s) => ({ value: s.slug, label: s.name }
     transition: all var(--dur-2) var(--ease-out);
   }
   .chip span :global(svg) { width: 14px; height: 14px; display: none; }
-  .chip:hover span { border-color: var(--line-gold); color: var(--text); }
-  .chip input:checked + span { background: rgb(221 187 114 / 0.12); border-color: var(--accent); color: var(--text); }
+  .chip:hover span { border-color: var(--line-brand); color: var(--text); }
+  .chip input:checked + span { background: rgb(0 195 225 / 0.12); border-color: var(--accent); color: var(--text); }
   .chip input:checked + span :global(svg) { display: block; color: var(--accent); }
   .chip input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
   .consent { display: grid; grid-template-columns: 24px 1fr; gap: 0.75rem; align-items: start; font-size: var(--fs-sm); color: var(--text-soft); font-weight: 400 !important; cursor: pointer; }
-  .consent input { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--gold-500); }
+  .consent input { width: 22px; height: 22px; margin-top: 2px; accent-color: var(--brand-500); }
   .consent a { color: var(--accent); }
   .qf__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
   .qf__actions .btn { flex: 1 1 220px; }

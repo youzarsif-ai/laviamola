@@ -17,7 +17,7 @@ import Icon from './Icon.astro';
   </p>
   <div class="cookie__actions">
     <button type="button" class="btn btn--ghost btn--sm" data-cookie-reject>Rifiuta</button>
-    <button type="button" class="btn btn--gold btn--sm" data-cookie-accept>Accetta</button>
+    <button type="button" class="btn btn--brand btn--sm" data-cookie-accept>Accetta</button>
   </div>
 </div>
 
@@ -33,7 +33,7 @@ import Icon from './Icon.astro';
     background: rgb(13 23 43 / 0.96);
     -webkit-backdrop-filter: blur(14px);
     backdrop-filter: blur(14px);
-    border: 1px solid var(--line-gold);
+    border: 1px solid var(--line-brand);
     box-shadow: var(--shadow-2);
     display: grid;
     gap: 0.75rem;
@@ -42,7 +42,7 @@ import Icon from './Icon.astro';
   .cookie[hidden] { display: none; }
   @keyframes cookie-in { from { opacity: 0; transform: translateY(16px); } }
   .cookie__title { font-family: var(--font-display); font-size: 1.5rem; font-weight: 500; }
-  .cookie a { color: var(--gold-400); }
+  .cookie a { color: var(--brand-400); }
   .cookie__actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 0.5rem; }
   .cookie__close {
     position: absolute;

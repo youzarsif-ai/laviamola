@@ -62,7 +62,7 @@ export const SERVICES: Service[] = [
       { q: 'Serve prenotare?', a: 'Non c’è una prenotazione rigida: siamo aperti 7 giorni su 7 dalle 09:00 alle 19:00. Per evitare attese ti consigliamo di avvisarci prima con un messaggio.' },
     ],
     image: 'lavaggio-auto-a-mano',
-    imageAlt: 'Carrozzeria lavata a mano con guanto in microfibra',
+    imageAlt: 'Cadillac Escalade coperta di schiuma attiva durante il lavaggio a mano da Laviamola',
     waMessage: 'Ciao Laviamola! Vorrei un preventivo per il lavaggio auto a mano.',
   },
   {
@@ -99,7 +99,7 @@ export const SERVICES: Service[] = [
       { q: 'Pulite anche gli interni in pelle?', a: 'Sì, con prodotti dedicati che puliscono senza seccare il materiale.' },
     ],
     image: 'pulizia-interni-auto',
-    imageAlt: 'Interni auto puliti: cruscotto e sedili dopo il trattamento',
+    imageAlt: 'McLaren 570S con la portiera aperta e il cerchio pulito, curata da Laviamola',
     waMessage: 'Ciao Laviamola! Vorrei un preventivo per la pulizia interni della mia auto.',
   },
   {
@@ -137,7 +137,7 @@ export const SERVICES: Service[] = [
       { q: 'Tutte le macchie vanno via?', a: 'La maggior parte sì. Alcune macchie vecchie o di origine chimica possono essere attenuate ma non eliminate del tutto: te lo diciamo con onestà prima di iniziare.' },
     ],
     image: 'lavaggio-sedili-estrazione',
-    imageAlt: 'Lavaggio sedile auto in tessuto con macchina a iniezione-estrazione',
+    imageAlt: 'McLaren 570S bianca con il biglietto da visita Laviamola sul parafango',
     waMessage: 'Ciao Laviamola! Vorrei un preventivo per il lavaggio dei sedili a estrazione.',
   },
   {
@@ -172,7 +172,7 @@ export const SERVICES: Service[] = [
       { q: 'Ogni quanto conviene sanificare l’auto?', a: 'Per un uso privato una o due volte l’anno, ad esempio al cambio di stagione. Per taxi e flotte consigliamo interventi più frequenti: chiedici un piano su misura.' },
     ],
     image: 'sanificazione-auto-ozono',
-    imageAlt: 'Trattamento all’ozono per la sanificazione dell’abitacolo',
+    imageAlt: 'Insegna Laviamola a Crema con i servizi offerti: igienizzazione, sanificazione, tappezzeria e lucidatura',
     waMessage: 'Ciao Laviamola! Vorrei un preventivo per la sanificazione all’ozono della mia auto.',
   },
   {
@@ -208,7 +208,7 @@ export const SERVICES: Service[] = [
       { q: 'Quanto costa la lucidatura?', a: 'Dipende da dimensioni dell’auto e stato della vernice. Mandaci qualche foto su WhatsApp e ti diamo un preventivo senza impegno.' },
     ],
     image: 'lucidatura-carrozzeria',
-    imageAlt: 'Lucidatura della carrozzeria con riflessi brillanti sulla vernice',
+    imageAlt: 'Frontale di una McLaren 570S bianca lucidata, con i riflessi sulla vernice',
     waMessage: 'Ciao Laviamola! Vorrei un preventivo per la lucidatura della carrozzeria.',
   },
   {
@@ -243,7 +243,7 @@ export const SERVICES: Service[] = [
       { q: 'Posso lavare l’auto normalmente dopo il trattamento?', a: 'Sì, rispettando i tempi di indurimento che ti indichiamo. Consigliamo lavaggi a mano con prodotti delicati per preservare la protezione.' },
     ],
     image: 'trattamenti-nanotecnologici',
-    imageAlt: 'Gocce d’acqua su vernice trattata con protezione nanotecnologica',
+    imageAlt: 'Jeep Wrangler Rubicon blu con la carrozzeria brillante dopo il trattamento',
     waMessage: 'Ciao Laviamola! Vorrei informazioni sui trattamenti nanotecnologici.',
   },
 ];

@@ -27,7 +27,7 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
         <Icon name="phone" />
         <span class="tabular">{SITE.phone}</span>
       </a>
-      <a href={waLink()} class="btn btn--gold btn--sm site-header__cta" target="_blank" rel="noopener" data-track="click_whatsapp" data-track-label="header">
+      <a href={waLink()} class="btn btn--brand btn--sm site-header__cta" target="_blank" rel="noopener" data-track="click_whatsapp" data-track-label="header">
         <Icon name="whatsapp-logo" weight="regular" />
         <span>WhatsApp</span>
       </a>
@@ -53,7 +53,7 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
     </nav>
     <div class="mobile-menu__foot">
       <div class="btn-row">
-        <a href={waLink()} class="btn btn--gold" target="_blank" rel="noopener" data-track="click_whatsapp" data-track-label="menu">
+        <a href={waLink()} class="btn btn--brand" target="_blank" rel="noopener" data-track="click_whatsapp" data-track-label="menu">
           <Icon name="whatsapp-logo" weight="regular" /> Scrivici su WhatsApp
         </a>
         <a href={SITE.phoneHref} class="btn btn--ghost" data-track="click_call" data-track-label="menu">
@@ -127,7 +127,7 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
     right: 0.85rem;
     bottom: 8px;
     height: 1px;
-    background: var(--gold-400);
+    background: var(--brand-400);
     transform: scaleX(0);
     transform-origin: right;
     transition: transform var(--dur-3) var(--ease-out);
@@ -154,7 +154,7 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
     text-decoration: none;
     color: var(--text);
   }
-  .site-header__phone :global(svg) { width: 18px; height: 18px; color: var(--gold-400); }
+  .site-header__phone :global(svg) { width: 18px; height: 18px; color: var(--brand-400); }
   .site-header__cta { display: none; }
 
   .menu-toggle {
@@ -163,7 +163,7 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
     width: 48px;
     height: 48px;
     border-radius: 50%;
-    border: 1px solid var(--line-gold);
+    border: 1px solid var(--line-brand);
     position: relative;
     z-index: calc(var(--z-menu) + 1);
   }
@@ -199,7 +199,7 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
     inset: 0;
     z-index: var(--z-menu);
     background:
-      radial-gradient(80% 60% at 100% 0%, rgb(201 161 74 / 0.14), transparent 60%),
+      radial-gradient(80% 60% at 100% 0%, rgb(0 169 196 / 0.14), transparent 60%),
       var(--navy-950);
     padding-top: calc(var(--header-h) + 1rem);
     padding-bottom: max(2rem, env(safe-area-inset-bottom));
@@ -240,10 +240,10 @@ const isActive = (href: string) => path === href || (href !== '/' && path.starts
     text-decoration: none;
     color: var(--text);
   }
-  .mobile-menu__list a[aria-current='page'] { color: var(--gold-400); font-style: italic; }
+  .mobile-menu__list a[aria-current='page'] { color: var(--brand-400); font-style: italic; }
   .mobile-menu__foot { display: grid; gap: 1.25rem; }
   .mobile-menu__foot p { display: flex; align-items: center; gap: 0.5rem; }
-  .mobile-menu__foot :global(.inline-icon) { width: 18px; height: 18px; color: var(--gold-400); }
+  .mobile-menu__foot :global(.inline-icon) { width: 18px; height: 18px; color: var(--brand-400); }
   @media (min-width: 1100px) {
     .mobile-menu { display: none !important; }
   }

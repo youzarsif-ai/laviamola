@@ -47,7 +47,7 @@ const days = ['Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Saba
   <div class="loc__map theme-dark" data-map data-reveal="scale">
     <div class="loc__ph" data-map-placeholder>
       <svg class="loc__grid" viewBox="0 0 400 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <g stroke="rgb(221 187 114 / .12)" stroke-width="1" fill="none">
+        <g stroke="rgb(0 195 225 / .12)" stroke-width="1" fill="none">
           <path d="M0 120 C 120 140, 220 80, 400 110" />
           <path d="M0 260 C 140 230, 260 300, 400 250" stroke-width="6" stroke="rgb(255 255 255 / .06)" />
           <path d="M90 0 C 110 140, 60 260, 120 400" />
@@ -69,7 +69,7 @@ const days = ['Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Saba
   .loc__list { list-style: none; padding: 0; display: grid; gap: 1.75rem; }
   .loc__list > li { display: grid; grid-template-columns: 56px 1fr; gap: 1.25rem; align-items: start; }
   .loc__label { font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.35rem; }
-  .loc__list a:not(.link-arrow) { text-decoration-color: var(--line-gold); }
+  .loc__list a:not(.link-arrow) { text-decoration-color: var(--line-brand); }
   .loc__hours { border-collapse: collapse; margin-bottom: 0.5rem; width: 100%; max-width: 320px; }
   .loc__hours th, .loc__hours td { padding: 0.2rem 0; font-size: var(--fs-sm); text-align: left; font-weight: 500; }
   .loc__hours td { text-align: right; color: var(--text-soft); }
@@ -80,7 +80,7 @@ const days = ['Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Saba
     width: 100%;
     border-radius: calc(var(--r-lg) + 8px);
     overflow: hidden;
-    border: 1px solid var(--line-gold);
+    border: 1px solid var(--line-brand);
     background: var(--navy-850);
   }
   .loc__map :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: grayscale(0.2) contrast(1.05); }
@@ -93,10 +93,10 @@ const days = ['Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Saba
     gap: 1rem;
     padding: 2rem;
     text-align: center;
-    background: radial-gradient(circle at 50% 45%, rgb(201 161 74 / 0.14), transparent 60%), linear-gradient(160deg, var(--navy-800), var(--navy-950));
+    background: radial-gradient(circle at 50% 45%, rgb(0 169 196 / 0.14), transparent 60%), linear-gradient(160deg, var(--navy-800), var(--navy-950));
   }
   .loc__grid { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .loc__pin { position: relative; color: var(--gold-400); }
+  .loc__pin { position: relative; color: var(--brand-400); }
   .loc__pin :global(svg) { width: 56px; height: 56px; filter: drop-shadow(0 8px 16px rgb(0 0 0 / 0.5)); }
   @media (prefers-reduced-motion: no-preference) {
     .loc__pin { animation: pin 2.4s var(--ease-in-out) infinite; }
