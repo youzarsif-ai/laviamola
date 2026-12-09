@@ -71,7 +71,7 @@ document.querySelectorAll<HTMLElement>('[data-split]').forEach((el) => {
   el.querySelectorAll<HTMLElement>('.line').forEach((line, i) => line.style.setProperty('--l', String(i)));
 });
 
-const revealTargets = document.querySelectorAll<HTMLElement>('[data-reveal], [data-split], [data-draw]');
+const revealTargets = document.querySelectorAll<HTMLElement>('[data-reveal], [data-split], [data-draw], [data-sheen]');
 if (reduceMotion || !('IntersectionObserver' in window)) {
   revealTargets.forEach((el) => el.classList.add('is-in'));
 } else {
@@ -133,6 +133,10 @@ if (!reduceMotion && (parallax.length || progress.length)) {
       const r = el.getBoundingClientRect();
       const p = Math.min(1, Math.max(0, (vh * 0.6 - r.top) / r.height));
       el.style.setProperty('--progress', p.toFixed(3));
+      // ogni passo si "accende" quando la linea lo raggiunge
+      el.querySelectorAll<HTMLElement>('[data-step]').forEach((step) => {
+        step.classList.toggle('is-lit', step.getBoundingClientRect().top + 28 < vh * 0.6);
+      });
     }
   };
   const schedule = () => {
@@ -142,7 +146,10 @@ if (!reduceMotion && (parallax.length || progress.length)) {
   window.addEventListener('resize', schedule, { passive: true });
   update();
 } else {
-  progress.forEach((el) => el.style.setProperty('--progress', '1'));
+  progress.forEach((el) => {
+    el.style.setProperty('--progress', '1');
+    el.querySelectorAll('[data-step]').forEach((step) => step.classList.add('is-lit'));
+  });
 }
 
 /* ── Slider prima / dopo (accessibile da tastiera tramite input range) ── */

@@ -10,7 +10,7 @@ const steps = [
 <ol class="process" data-progress>
   <span class="process__rail" aria-hidden="true"><span class="process__fill"></span></span>
   {steps.map((s, i) => (
-    <li class="process__step" data-reveal style={`--i:${i}`}>
+    <li class="process__step" data-step data-reveal style={`--i:${i}`}>
       <span class="process__dot"><Icon name={s.icon} /></span>
       <div>
         <p class="process__n tabular">Passo {String(i + 1).padStart(2, '0')}</p>
@@ -51,7 +51,21 @@ const steps = [
     border: 1px solid var(--line-brand);
     color: var(--accent);
   }
-  .process__dot :global(svg) { width: 26px; height: 26px; }
+  .process__dot :global(svg) { width: 24px; height: 24px; }
+  .process__dot {
+    color: var(--text-faint);
+    border-color: var(--line);
+    transition: color 600ms var(--ease-out), border-color 600ms var(--ease-out), box-shadow 900ms var(--ease-out);
+  }
+  .process__step h3, .process__step .muted { transition: opacity 700ms var(--ease-out); }
+  /* passo non ancora raggiunto dalla linea: un po' in ombra */
+  :global(.js) .process__step:not(.is-lit) h3,
+  :global(.js) .process__step:not(.is-lit) .muted { opacity: 0.72; }
+  .process__step.is-lit .process__dot {
+    color: var(--brand-300);
+    border-color: var(--brand-400);
+    box-shadow: 0 0 0 6px rgb(0 195 225 / 0.07), 0 0 24px -6px rgb(0 195 225 / 0.5);
+  }
   .process__n { font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.35rem; }
   .process h3 { font-family: var(--font-display); font-size: var(--fs-lg); font-weight: 500; margin-bottom: 0.4rem; }
 </style>

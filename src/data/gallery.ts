@@ -2,7 +2,8 @@
  * ─────────────────────────────────────────────────────────────
  *  GALLERIA — coppie prima/dopo e foto singole.
  *  Foto singole: carica il file in src/assets/foto/lavori/ e aggiungi
- *  una riga a PHOTOS (src = "lavori/nome-file" senza estensione).
+ *  una riga a PHOTOS (src = "lavori/nome-file" senza estensione,
+ *  title = modello dell'auto, mostrato come didascalia).
  *  Prima/dopo: carica le due foto in src/assets/foto/galleria/ con i
  *  nomi indicati; la coppia appare da sola quando ci sono entrambe.
  *  I filtri mostrano solo le categorie che hanno almeno una foto.
@@ -91,13 +92,13 @@ export const BEFORE_AFTER: BeforeAfterPair[] = [
 ];
 
 export const PHOTOS = [
-  { src: 'lavori/lamborghini-urus', alt: 'Lamborghini Urus arancione con la carrozzeria lucida dopo il lavaggio', category: 'lucidatura' as Category },
-  { src: 'lavori/schiuma-cadillac-escalade', alt: 'Cadillac Escalade coperta di schiuma attiva durante il lavaggio a mano', category: 'esterni' as Category },
-  { src: 'lavori/mclaren-570s-frontale', alt: 'Frontale di una McLaren 570S bianca: riflessi sulla vernice lucidata', category: 'lucidatura' as Category },
-  { src: 'lavori/jeep-wrangler-rubicon', alt: 'Jeep Wrangler Rubicon blu pulita e brillante, con cerchi e gomme trattati', category: 'esterni' as Category },
-  { src: 'lavori/chiavi-porsche-carrozzeria-lucida', alt: 'Chiavi Porsche e biglietto Laviamola su un cofano nero lucido che riflette gli alberi', category: 'lucidatura' as Category },
-  { src: 'lavori/mclaren-570s-portiera-cerchio', alt: 'McLaren 570S con la portiera ad ali aperta e il cerchio pulito, pinze gialle in vista', category: 'esterni' as Category },
-  { src: 'lavori/mclaren-570s-biglietto', alt: 'McLaren 570S bianca con il biglietto da visita Laviamola sul parafango', category: 'esterni' as Category },
+  { src: 'lavori/lamborghini-urus', title: 'Lamborghini Urus', alt: 'Lamborghini Urus arancione con la carrozzeria lucida dopo il lavaggio', category: 'lucidatura' as Category },
+  { src: 'lavori/schiuma-cadillac-escalade', title: 'Cadillac Escalade', alt: 'Cadillac Escalade coperta di schiuma attiva durante il lavaggio a mano', category: 'esterni' as Category },
+  { src: 'lavori/mclaren-570s-frontale', title: 'McLaren 570S', alt: 'Frontale di una McLaren 570S bianca: riflessi sulla vernice lucidata', category: 'lucidatura' as Category },
+  { src: 'lavori/jeep-wrangler-rubicon', title: 'Jeep Wrangler Rubicon', alt: 'Jeep Wrangler Rubicon blu pulita e brillante, con cerchi e gomme trattati', category: 'esterni' as Category },
+  { src: 'lavori/chiavi-porsche-carrozzeria-lucida', title: 'Porsche', alt: 'Chiavi Porsche e biglietto Laviamola su un cofano nero lucido che riflette gli alberi', category: 'lucidatura' as Category },
+  { src: 'lavori/mclaren-570s-portiera-cerchio', title: 'McLaren 570S', alt: 'McLaren 570S con la portiera ad ali aperta e il cerchio pulito, pinze gialle in vista', category: 'esterni' as Category },
+  { src: 'lavori/mclaren-570s-biglietto', title: 'McLaren 570S', alt: 'McLaren 570S bianca con il biglietto da visita Laviamola sul parafango', category: 'esterni' as Category },
 ];
 
 import { findImage } from '../lib/images';

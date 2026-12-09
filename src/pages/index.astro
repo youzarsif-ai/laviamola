@@ -13,7 +13,8 @@ import Photo from '../components/Photo.astro';
 import OpenStatus from '../components/OpenStatus.astro';
 import { SITE, waLink } from '../data/site';
 import { SERVICES } from '../data/services';
-import { READY_BEFORE_AFTER, READY_PHOTOS } from '../data/gallery';
+import { READY_BEFORE_AFTER, READY_PHOTOS, CATEGORIES } from '../data/gallery';
+import { REVIEWS } from '../data/reviews';
 /** In vetrina in home: le coppie verticali (stessa proporzione, niente salti) */
 const SHOWCASE = READY_BEFORE_AFTER.filter((b) => b.ratio === '4 / 5').slice(0, 4);
 import { HOME_FAQ } from '../data/faq';
@@ -96,10 +97,10 @@ const audiences = [
   <section class="facts" aria-label="Laviamola in breve">
     <div class="container">
       <ul class="facts__list" data-stagger>
-        <li><strong>7/7</strong><span>Aperti tutti i giorni,<br />anche nel weekend</span></li>
-        <li><strong>100%</strong><span>Trattamenti eseguiti<br />interamente a mano</span></li>
-        <li><strong><small>da</small> €15</strong><span>Pulizia interni,<br />prezzi chiari</span></li>
-        <li><strong>09–19</strong><span>Orario continuato,<br />senza prenotazione rigida</span></li>
+        <li><strong data-sheen style="--i:0">7/7</strong><span>Aperti tutti i giorni,<br />anche nel weekend</span></li>
+        <li><strong data-sheen style="--i:1">100%</strong><span>Trattamenti eseguiti<br />interamente a mano</span></li>
+        <li><strong data-sheen style="--i:2"><small>da</small> €15</strong><span>Pulizia interni,<br />prezzi chiari</span></li>
+        <li><strong data-sheen style="--i:3">09–19</strong><span>Orario continuato,<br />senza prenotazione rigida</span></li>
       </ul>
     </div>
   </section>
@@ -107,7 +108,7 @@ const audiences = [
   <!-- ═════════ PERCHÉ ═════════ -->
   <section class="section theme-light" id="perche" aria-labelledby="perche-title">
     <div class="container split split--wide-right">
-      <div class="why__media" data-reveal="left">
+      <div class="why__media" data-reveal="wipe">
         <Photo src="home/dettaglio" alt="Chiavi Porsche e biglietto Laviamola su un cofano nero lucidato a specchio" ratio="4 / 5" icon="hand" sizes="(min-width: 960px) 40vw, 100vw" />
         <div class="why__badge" data-reveal="scale" style="--delay:300ms">
           <span class="why__badge-n">A mano</span>
@@ -142,9 +143,8 @@ const audiences = [
   </section>
 
   <!-- ═════════ SERVIZI ═════════ -->
-  <section class="section" aria-labelledby="servizi-title">
-    <div class="bg-aurora" aria-hidden="true"></div>
-    <div class="container" style="position:relative">
+  <section class="section section--lit" aria-labelledby="servizi-title">
+    <div class="container">
       <div class="section-head section-head--split">
         <div class="stack">
           <p class="eyebrow" data-reveal>I nostri servizi</p>
@@ -189,7 +189,7 @@ const audiences = [
         ))}
       </div>
 
-      <div class="ba__stage" data-reveal="scale">
+      <div class="ba__stage" data-reveal="wipe">
         {SHOWCASE.map((b, i) => (
           <div role="tabpanel" id={`ba-panel-${b.id}`} aria-labelledby={`ba-tab-${b.id}`} class="ba__panel" hidden={i !== 0}>
             <BeforeAfter before={b.before} after={b.after} title={b.title} ratio={b.ratio} sizes="(min-width: 960px) 540px, 100vw" />
@@ -208,7 +208,7 @@ const audiences = [
 
   <!-- ═════════ LAVORI RECENTI ═════════ -->
   {READY_PHOTOS.length > 1 && (
-  <section class="section works" aria-labelledby="works-title">
+  <section class="section works theme-light" aria-labelledby="works-title">
     <div class="container">
       <div class="section-head section-head--split">
         <div class="stack">
@@ -224,13 +224,14 @@ const audiences = [
         </div>
       </div>
     </div>
-    <div class="works__rail" data-reveal="fade">
+    <div class="works__rail">
       <ul class="works__track" id="works-track" tabindex="0" aria-label="Foto dei lavori recenti, scorri in orizzontale">
-        {READY_PHOTOS.slice(1, 7).map((p) => (
-          <li class="works__item">
+        {READY_PHOTOS.slice(1, 7).map((p, i) => (
+          <li class="works__item" data-reveal="wipe" style={`--i:${i}`}>
             <a href="/galleria/" class="works__link">
               <Photo src={p.src} alt={p.alt} ratio="3 / 4" sizes="(min-width: 1100px) 340px, (min-width: 640px) 40vw, 78vw" widths={[360, 540, 720]} />
             </a>
+            <p class="works__cap"><span class="works__car">{p.title}</span><span class="works__kind">{CATEGORIES.find((c) => c.id === p.category)?.label}</span></p>
           </li>
         ))}
       </ul>
@@ -242,31 +243,36 @@ const audiences = [
   </section>
   )}
 
-  <!-- ═════════ PER CHI ═════════ -->
-  <section class="section theme-light" aria-labelledby="perchi-title">
+  <!-- ═════════ PER CHI (prosegue la parete chiara dei lavori) ═════════ -->
+  <section class="section theme-light aud-section" aria-labelledby="perchi-title">
     <div class="container">
-      <div class="section-head section-head--center">
-        <p class="eyebrow" data-reveal>Per chi lavoriamo</p>
-        <h2 id="perchi-title" data-split>
-          <span class="line"><span>Privati, aziende</span></span>
-          <span class="line"><span>e <em>appassionati</em></span></span>
-        </h2>
+      <div class="section-head section-head--split">
+        <div class="stack">
+          <p class="eyebrow" data-reveal>Per chi lavoriamo</p>
+          <h2 id="perchi-title" data-split>
+            <span class="line"><span>Privati, aziende</span></span>
+            <span class="line"><span>e <em>appassionati</em></span></span>
+          </h2>
+        </div>
+        <p class="lead" data-reveal>Lo stesso metodo per un’utilitaria di tutti i giorni e per una supercar: cambia il trattamento, non la cura.</p>
       </div>
-      <div class="grid grid--3" data-stagger>
-        {audiences.map((a) => (
-          <article class="card card--lift aud">
-            <span class="icon-badge"><Icon name={a.icon} /></span>
-            <h3 class="aud__title">{a.title}</h3>
-            <p class="muted">{a.text}</p>
-            <a class="link-arrow aud__link" href={a.href}>{a.cta} <Icon name="arrow-right" weight="regular" /></a>
-          </article>
+      <ol class="aud-list" data-stagger>
+        {audiences.map((a, i) => (
+          <li class="aud">
+            <a class="aud__hit" href={a.href}>
+              <span class="aud__n tabular" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="aud__title">{a.title}</h3>
+              <p class="muted">{a.text}</p>
+              <span class="link-arrow aud__link">{a.cta} <Icon name="arrow-right" weight="regular" /></span>
+            </a>
+          </li>
         ))}
-      </div>
+      </ol>
     </div>
   </section>
 
   <!-- ═════════ COME FUNZIONA ═════════ -->
-  <section class="section" aria-labelledby="come-title">
+  <section class="section section--lit" aria-labelledby="come-title">
     <div class="container split">
       <div class="how__head stack" style="--stack:1.5rem">
         <p class="eyebrow" data-reveal>Come funziona</p>
@@ -284,9 +290,11 @@ const audiences = [
       </div>
       <Process />
     </div>
+    {REVIEWS.length === 0 && <div class="container rev-strip"><Reviews /></div>}
   </section>
 
   <!-- ═════════ RECENSIONI ═════════ -->
+  {REVIEWS.length > 0 ? (
   <section class="section section--tight" aria-labelledby="rec-title">
     <div class="container">
       <div class="section-head">
@@ -296,16 +304,17 @@ const audiences = [
       <Reviews />
     </div>
   </section>
+  ) : null}
 
   <!-- ═════════ DOVE SIAMO ═════════ -->
-  <section class="section theme-light" aria-label="Dove siamo">
+  <section class="section theme-light section--paper" aria-label="Dove siamo">
     <div class="container">
       <Location title="Autolavaggio a mano a Crema, in Viale De Gasperi" />
     </div>
   </section>
 
   <!-- ═════════ FAQ ═════════ -->
-  <section class="section" aria-labelledby="faq-title">
+  <section class="section section--lit" aria-labelledby="faq-title">
     <div class="container split split--wide-right" style="align-items:start">
       <div class="stack faq-head" style="--stack:1.5rem">
         <p class="eyebrow" data-reveal>Domande frequenti</p>
@@ -533,10 +542,58 @@ const audiences = [
     .ba__foot { grid-column: 1; grid-row: 3; }
   }
 
-  /* PER CHI */
-  .aud { display: grid; gap: 1rem; align-content: start; }
-  .aud__title { font-family: var(--font-display); font-size: var(--fs-lg); font-weight: 500; margin-top: 0.5rem; }
-  .aud__link { margin-top: auto; }
+  /* PER CHI — tre colonne editoriali: un filo sopra, nessuna scatola */
+  .aud-section { padding-top: 0; }
+  .aud-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0;
+  }
+  @media (min-width: 900px) {
+    .aud-list { grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 1rem + 2vw, 3rem); }
+  }
+  .aud { position: relative; border-top: 1px solid var(--line); }
+  @media (max-width: 899px) { .aud:last-child { border-bottom: 1px solid var(--line); } }
+  /* il filo si accende da sinistra al passaggio del mouse o del focus */
+  .aud::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--text);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 700ms var(--ease-out);
+  }
+  .aud:hover::before,
+  .aud:focus-within::before { transform: none; }
+  .aud__hit {
+    display: grid;
+    gap: 0.75rem;
+    padding-block: clamp(1.5rem, 1rem + 1.5vw, 2.25rem);
+    text-decoration: none;
+    color: inherit;
+    height: 100%;
+    align-content: start;
+  }
+  .aud__hit:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; border-radius: 4px; }
+  .aud__n { font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.18em; color: var(--text-faint); }
+  .aud__title { font-family: var(--font-display); font-size: var(--fs-lg); font-weight: 500; }
+  .aud__hit p { max-width: 38ch; }
+  .aud__link { margin-top: 0.25rem; justify-self: start; }
+  .aud__hit:hover .aud__link {
+    background-position: 0 calc(50% + 0.85em);
+    background-size: 100% 1px;
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .aud__hit:hover .aud__link svg { animation: arrow-pass 560ms var(--ease-in-out); }
+  }
+
+  /* RECENSIONI (riga sobria dentro "Come funziona") */
+  .rev-strip { margin-top: clamp(4rem, 3rem + 4vw, 7rem); }
 
   @media (min-width: 960px) {
     .how__head, .faq-head { position: sticky; top: calc(var(--header-h) + 3rem); align-self: start; }
@@ -561,7 +618,18 @@ const audiences = [
   .works__track:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
   .works__item { flex: 0 0 min(78vw, 340px); min-width: 0; scroll-snap-align: start; }
   @media (min-width: 640px) { .works__item { flex-basis: min(40vw, 340px); } }
-  .works__link { display: block; border-radius: var(--r-lg); }
+  .works__link { display: block; border-radius: var(--r-lg); overflow: hidden; }
+  .works__cap {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 0.85rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--line);
+    font-size: var(--fs-sm);
+  }
+  .works__car { font-family: var(--font-display); font-size: 1.05rem; }
+  .works__kind { font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text-faint); }
   .works__link :global(img) { transition: transform 900ms var(--ease-out); }
   .works__link:hover :global(img) { transform: scale(1.04); }
   .works__nav { display: flex; justify-content: flex-end; gap: 0.75rem; margin-top: 1rem; }
@@ -571,11 +639,11 @@ const audiences = [
     width: 48px;
     height: 48px;
     border-radius: 50%;
-    border: 1px solid var(--line-brand);
-    color: var(--accent);
-    transition: background-color var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out), opacity var(--dur-2);
+    border: 1px solid var(--line);
+    color: var(--text);
+    transition: background-color var(--dur-2) var(--ease-out), border-color var(--dur-2) var(--ease-out), color var(--dur-2) var(--ease-out), opacity var(--dur-2);
   }
-  .works__btn:hover { background: var(--brand-400); color: var(--navy-950); }
+  .works__btn:hover { background: var(--text); border-color: var(--text); color: var(--bg); }
   .works__btn:disabled { opacity: 0.35; pointer-events: none; }
   .works__btn :global(svg) { width: 20px; height: 20px; }
 </style>

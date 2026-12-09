@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import OpenStatus from './OpenStatus.astro';
 import { SITE } from '../data/site';
 interface Props { headingLevel?: 'h2' | 'h3'; title?: string }
 const { headingLevel = 'h2', title = 'Ci trovi a Crema, dentro l’autolavaggio Auto Lavami' } = Astro.props;
@@ -22,15 +23,11 @@ const days = ['Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Saba
       <li>
         <span class="icon-badge"><Icon name="clock" /></span>
         <div>
-          <p class="loc__label">Orari</p>
-          <table class="loc__hours">
-            <caption class="visually-hidden">Orari di apertura</caption>
-            <tbody>
-              {days.map((d) => (
-                <tr><th scope="row">{d}</th><td class="tabular">{SITE.hours.open} – {SITE.hours.close}</td></tr>
-              ))}
-            </tbody>
-          </table>
+          <div class="loc__hours-head"><p class="loc__label">Orari</p><OpenStatus /></div>
+          <p class="loc__all"><span>Tutti i giorni</span><strong class="tabular">{SITE.hours.open} – {SITE.hours.close}</strong></p>
+          <ol class="loc__week" aria-label="Aperti dal lunedì alla domenica" data-week>
+            {days.map((d, i) => <li data-day={(i + 1) % 7}><abbr title={d}>{d.slice(0, 3)}</abbr></li>)}
+          </ol>
           <p class="small muted">Telefono e WhatsApp: {SITE.hours.phone}</p>
         </div>
       </li>
@@ -70,9 +67,17 @@ const days = ['Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Saba
   .loc__list > li { display: grid; grid-template-columns: 56px 1fr; gap: 1.25rem; align-items: start; }
   .loc__label { font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.35rem; }
   .loc__list a:not(.link-arrow) { text-decoration-color: var(--line-brand); }
-  .loc__hours { border-collapse: collapse; margin-bottom: 0.5rem; width: 100%; max-width: 320px; }
-  .loc__hours th, .loc__hours td { padding: 0.2rem 0; font-size: var(--fs-sm); text-align: left; font-weight: 500; }
-  .loc__hours td { text-align: right; color: var(--text-soft); }
+  .loc__hours-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; margin-bottom: 0.6rem; max-width: 340px; }
+  .loc__hours-head .loc__label { margin: 0; }
+  .loc__all { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; max-width: 340px; }
+  .loc__all span { font-weight: 600; }
+  .loc__all strong { font-family: var(--font-display); font-size: var(--fs-lg); font-weight: 500; }
+  /* settimana in miniatura: oggi ha un filo sotto */
+  .loc__week { list-style: none; padding: 0; margin: 0.75rem 0 0.9rem; display: grid; grid-template-columns: repeat(7, 1fr); max-width: 340px; }
+  .loc__week li { position: relative; padding-block: 0.45rem; text-align: center; font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-faint); border-top: 1px solid var(--line); }
+  .loc__week abbr { text-decoration: none; }
+  .loc__week li.is-today { color: var(--text); }
+  .loc__week li.is-today::before { content: ''; position: absolute; top: -1px; left: 18%; right: 18%; height: 2px; background: var(--accent); border-radius: 2px; }
   .loc__map {
     position: relative;
     aspect-ratio: 4 / 5;
@@ -109,3 +114,13 @@ const days = ['Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Saba
     .loc__map { aspect-ratio: 4 / 3; }
   }
 </style>
+
+<script>
+  // Segna il giorno di oggi (ora italiana) nella settimana in miniatura
+  const day = new Intl.DateTimeFormat('en-US', { weekday: 'short', timeZone: 'Europe/Rome' }).format(new Date());
+  const idx = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(day);
+  document.querySelectorAll<HTMLElement>(`[data-week] [data-day="${idx}"]`).forEach((li) => {
+    li.classList.add('is-today');
+    li.setAttribute('aria-current', 'date');
+  });
+</script>
