@@ -1,2 +1,4 @@
 # Astro generated cache
 .astro/
+dist/
+node_modules/
