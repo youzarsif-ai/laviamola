@@ -14,7 +14,6 @@ import OpenStatus from '../components/OpenStatus.astro';
 import { SITE, waLink } from '../data/site';
 import { SERVICES } from '../data/services';
 import { READY_BEFORE_AFTER, READY_PHOTOS, CATEGORIES } from '../data/gallery';
-import { REVIEWS } from '../data/reviews';
 /** In vetrina in home: le coppie verticali (stessa proporzione, niente salti) */
 const SHOWCASE = READY_BEFORE_AFTER.filter((b) => b.ratio === '4 / 5').slice(0, 4);
 import { HOME_FAQ } from '../data/faq';
@@ -290,21 +289,8 @@ const audiences = [
       </div>
       <Process />
     </div>
-    {REVIEWS.length === 0 && <div class="container rev-strip"><Reviews /></div>}
+    <div class="container rev-strip"><Reviews /></div>
   </section>
-
-  <!-- ═════════ RECENSIONI ═════════ -->
-  {REVIEWS.length > 0 ? (
-  <section class="section section--tight" aria-labelledby="rec-title">
-    <div class="container">
-      <div class="section-head">
-        <p class="eyebrow" data-reveal>Recensioni</p>
-        <h2 id="rec-title" class="h2" data-reveal>La parola ai <em>clienti</em></h2>
-      </div>
-      <Reviews />
-    </div>
-  </section>
-  ) : null}
 
   <!-- ═════════ DOVE SIAMO ═════════ -->
   <section class="section theme-light section--paper" aria-label="Dove siamo">

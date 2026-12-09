@@ -1,67 +1,262 @@
 ---
+/**
+ * Recensioni Google in carosello.
+ * Dati reali soltanto (src/data/reviews.ts + google-reviews.json).
+ * Senza recensioni: una riga sola che rimanda alla scheda Google.
+ */
 import Icon from './Icon.astro';
-import { REVIEWS, GOOGLE_RATING } from '../data/reviews';
+import { ALL_REVIEWS, RATING, GOOGLE_MAPS_URL } from '../data/reviews';
 import { SITE } from '../data/site';
+
 const months = ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic'];
 const fmt = (d?: string) => {
   if (!d) return '';
   const [y, m] = d.split('-');
   return m ? `${months[Number(m) - 1]} ${y}` : y;
 };
+const initials = (name: string) =>
+  name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((p) => p[0]!.toUpperCase())
+    .join('');
+const reviewsUrl = GOOGLE_MAPS_URL || SITE.reviewsUrl;
+const total = ALL_REVIEWS.length;
+const pad = (n: number) => String(n).padStart(2, '0');
+/** Stelle della media: piene, mezza, vuote */
+const starsFor = (v: number) =>
+  Array.from({ length: 5 }, (_, i) => (v >= i + 0.75 ? 'fill' : v >= i + 0.25 ? 'half' : 'empty'));
 ---
-<div class="reviews">
-  {REVIEWS.length > 0 ? (
-    <>
-      {GOOGLE_RATING && (
-        <p class="reviews__score" data-reveal>
-          <span class="reviews__score-value tabular">{GOOGLE_RATING.value.toFixed(1).replace('.', ',')}</span>
-          <span class="reviews__stars" aria-hidden="true">{Array.from({ length: 5 }, () => <Icon name="star" weight="fill" />)}</span>
-          <span class="muted small">su {GOOGLE_RATING.count} recensioni Google</span>
-        </p>
+{total > 0 ? (
+  <div class="rv" data-carousel>
+    <header class="rv__head">
+      <div class="stack" style="--stack:1rem">
+        <p class="eyebrow" data-reveal>Recensioni Google</p>
+        <h2 id="rec-title" class="h2" data-reveal>Lo dicono <em>loro</em>, non noi.</h2>
+      </div>
+      {RATING && (
+        <a class="rv__score" href={reviewsUrl} target="_blank" rel="noopener" data-track="click_reviews" data-reveal>
+          <span class="rv__score-value tabular" data-sheen>{RATING.value.toFixed(1).replace('.', ',')}</span>
+          <span class="rv__score-meta">
+            <span class="rv__stars rv__stars--lg" role="img" aria-label={`Media ${RATING.value.toFixed(1).replace('.', ',')} su 5`}>
+              {starsFor(RATING.value).map((s) => (
+                <Icon name={s === 'half' ? 'star-half' : 'star'} weight={s === 'empty' ? 'light' : 'fill'} />
+              ))}
+            </span>
+            <span class="small muted"><Icon name="google-logo" weight="bold" class="rv__g" /> {RATING.count} recensioni</span>
+          </span>
+        </a>
       )}
-      <ul class="reviews__grid" data-stagger>
-        {REVIEWS.map((r) => (
-          <li class="card card--glow reviews__card">
-            <Icon name="quotes" weight="fill" class="reviews__quote" />
-            <p class="reviews__stars" aria-label={`${r.rating} stelle su 5`}>
-              {Array.from({ length: 5 }, (_, i) => <Icon name="star" weight={i < r.rating ? 'fill' : 'light'} />)}
+    </header>
+
+    <div class="rv__viewport" role="region" aria-roledescription="carosello" aria-label="Recensioni dei clienti" data-reveal>
+      <ul class="rv__track" data-track-list tabindex="0" aria-label="Recensioni, scorri con le frecce">
+        {ALL_REVIEWS.map((r, i) => (
+          <li class="rv__card" aria-label={`Recensione ${i + 1} di ${total}`} data-slide>
+            <p class="rv__stars" role="img" aria-label={`${r.rating} stelle su 5`}>
+              {Array.from({ length: 5 }, (_, k) => <Icon name="star" weight={k < r.rating ? 'fill' : 'light'} />)}
             </p>
-            <blockquote><p>{r.text}</p></blockquote>
-            <p class="reviews__author"><strong>{r.author}</strong> {r.date && <span class="muted small">· {fmt(r.date)}</span>}</p>
+            <blockquote class="rv__text"><p>{r.text.trim()}</p></blockquote>
+            <footer class="rv__who">
+              <span class="rv__avatar" aria-hidden="true">{initials(r.author)}</span>
+              <span class="rv__name">
+                {r.url ? <a href={r.url} target="_blank" rel="noopener nofollow">{r.author}</a> : <strong>{r.author}</strong>}
+                <span class="small muted">{[fmt(r.date), 'Google'].filter(Boolean).join(' · ')}</span>
+              </span>
+            </footer>
           </li>
         ))}
       </ul>
-    </>
-  ) : (
-    <div class="reviews__empty" data-reveal>
-      <p class="reviews__line">Non mettiamo stelle a caso: le opinioni dei nostri clienti sono <em>pubbliche</em>, sulla scheda Google.</p>
-      <a class="link-arrow" href={SITE.reviewsUrl} target="_blank" rel="noopener" data-track="click_reviews">Leggi le recensioni <Icon name="arrow-up-right" /></a>
     </div>
-  )}
-  {REVIEWS.length > 0 && (
-    <p class="reviews__more" data-reveal>
-      <a class="link-arrow" href={SITE.reviewsUrl} target="_blank" rel="noopener" data-track="click_reviews">Tutte le recensioni su Google <Icon name="arrow-up-right" /></a>
+
+    <div class="rv__bar">
+      <p class="rv__count tabular" aria-hidden="true"><span data-count>01</span><span class="rv__of"> / {pad(total)}</span></p>
+      <div class="rv__progress" aria-hidden="true"><span data-rv-progress></span></div>
+      <div class="rv__ctrls">
+        <button class="rv__btn" type="button" data-autoplay aria-pressed="false" aria-label="Avvia scorrimento automatico" hidden>
+          <Icon name="pause" weight="regular" class="rv__ico-pause" /><Icon name="play" weight="regular" class="rv__ico-play" />
+        </button>
+        <button class="rv__btn" type="button" data-prev aria-label="Recensione precedente"><Icon name="arrow-left" weight="regular" /></button>
+        <button class="rv__btn" type="button" data-next aria-label="Recensione successiva"><Icon name="arrow-right" weight="regular" /></button>
+      </div>
+    </div>
+    <p class="rv__more" data-reveal>
+      <a class="link-arrow" href={reviewsUrl} target="_blank" rel="noopener" data-track="click_reviews">Tutte le recensioni su Google <Icon name="arrow-up-right" /></a>
     </p>
-  )}
-</div>
+  </div>
+) : (
+  <div class="reviews__empty" data-reveal>
+    <p class="reviews__line">Non mettiamo stelle a caso: le opinioni dei nostri clienti sono <em>pubbliche</em>, sulla scheda Google.</p>
+    <a class="link-arrow" href={SITE.reviewsUrl} target="_blank" rel="noopener" data-track="click_reviews">Leggi le recensioni <Icon name="arrow-up-right" /></a>
+  </div>
+)}
 
 <style>
-  .reviews__grid {
-    list-style: none;
-    padding: 0;
-    display: grid;
-    gap: 1.25rem;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  /* ── Carosello ── */
+  .rv { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1.75rem, 1.2rem + 2vw, 2.75rem); }
+  .rv__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1.5rem 3rem;
   }
-  .reviews__card { display: grid; gap: 1rem; align-content: start; }
-  .reviews__card blockquote { font-size: var(--fs-md); line-height: 1.6; }
-  :global(.reviews__quote) { position: absolute; top: 1.5rem; right: 1.5rem; width: 40px; height: 40px; color: var(--brand-400); opacity: 0.18; }
-  .reviews__stars { display: inline-flex; gap: 2px; color: var(--brand-400); }
-  .reviews__stars :global(svg) { width: 18px; height: 18px; }
-  .reviews__score { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-bottom: 2rem; }
-  .reviews__score-value { font-family: var(--font-display); font-size: 3rem; line-height: 1; }
-  .reviews__more { margin-top: 2rem; text-align: center; }
-  /* Senza recensioni da citare: una riga sola, tra due fili, niente stelle decorative */
+  .rv__score {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    color: inherit;
+    text-decoration: none;
+    padding: 0.5rem 0;
+  }
+  .rv__score-value {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 2.4rem + 2.6vw, 4.5rem);
+    font-variation-settings: 'opsz' 144;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+  }
+  .rv__score-meta { display: grid; gap: 0.4rem; }
+  .rv__score-meta .small { display: inline-flex; align-items: center; gap: 0.4rem; }
+  :global(.rv__g) { width: 14px; height: 14px; }
+
+  .rv__stars { display: inline-flex; gap: 2px; color: var(--brand-400); }
+  .rv__stars :global(svg) { width: 16px; height: 16px; }
+  .rv__stars--lg :global(svg) { width: 20px; height: 20px; }
+
+  /* La pista esce dal container a destra: si capisce che continua */
+  .rv__viewport { margin-inline-end: calc(50% - 50vw); }
+  .rv__track {
+    list-style: none;
+    margin: 0;
+    padding: 0.25rem 0 0.25rem;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(86vw, 25rem);
+    gap: clamp(1rem, 0.75rem + 1vw, 1.5rem);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 0;
+    scrollbar-width: none;
+    padding-inline-end: max(1.25rem, calc(50vw - 50%));
+    outline-offset: 6px;
+    border-radius: var(--r-lg);
+  }
+  .rv__track::-webkit-scrollbar { display: none; }
+  .rv__track.is-grabbing { scroll-snap-type: none; cursor: grabbing; user-select: none; }
+  @media (hover: hover) and (pointer: fine) { .rv__track { cursor: grab; } }
+
+  .rv__card {
+    scroll-snap-align: start;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    padding: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    background:
+      radial-gradient(120% 80% at 100% 0%, rgb(0 195 225 / 0.07), transparent 60%),
+      rgb(255 255 255 / 0.025);
+    transition: border-color 0.5s var(--ease-out), transform 0.6s var(--ease-out), opacity 0.6s var(--ease-out);
+  }
+  /* Le card fuori fuoco si ritirano appena: profondità senza effetti */
+  .rv[data-ready] .rv__card:not(.is-active) { opacity: 0.55; }
+  .rv__card.is-active { border-color: var(--line-brand); }
+  @media (hover: hover) {
+    .rv__card:hover { opacity: 1 !important; border-color: var(--line-brand); }
+  }
+
+  .rv__text {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--fs-md);
+    line-height: 1.5;
+    font-variation-settings: 'opsz' 24;
+  }
+  .rv__text p {
+    display: -webkit-box;
+    -webkit-line-clamp: 8;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .rv__text p::before { content: '“'; }
+  .rv__text p::after { content: '”'; }
+
+  .rv__who { margin-top: auto; display: flex; align-items: center; gap: 0.85rem; padding-top: 1.1rem; border-top: 1px solid var(--line); }
+  .rv__avatar {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--line-brand);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--brand-400);
+  }
+  .rv__name { display: grid; gap: 0.1rem; }
+  .rv__name a, .rv__name strong { font-weight: 600; color: inherit; text-decoration: none; }
+  .rv__name a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  /* Barra: contatore · avanzamento · comandi */
+  .rv__bar { display: flex; align-items: center; gap: clamp(1rem, 0.5rem + 2vw, 2rem); }
+  .rv__count { margin: 0; font-size: 0.85rem; letter-spacing: 0.08em; min-width: 4.5em; }
+  .rv__count [data-count] { display: inline-block; }
+  .rv__count [data-count].is-tick { animation: rv-tick 0.5s var(--ease-out); }
+  .rv__of { opacity: 0.5; }
+  .rv__progress { flex: 1; height: 1px; background: var(--line); position: relative; overflow: hidden; }
+  .rv__progress span {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 100%;
+    background: var(--brand-400);
+    transform-origin: 0 50%;
+    transform: scaleX(var(--p, 0.2));
+    transition: transform 0.6s var(--ease-out);
+  }
+  .rv__ctrls { display: flex; gap: 0.5rem; }
+  .rv__btn {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    transition: border-color 0.4s var(--ease-out), background-color 0.4s var(--ease-out), color 0.4s var(--ease-out), opacity 0.3s;
+  }
+  .rv__btn :global(svg) { width: 18px; height: 18px; transition: transform 0.5s var(--ease-out); }
+  .rv__btn:hover:not(:disabled) { border-color: var(--brand-400); background: var(--brand-400); color: var(--on-accent); }
+  .rv__btn[data-prev]:hover:not(:disabled) :global(svg) { transform: translateX(-2px); }
+  .rv__btn[data-next]:hover:not(:disabled) :global(svg) { transform: translateX(2px); }
+  .rv__btn:disabled { opacity: 0.3; cursor: default; }
+  .rv__btn :global(.rv__ico-play) { display: none; }
+  .rv__btn[aria-pressed='false'] :global(.rv__ico-pause) { display: none; }
+  .rv__btn[aria-pressed='false'] :global(.rv__ico-play) { display: block; }
+  .rv__more { margin: 0; }
+  @media (max-width: 599px) {
+    .rv__bar { flex-wrap: wrap; row-gap: 1.25rem; }
+    .rv__progress { order: -1; flex-basis: 100%; }
+    .rv__count { margin-inline-end: auto; }
+  }
+
+  @keyframes rv-tick {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rv__card, .rv__progress span { transition: none; }
+    .rv__count [data-count].is-tick { animation: none; }
+  }
+
+  /* ── Senza recensioni: una riga sola, tra due fili, niente stelle decorative ── */
   .reviews__empty {
     display: grid;
     gap: 1rem 3rem;

@@ -24,7 +24,7 @@ Titoli in **Fraunces**, testi in **Manrope**; colori: navy scuro e ciano del log
 |---|---|
 | Telefono, email, indirizzo, orari, social, **ID Google Analytics**, **chiave Web3Forms** | `src/data/site.ts` |
 | Testi, prezzi e FAQ dei servizi | `src/data/services.ts` |
-| Recensioni Google reali + valutazione media | `src/data/reviews.ts` |
+| Recensioni Google reali (carosello) + valutazione media | `npm run reviews` (automatico, vedi sotto) oppure a mano in `src/data/reviews.ts` |
 | Prima/dopo e foto della galleria | `src/data/gallery.ts` |
 | Quale foto appare in ogni pagina | `src/data/photos.ts` |
 | FAQ della home | `src/data/faq.ts` |
@@ -68,3 +68,14 @@ Header di sicurezza e cache sono in `public/_headers`.
 - Collega il sito alla scheda **Google Business Profile** e imposta in `reviewsUrl` il link "Chiedi recensioni".
 - Verifica che nome, indirizzo e telefono siano identici su sito, Google, Facebook e Instagram.
 - Fai rivedere i testi di privacy e cookie da un consulente.
+
+## Recensioni Google nel carosello
+
+Il carosello compare da solo appena c'è almeno una recensione reale. Due modi:
+
+1. **Automatico** (Google Places API): crea una chiave API su Google Cloud con "Places API (New)" attiva, poi
+   `GOOGLE_PLACES_API_KEY=la-tua-chiave npm run reviews` → scrive `src/data/google-reviews.json`
+   (media, numero recensioni e fino a 5 recensioni). Ripeti quando vuoi aggiornarle, poi pubblica.
+2. **A mano**: copia le recensioni dalla scheda Google in `REVIEWS` dentro `src/data/reviews.ts`.
+
+Le due fonti si sommano. Mai recensioni inventate: senza dati il sito mostra solo il rimando alla scheda Google.

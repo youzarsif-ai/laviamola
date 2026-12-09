@@ -265,6 +265,128 @@ document.querySelectorAll<HTMLButtonElement>('[data-map-load]').forEach((btn) =>
   });
 });
 
+/* ── Carosello recensioni: scroll-snap nativo + frecce, trascinamento, autoplay discreto ── */
+document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => {
+  const list = root.querySelector<HTMLElement>('[data-track-list]');
+  if (!list) return;
+  const slides = Array.from(list.querySelectorAll<HTMLElement>('[data-slide]'));
+  const prev = root.querySelector<HTMLButtonElement>('[data-prev]');
+  const next = root.querySelector<HTMLButtonElement>('[data-next]');
+  const count = root.querySelector<HTMLElement>('[data-count]');
+  const progress = root.querySelector<HTMLElement>('[data-rv-progress]');
+  const auto = root.querySelector<HTMLButtonElement>('[data-autoplay]');
+  const total = slides.length;
+  let current = -1;
+
+  const step = () => (slides[1] ? slides[1].offsetLeft - slides[0].offsetLeft : list.clientWidth);
+  const maxScroll = () => list.scrollWidth - list.clientWidth;
+  const atEnd = () => list.scrollLeft >= maxScroll() - 4;
+
+  const goTo = (i: number) => {
+    const idx = (i + total) % total;
+    list.scrollTo({ left: slides[idx].offsetLeft - slides[0].offsetLeft, behavior: reduceMotion ? 'auto' : 'smooth' });
+  };
+
+  const update = () => {
+    const raw = Math.round(list.scrollLeft / step());
+    // A fine corsa l'ultima card visibile è quella "attiva"
+    const idx = atEnd() ? total - 1 : Math.min(total - 1, Math.max(0, raw));
+    if (idx !== current) {
+      current = idx;
+      slides.forEach((s, k) => s.classList.toggle('is-active', k === idx));
+      if (count) {
+        count.textContent = String(idx + 1).padStart(2, '0');
+        count.classList.remove('is-tick');
+        void count.offsetWidth;
+        count.classList.add('is-tick');
+      }
+    }
+    const max = maxScroll();
+    const visible = list.clientWidth / list.scrollWidth;
+    progress?.style.setProperty('--p', String(max > 0 ? visible + (1 - visible) * (list.scrollLeft / max) : 1));
+    if (prev) prev.disabled = list.scrollLeft <= 4;
+    if (next) next.disabled = max <= 4;
+  };
+
+  let raf = 0;
+  list.addEventListener('scroll', () => {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(update);
+  }, { passive: true });
+  window.addEventListener('resize', update);
+
+  prev?.addEventListener('click', () => { stop(); goTo(current - 1); });
+  next?.addEventListener('click', () => { stop(); atEnd() ? goTo(0) : goTo(current + 1); });
+  list.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); stop(); atEnd() ? goTo(0) : goTo(current + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); stop(); goTo(current - 1); }
+  });
+
+  // Trascinamento col mouse (al tocco basta lo scroll nativo)
+  if (finePointer) {
+    let startX = 0, startLeft = 0, moved = false, down = false;
+    list.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      down = true; moved = false; startX = e.clientX; startLeft = list.scrollLeft;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (!down) return;
+      const dx = e.clientX - startX;
+      if (!moved && Math.abs(dx) > 4) { moved = true; list.classList.add('is-grabbing'); stop(); }
+      if (moved) list.scrollLeft = startLeft - dx;
+    });
+    window.addEventListener('pointerup', () => {
+      if (!down) return;
+      down = false;
+      if (!moved) return;
+      list.classList.remove('is-grabbing');
+      // Riaggancia alla card più vicina nella direzione del gesto
+      const pos = list.scrollLeft / step();
+      const delta = list.scrollLeft - startLeft;
+      const target = Math.abs(delta) < step() * 0.12 ? Math.round(startLeft / step()) : delta > 0 ? Math.ceil(pos) : Math.floor(pos);
+      goTo(Math.max(0, Math.min(total - 1, target)));
+    });
+    list.addEventListener('click', (e) => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    list.addEventListener('dragstart', (e) => e.preventDefault());
+  }
+
+  // Autoplay: lento, si ferma con hover/focus/fuori schermo/scheda nascosta; spento con riduzione movimento
+  let timer = 0, playing = false, inView = false, hovered = false, focused = false;
+  const tick = () => { atEnd() ? goTo(0) : goTo(current + 1); };
+  const sync = () => {
+    clearInterval(timer);
+    if (playing && inView && !hovered && !focused && !document.hidden) timer = window.setInterval(tick, 6500);
+  };
+  function stop() {
+    if (!playing) return;
+    playing = false;
+    auto?.setAttribute('aria-pressed', 'false');
+    auto?.setAttribute('aria-label', 'Avvia scorrimento automatico');
+    sync();
+  }
+  if (auto && !reduceMotion && total > 1) {
+    auto.hidden = false;
+    playing = true;
+    auto.setAttribute('aria-pressed', 'true');
+    auto.setAttribute('aria-label', 'Metti in pausa lo scorrimento automatico');
+    auto.addEventListener('click', () => {
+      playing = !playing;
+      auto.setAttribute('aria-pressed', String(playing));
+      auto.setAttribute('aria-label', playing ? 'Metti in pausa lo scorrimento automatico' : 'Avvia scorrimento automatico');
+      sync();
+    });
+    root.addEventListener('pointerenter', () => { hovered = true; sync(); });
+    root.addEventListener('pointerleave', () => { hovered = false; sync(); });
+    list.addEventListener('focusin', () => { focused = true; sync(); });
+    list.addEventListener('focusout', () => { focused = false; sync(); });
+    document.addEventListener('visibilitychange', sync);
+    new IntersectionObserver(([e]) => { inView = e.isIntersecting; sync(); }, { threshold: 0.35 }).observe(list);
+  }
+
+  root.setAttribute('data-ready', '');
+  update();
+});
+
 /* ── Tracciamento KPI (attivo solo con consenso analytics) ── */
 document.addEventListener('click', (e) => {
   const el = (e.target as HTMLElement).closest<HTMLElement>('[data-track]');
