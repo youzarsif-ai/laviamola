@@ -4,6 +4,12 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "laviamola",
   "compatibility_date": "2026-12-01",
+  // Domini collegati al sito: wrangler li aggancia da solo al primo deploy
+  // (serve che su Cloudflare non ci siano altri record DNS per questi nomi).
+  "routes": [
+    { "pattern": "laviamola.it", "custom_domain": true },
+    { "pattern": "www.laviamola.it", "custom_domain": true }
+  ],
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page",
